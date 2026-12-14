@@ -50,24 +50,22 @@
     try{ if (b) localStorage.setItem('eg_by', b); else b = clean(localStorage.getItem('eg_by')); }catch(e){}
     return b;
   })();
-  function signupUrl(board){
+  function signupUrl(){   /* 1214 — 승선(board=1) 길 걷음 · 가입 화면은 하나 */
     var q = [];
-    if (board) q.push('board=1');
     if (BY) q.push('by=' + encodeURIComponent(BY));
     return APP_URL + 'signup.html' + (q.length ? '?' + q.join('&') : '');
   }
   /* ⭐ 1103 — 「EG 둘러보기」는 무료 가입 화면으로(누구나 · 결정문 1031 v1.1 §1) */
-  var LOOK_URL = signupUrl(false);
+  var LOOK_URL = signupUrl();
   /* ⭐ 1107 — 처음 온 손님의 단추 이름 「무료로 가입하기」 (1214 — 12/25 「EG 가입신청」 바꿈 걷음 · 개인은 앞으로도 무료) */
   var KST = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   var JOIN_LABEL = '무료로 가입하기';
   /* data-join — 단추 글자를 JOIN_LABEL 로 · data-until="YYYY-MM-DD" — 그날이 지나면 그 줄을 걷는다 */
   document.querySelectorAll('[data-join]').forEach(function(a){ a.textContent = JOIN_LABEL; });
   document.querySelectorAll('[data-until]').forEach(function(el){ if (KST > el.getAttribute('data-until')) el.remove(); });
-  /* 페이지 안의 가입 단추 — data-signup(무료 가입) · data-signup="board"(승선 한 줄) */
+  /* 페이지 안의 가입 단추 — data-signup(무료 가입 · 1214 승선 갈래 걷음) */
   document.querySelectorAll('a[data-signup]').forEach(function(a){
-    var k = a.getAttribute('data-signup');
-    a.href = signupUrl(k === 'board');
+    a.href = signupUrl();
   });
 
   /* ── Guide 일곱 가지 (1020 오후 소로) — 하나마다 페이지 하나 · 길게 이어 내려가지 않는다
