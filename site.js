@@ -4,7 +4,7 @@
    ① 단추 두 얼굴 (결정문 1018 §1)
       앱(app.egsalon.com)이 로그인한 기기에 eg_seen=1 표지를 남긴다(앱의 eg_seen.js).
       표지 있음 → 「EG 들어가기」(노랑) → 앱 첫 문. 앱이 저장된 로그인을 보고 곧장 지구로.
-      표지 없음 → 「무료로 가입하기」(먹색) → 앱 가입 화면. 12월 25일 0시(서울)부터 「EG 가입신청」.
+      표지 없음 → 「무료로 가입하기」(먹색) → 앱 가입 화면. (1214 — 개인은 앞으로도 무료라 12/25 「EG 가입신청」 바꿈을 걷음)
       ⭐ 1107 — 「EG 둘러보기」를 걷었다(결정문 〈…낯선눈두번째… 1106오후〉 ③ · 같은 문에는 같은 이름).
       ⚠ 휴대폰이면 앱으로 보내지 않고 안내를 띄운다 — 판정은 앱의 eg_device.js 한 벌(먼저 불러 둘 것).
    ② 메뉴 띠
@@ -52,23 +52,22 @@
   })();
   function signupUrl(board){
     var q = [];
-    if (board === 'member') q.push('board=member');   /* 1109 — 탐험대 없이 정회원만 */
-    else if (board) q.push('board=1');
+    if (board) q.push('board=1');
     if (BY) q.push('by=' + encodeURIComponent(BY));
     return APP_URL + 'signup.html' + (q.length ? '?' + q.join('&') : '');
   }
-  /* ⭐ 1103 — 「EG 둘러보기」는 무료 가입 화면으로(12/24까지 누구나 · 결정문 1031 v1.1 §1) */
+  /* ⭐ 1103 — 「EG 둘러보기」는 무료 가입 화면으로(누구나 · 결정문 1031 v1.1 §1) */
   var LOOK_URL = signupUrl(false);
-  /* ⭐ 1107 — 처음 온 손님의 단추 이름 · 12/24까지 「무료로 가입하기」, 12/25 0시(서울)부터 「EG 가입신청」 */
+  /* ⭐ 1107 — 처음 온 손님의 단추 이름 「무료로 가입하기」 (1214 — 12/25 「EG 가입신청」 바꿈 걷음 · 개인은 앞으로도 무료) */
   var KST = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
-  var JOIN_LABEL = (KST >= '2026-12-25') ? 'EG 가입신청' : '무료로 가입하기';
+  var JOIN_LABEL = '무료로 가입하기';
   /* data-join — 단추 글자를 JOIN_LABEL 로 · data-until="YYYY-MM-DD" — 그날이 지나면 그 줄을 걷는다 */
   document.querySelectorAll('[data-join]').forEach(function(a){ a.textContent = JOIN_LABEL; });
   document.querySelectorAll('[data-until]').forEach(function(el){ if (KST > el.getAttribute('data-until')) el.remove(); });
-  /* 페이지 안의 가입 단추 — data-signup(무료 가입) · data-signup="board"(승선 한 줄) · data-signup="member"(정회원만 · 1109) */
+  /* 페이지 안의 가입 단추 — data-signup(무료 가입) · data-signup="board"(승선 한 줄) */
   document.querySelectorAll('a[data-signup]').forEach(function(a){
     var k = a.getAttribute('data-signup');
-    a.href = signupUrl(k === 'member' ? 'member' : k === 'board');
+    a.href = signupUrl(k === 'board');
   });
 
   /* ── Guide 일곱 가지 (1020 오후 소로) — 하나마다 페이지 하나 · 길게 이어 내려가지 않는다
