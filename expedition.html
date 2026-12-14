@@ -257,6 +257,7 @@ body.clean .sec{grid-template-columns:minmax(0,1fr)}
 .plate{position:absolute;z-index:3;left:var(--gutter);right:var(--gutter);
   bottom:calc(var(--gutter) + env(safe-area-inset-bottom) + 6px);max-width:36em;text-shadow:0 1px 18px rgba(0,0,0,.4)}
 .plate .tag{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.1em;color:rgba(244,239,230,.62)}
+.plate .done{margin-top:10px;font-size:14px;letter-spacing:.02em;color:var(--arrow)}  /* 1214 소로 — 마감 표기 한 줄 */
 .plate .tag::before{content:'';width:22px;height:2px;background:var(--arrow)}
 .plate h1{margin-top:14px;font-family:var(--serif);font-weight:500;color:var(--paper);font-size:clamp(44px,6.4vw,92px);line-height:1.08;letter-spacing:-.02em}
 .plate .face{margin-top:14px;font-family:var(--serif);font-size:clamp(17px,1.8vw,24px);line-height:1.6;color:rgba(244,239,230,.92);text-wrap:pretty}
@@ -381,6 +382,7 @@ body.fx-edit .fx-panel{display:block}
   <div class="plate">
     <p class="tag"><span>EG유니버스 탐험대 · 폴라리스호</span></p>
     <h1>탐험대원 모집</h1>
+    <p class="done">모집은 12월 5일 마지막 배를 끝으로 마감되었습니다.</p>
     <p class="face">EG유니버스라는 낯선 우주로 떠날 사람을 찾습니다.</p>
     <p class="home">모든 탐험은 집에서 합니다. 출항일부터 12월 24일까지, 노트북이나 데스크톱으로 EG유니버스에 들어와 하루 최대 두 장씩 미션 카드를 엽니다.</p>
     <p class="book"><b>11월 14일(토) 첫 출항</b> · 매주 토요일 한 척씩 · 12월 24일 모두 함께 귀환</p>
