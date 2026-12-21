@@ -242,7 +242,7 @@ const show=()=>{if(!READY)return;const r=rate(n),e=P*(1-r),books=n*12;bill.inner
 <label class="agree"><input type="checkbox" id="ag"><span>주문과 배송을 위해 받는 분 성함 · 휴대폰 · 주소를 모으고 쓰는 데 동의합니다. <small>(필수)</small></span></label>
 <details class="priv"><summary>자세히 보기</summary><p>모으는 것: 받는 분 성함, 휴대폰 번호, 주소, 행사 날짜와 남기신 말(적으신 경우). 쓰는 곳: 결제 안내, 인쇄와 배송, 배송 소식 문자. 보관: 전자상거래법에 따라 계약 기록으로 5년 보관한 뒤 지웁니다. 동의하지 않으시면 주문을 받을 수 없습니다.</p></details>
 <button class="btn pay" type="submit" id="send">주문 남기기</button><p class="cmsg" id="pmsg" role="status"></p></form>`;bill.hidden=false;
-const txt=`${TITLE} 추가 주문\n${n}묶음 · ${books}권\n한 권 ${won(e)}${r?` (정가 ${won(P)}에서 ${Math.round(r*100)}% 할인)`:''}\n총액 ${won(e*books)} (부가세·택배비 포함)\n${location.origin}${location.pathname}`;
+const txt=`${TITLE} 추가 주문\n${n}묶음 · ${books}권\n한 권 ${won(e)}${r?` (정가 ${won(P)}에서 ${Math.round(r*100)}% 할인)`:''}\n총액 ${won(e*books)} (부가세·택배비 포함)\n${location.origin}${location.pathname}?b=${encodeURIComponent(BOOK)}${REF?'&ref='+encodeURIComponent(REF):''}`;
 const pmsg=document.getElementById('pmsg'),zipbox=document.getElementById('zipbox');
 document.getElementById('zb').onclick=()=>{if(!window.daum||!daum.Postcode){pmsg.textContent='주소 찾기를 불러오지 못했습니다. 주소를 직접 적어 주세요.';return}
  zipbox.style.display='block';new daum.Postcode({oncomplete:d=>{document.getElementById('zip').value=d.zonecode;document.getElementById('ad1').value=d.roadAddress||d.jibunAddress;zipbox.style.display='none';document.getElementById('ad2').focus()},width:'100%',height:'100%'}).embed(zipbox,{autoClose:true})};
