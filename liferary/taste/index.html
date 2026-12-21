@@ -306,7 +306,7 @@ $('bObi').onclick=e=>{const on=book.classList.toggle('noobi');e.currentTarget.se
 $('bFlap').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'날개 접기':'날개 펼치기';
  book.style.setProperty('--ff',on?'0deg':'178deg');book.style.setProperty('--bf',on?'0deg':'178deg');if(on)turnTo(-12);};
 $('bBack').onclick=e=>{const back=e.currentTarget.textContent==='뒤표지 보기';turnTo(back?180+20:28);e.currentTarget.textContent=back?'앞표지 보기':'뒤표지 보기';};
-function fit(){const w=scene.clientWidth;const s=Math.max(.8,Math.min(1.7,w/(innerWidth<=760?260:330)));scene.style.setProperty('--s',s+'px');}
+function fit(){const w=scene.clientWidth;const s=Math.max(.8,Math.min(1.9,w/(innerWidth<=760?250:290)));scene.style.setProperty('--s',s+'px');}
 fit();addEventListener('resize',fit);
 
 /* ---------- flipbook ---------- */
