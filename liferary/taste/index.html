@@ -66,6 +66,19 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .cmp .bar b{font:500 17px "Noto Serif KR",serif;white-space:nowrap}
 .cmp .us .bar i{background:var(--dot)}.cmp .us .bar b{color:var(--dot);font-size:22px}
 .cmp .row:first-child .bar i{flex:1 1 auto;width:auto!important}
+.why h2{font-size:clamp(28px,3.8vw,42px)}
+.seeds{display:grid;gap:16px;margin-top:14px}
+.seed{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.15fr);gap:10px 18px;align-items:center}
+.seed .say{margin:0;font-size:13px;color:var(--mute)}
+.seed q{display:block;quotes:none;margin-top:6px;font:300 17px/1.65 "Noto Serif KR",serif;color:var(--ink)}
+.seed .arw{margin:0;text-align:center;font:300 26px "Jost",sans-serif;color:var(--dot);transform:rotate(-90deg)}
+.seed .bloom{margin:0;font-size:15px;color:var(--mute)}
+.seed .bloom b{display:block;font:500 20px/1.4 "Noto Serif KR",serif;color:var(--ink);margin-bottom:4px}
+.seed em{font-style:normal;color:var(--dot);font-weight:600}
+@media(max-width:640px){.seed{grid-template-columns:1fr}.seed .arw{transform:none;text-align:left}}
+.pow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 30px;margin:34px 0 30px}
+.pow b{display:block;font:500 18px/1.45 "Noto Serif KR",serif;margin-bottom:6px;padding-top:14px;border-top:2px solid var(--dot)}
+.pow span{font-size:15px;color:var(--mute)}
 /* sections */
 section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
 .lab{color:var(--dot);font-size:13px;letter-spacing:.06em;margin:0 0 8px}
@@ -118,6 +131,7 @@ ol.steps p{margin:0;color:var(--mute);font-size:15.5px}
 .box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:6px}
 .big{font:500 34px/1.2 "Noto Serif KR",serif;color:var(--dot);margin:0 0 10px}
 .cap{font-size:13.5px;color:var(--mute);margin:14px 0 0}
+.fg{font:500 15px "Gothic A1",sans-serif;color:var(--dot);margin:30px 0 6px;letter-spacing:.04em}
 details{border-top:1px solid var(--line);padding:14px 0}
 summary{font-weight:600;cursor:pointer;min-height:28px}
 details p{margin:8px 0 0;color:var(--mute)}
@@ -161,6 +175,28 @@ footer .logo{width:96px}
   <p class="hint">끌어서 이리저리 돌려 보세요. 실제 인쇄 파일로 만든 견본입니다.</p>
  </div>
 </div>
+
+<section class="why"><div class="wrap">
+ <p class="lab">여기가 다릅니다</p>
+ <h2>기록은 사실을 남기고,<br>소설은 사람을 남깁니다</h2>
+ <p>부모님 이야기를 책으로 남기는 길은 보통 하나였습니다. 태어나서 지금까지를 차례로 적는 일대기. 연도와 사건이 줄지어 서고, 손주는 서너 쪽을 넘기다 조용히 덮습니다.</p>
+ <p>라이프러리는 다른 길로 갑니다. 열두 번의 수다에서 가장 반짝인 순간을 하나씩 골라, 그 순간을 <b>짧은 소설 한 편</b>으로 피워 냅니다. 그렇게 열두 편. 같은 한 사람이, 열두 번 다른 빛으로 떠오릅니다.</p>
+ <p class="lab" style="margin-top:38px">한마디가 한 편이 되기까지</p>
+ <div class="seeds">
+  <div class="seed"><p class="say">수다 중에 지나가듯 하신 말<br><q>“손녀가 얼굴 좀 보여 달라 카는데, 내는 ‘내 여 있다’ 했지. 화면엔 천장만 나왔다 카대.”</q></p><p class="arw">↓</p><p class="bloom"><b>「고래는 잘 있나」</b>그 집 안방 <em>천장</em>이 화자가 됩니다. 일요일 밤마다 영상 통화 화면 속에서, 할매 대신 손녀와 눈을 맞춰 온 천장의 이야기.</p></div>
+  <div class="seed"><p class="say">웃으며 털어놓은 버릇<br><q>“누가 뒤에서 ‘말순아’ 부르면, 돌아보기도 전에 ‘예!’ 소리가 먼저 나간다.”</q></p><p class="arw">↓</p><p class="bloom"><b>「뒤에서 부르면」</b>노인정 <em>이웃 할매</em>가 들려줍니다. 노인정에서 다들 ‘할매’로만 불리던 그녀가, 그 맑은 “예” 한마디에 잊고 살던 제 이름을 다시 듣게 되는 이야기.</p></div>
+  <div class="seed"><p class="say">어린 날을 떠올리며<br><q>“동생을 업고 학교 갔지. 선생님이 ‘몬 듣고도 잘했다’ 카시더라.”</q></p><p class="arw">↓</p><p class="bloom"><b>「칠판 반쪽」</b>앞자리 <em>코흘리개 짝꿍</em>의 눈으로 봅니다. 칠판의 반은 늘 놓치고도, 주판은 반에서 제일 빨랐던 한 아이.</p></div>
+ </div>
+ <p class="cap">견본 책 『고래는 잘 있나』의 실제 씨앗과 편입니다. 말 한 줄은 그분의 것, 그 말이 자라날 세계는 작가의 솜씨입니다.</p>
+ <div class="pow">
+  <div><b>손주가 끝까지 읽습니다</b><span>한 편 10분 남짓. 편마다 시작과 끝이 있어, 숙제가 아니라 이야기로 읽힙니다.</span></div>
+  <div><b>열두 개의 눈으로 본 한 사람</b><span>천장이, 이웃이, 짝꿍이 증언합니다. 한 사람을 둘러싼 세상이 그를 입체로 비춥니다.</span></div>
+  <div><b>기억이 흐려도 장면은 선명합니다</b><span>소설은 연도를 맞히지 않습니다. 대신 그날의 냄새와 목소리를 붙잡습니다.</span></div>
+  <div><b>자랑이 아니라 존엄</b><span>같은 삶에 다른 조명을 비춥니다. 고생담이, 한 시대를 당차게 건너온 사람의 이야기가 됩니다.</span></div>
+ </div>
+ <p>미국의 작가 댄 헐리는 길모퉁이에 타자기를 놓고, 지나가던 낯선 이의 이야기를 듣고는 그 자리에서 짧은 소설을 지어 건넸습니다. 사람들은 자기 이야기가 소설이 되어 돌아오는 순간 울고 웃었습니다. 저희는 그 순간을 부모님께, 열두 번 드립니다.</p>
+ <p class="turn">“내 인생 풀면 소설책 열 권은 나올끼다.”<br>그 말을, 진짜 소설로 만들어 드립니다.</p>
+</div></section>
 
 <section><div class="wrap">
  <p class="lab">이런 책이 도착합니다</p>
@@ -286,12 +322,30 @@ footer .logo{width:96px}
 
 <section><div class="wrap">
  <p class="lab">자주 묻는 질문</p>
- <h2>궁금하실 것들</h2>
- <details><summary>있었던 일만 그대로 담기나요?</summary><p>아닙니다. 부모님 말씀 한 조각을 씨앗으로 삼아, 그 마음이 피어나는 짧은 소설로 짓습니다. 표지에도 “○○○ 님의 삶에서 피어난 이야기”라고 밝힙니다. 다만 가족이 사실로 오해해 마음 다칠 일은 짓지 않습니다.</p></details>
- <details><summary>전화는 누가 거나요?</summary><p>이야기를 듣는 AI 진행자가 겁니다. 물으시면 그렇게 밝힙니다. 값을 낮게 둘 수 있는 까닭이기도 합니다. 듣고 짓고 다듬은 원고는 사람 편집자가 끝까지 읽습니다.</p></details>
- <details><summary>부모님이 중간에 그만두고 싶어 하시면요?</summary><p>언제든 멈춥니다. 그럴 때는 글 부탁도 없이 조용히 마칩니다.</p></details>
- <details><summary>부모님께 값 이야기를 해야 하나요?</summary><p>아닙니다. 체험단은 무료이고, 돈 이야기는 부모님께 닿지 않게 합니다.</p></details>
- <details><summary>녹음은 어떻게 되나요?</summary><p>책을 짓는 데에만 씁니다. 책이 나온 뒤 원하시면 지워 드립니다.</p></details>
+ <h2>신청 전에 궁금하실 것들</h2>
+ <h3 class="fg">부모님과 통화</h3>
+ <details><summary>모르는 번호라고 부모님이 안 받으시거나, 보이스피싱인 줄 아시면요?</summary><p>선정되시면 전화가 걸려 올 번호를 먼저 알려 드립니다. 부모님 휴대폰에 「라이프러리 편집부」로 저장해 두시고, “이 번호로 이야기 들어 주는 전화가 올 거예요” 하고 한마디 귀띔해 주세요. 번호는 열두 날 내내 바뀌지 않습니다.</p></details>
+ <details><summary>AI가 거는 전화인가요? 부모님께 숨기나요?</summary><p>이야기를 듣는 AI 진행자 ‘혜진’이 겁니다. 숨기지 않습니다. 부모님이 물으시면 AI라고 바로 밝힙니다. 그래서 이 값이 가능하고, 듣고 짓고 다듬은 원고는 사람 편집자가 끝까지 읽습니다.</p></details>
+ <details><summary>사투리가 심하시거나, 귀가 어두우시고 말씀이 느리세요.</summary><p>괜찮습니다. 혜진은 재촉하지 않고, 잘 못 알아들은 말은 다시 여쭙습니다. 책에서도 그분 말씨를 들은 그대로 살립니다. 통화가 어려우신 분은 자녀 한 분이 곁에서 말씀을 옮겨 드리는 ‘곁말 동행’으로도 할 수 있습니다.</p></details>
+ <details><summary>어떤 이야기를 묻나요? 시험 보듯 캐물으면 싫어하실 텐데요.</summary><p>묻는 통화가 아니라 수다입니다. 오늘 아침 드신 것, 좋아하는 노래, 젊은 날 살던 동네처럼 가벼운 데서 시작해 부모님이 꺼내시는 이야기만 따라갑니다. 연도나 순서를 맞히라고 하지 않고, 통화 중에 책 이야기도 꺼내지 않습니다.</p></details>
+ <details><summary>아픈 이야기를 꺼내시거나, 울컥하시면요?</summary><p>닫힌 문은 두드리지 않습니다. 저희가 먼저 아픈 기억을 묻지 않고, 부모님이 여신 만큼만 듣습니다. “그 얘긴 넘어가자” 하시면 그 자리에서 멈춥니다. 상처를 캐기보다 그 시절을 무엇으로 버티셨는지 쪽으로 귀를 기울입니다.</p></details>
+ <details><summary>못 받으시는 날이 있으면요? 12일을 꼭 채워야 하나요?</summary><p>못 받으신 날은 다른 시각이나 다음 날로 다시 잡습니다. 하루 이틀 밀려도 열두 번을 채우면 됩니다. 부모님이 그만하고 싶어 하시면 언제든 멈추고, 그때까지의 이야기로 책을 지을지 가족과 상의해 정합니다.</p></details>
+ <h3 class="fg">이야기와 책</h3>
+ <details><summary>소설이라면, 어디까지가 부모님 이야기인가요?</summary><p>씨앗은 모두 부모님 말씀입니다. 통화에서 나온 진짜 순간 하나를 한 편의 심장으로 삼고, 그 둘레의 장면과 목소리는 작가의 솜씨로 짓습니다. 그래서 부모님이 읽으시면 “그래, 그 마음은 내 거다” 하실 이야기가 됩니다.</p></details>
+ <details><summary>없던 일을 지어서 가족이 오해하면 어쩌죠?</summary><p>지어내지 않는 선이 있습니다. 없던 사람이나 사건, 가족이 사실로 받아들여 마음 다칠 일은 짓지 않습니다. 표지에도 “○○○ 님의 삶에서 피어난 열두 이야기”라고 밝혀, 기록이 아니라 그 삶에서 자란 소설임을 알립니다.</p></details>
+ <details><summary>인쇄 전에 원고를 볼 수 있나요? 빼고 싶은 대목이 있으면요?</summary><p>네. 인쇄하기 전에 가족께 원고를 먼저 보여 드립니다. 형제들이 읽기 불편한 대목, 부모님이 원치 않으실 대목은 말씀만 하시면 뺍니다.</p></details>
+ <details><summary>기억이 오락가락하시고, 같은 얘기를 자꾸 하세요.</summary><p>오히려 반가운 신호입니다. 여러 번 되풀이하시는 이야기가 그 삶의 심장인 경우가 많습니다. 소설이라 연도나 순서가 조금 달라도 괜찮고, 기억을 시험하지 않으니 부모님 자존심 상하실 일도 없습니다.</p></details>
+ <details><summary>문장은 어느 수준인가요? AI 티가 나지 않나요?</summary><p>위 견본의 첫 편 「고래는 잘 있나」를 끝까지 넘겨 보세요. 실제 책에 실리는 그대로입니다. 집필한 원고는 편집자가 녹취와 맞대어 고치고, 마지막 감수까지 사람이 봅니다.</p></details>
+ <details><summary>사진은 어디에 쓰이나요? 스캔해야 하나요?</summary><p>통화 때 이야기를 여는 열쇠가 되고, 책 끝에는 그분의 사진전이 열립니다. 휴대폰으로 반듯하게 찍어 보내셔도 되고, 스무 장이 안 되어도 괜찮습니다. 사진마다 한 줄 메모를 곁들여 주시면 이야기가 더 깊어집니다.</p></details>
+ <details><summary>정말 설 연휴 전에 오나요?</summary><p>통화가 끝나는 1월 중순부터 바로 짓고, 가족 확인을 거쳐 1월 말에 인쇄해 2월 첫 주 도착을 목표로 합니다. 일정이 흔들리면 미리 알려 드립니다.</p></details>
+ <details><summary>책 두 권은 누구 몫인가요? 더 필요하면요?</summary><p>두 권 모두 그 집의 것입니다. 부모님께 한 권, 자녀가 한 권 두시는 집이 많습니다. 형제·친지 몫이 더 필요하시면 같은 책을 12권 단위로 더 찍을 수 있습니다(권당 22,000원).</p></details>
+ <h3 class="fg">마음 놓이게</h3>
+ <details><summary>녹음과 사진은 어떻게 되나요?</summary><p>책을 짓는 데에만 쓰고, 책이 나온 뒤 원하시면 지워 드립니다. 통화 음성은 받아쓰기를 위해 해외 AI 서버를 거칠 수 있어, 선정 뒤 받는 동의서에 그 점을 한 줄로 밝혀 여쭙니다.</p></details>
+ <details><summary>부모님께 값 이야기를 해야 하나요?</summary><p>아닙니다. 체험단은 무료이고, 돈 이야기는 부모님께 닿지 않게 합니다. 책이 만들어진다는 것도 모양과 제목은 깜짝 선물로 남겨 두셔도 좋습니다.</p></details>
+ <h3 class="fg">체험단 글</h3>
+ <details><summary>좋게만 써야 하나요?</summary><p>솔직하게 써 주세요. 고쳐 달라는 부탁은 드리지 않습니다. 첫머리의 제공 표기와 검색 낱말 하나, 라이프러리 링크 한 줄만 챙겨 주시면 됩니다.</p></details>
+ <details><summary>가족 이야기를 블로그에 얼마나 드러내야 하나요?</summary><p>공개 범위는 쓰시는 분이 정합니다. 부모님 얼굴과 이름을 가리고, 신청하던 마음과 통화 뒤 달라진 공기만 담아도 충분합니다. 책 본문은 두 쪽까지만 보여 주세요.</p></details>
+ <details><summary>글은 언제까지 쓰나요?</summary><p>첫 글은 첫 통화를 마친 뒤 리뷰노트가 정한 기간 안에 올려 주시면 되고, 포인트 2만 P는 글이 등록된 뒤 리뷰노트에서 지급됩니다. 책을 받은 날의 글은 마음이 움직이시면 써 주세요.</p></details>
 </div></section>
 
 <section class="apply"><div class="wrap">
