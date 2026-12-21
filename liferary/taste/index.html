@@ -117,9 +117,9 @@ blockquote small{display:block;font:13px/1.6 "Gothic A1",sans-serif;color:var(--
  .scene{--s:1.15px}
  .flip,.fnav{display:none}
  .mhint{display:block}
- .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 24px 16px;margin:0 -24px}
- .strip img,.strip .endp{flex:0 0 82%;scroll-snap-align:center;width:82%;aspect-ratio:148/210;height:auto;box-shadow:0 6px 20px rgba(0,0,0,.18);background:#fff}
- .strip .endp{font-size:14px}
+ .strip{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 24px 16px;margin:0 -24px}
+ .strip img,.strip .endp{flex:0 0 82%;scroll-snap-align:center;width:82%;aspect-ratio:148/210;height:auto;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.18);background:#fff}
+ .strip .endp{font-size:14px;overflow:auto}
 }
 ol.steps{list-style:none;padding:0;margin:24px 0 0;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:18px 0;border-top:1px solid var(--line)}
