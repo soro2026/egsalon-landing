@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>고래는 잘 있나 · 온라인 주문 | 라이프러리</title>
+<title>온라인 주문 | 라이프러리</title>
 <meta name="description" content="받으신 두 권을 선물로 건네는 법, 열두 권으로 작은 출판기념회를 여는 법, 그리고 같은 책을 열두 권 한 묶음으로 다시 주문하는 곳입니다.">
-<meta property="og:title" content="고래는 잘 있나 · 온라인 주문">
+<meta property="og:title" content="라이프러리 · 온라인 주문">
 <meta property="og:description" content="이 책을 어떻게 건넬까요. 두 권은 선물로, 열두 권은 작은 출판기념회로.">
-<meta property="og:image" content="https://egsalon.com/liferary/order/img/b/front.jpg">
+<meta property="og:image" content="https://egsalon.com/liferary/order/books/whale/front.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -98,10 +98,11 @@ footer{padding:26px 0 40px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
-<header class="hero">
+<div id="nobook" hidden style="background:#2f4a45;color:#f2eee7;min-height:100vh;place-items:center;text-align:center;padding:40px 22px"><div style="max-width:420px"><p style="opacity:.8;font-size:14px"><i style="font-family:Georgia,serif;font-size:17px;margin-right:6px">Liferary</i>살아온 이야기</p><h1 style="font-size:30px">책 번호를<br>확인해 주세요</h1><p id="nobookmsg" style="color:#dcd6c9">책 뒤표지의 QR을 다시 찍어 주세요. 그래도 이 화면이 나오면 <a href="tel:07052780024" style="color:#e3a83c">070-5278-0024</a>로 연락 주시면 바로 도와드리겠습니다.</p></div></div>
+<div id="page"><header class="hero">
  <div class="w">
   <div class="brand"><i>Liferary</i>살아온 이야기</div>
-  <div id="stage" role="img" aria-label="회화 표지에 띠지를 두른 책 「고래는 잘 있나」를 입체로 돌려 보는 모형"><div class="sh" id="sh"></div><div id="book"></div></div><p class="hint">손가락으로 끌어 책을 돌려 보세요</p>
+  <div id="stage" role="img" aria-label="띠지를 두른 책을 입체로 돌려 보는 모형"><div class="sh" id="sh"></div><div id="book"></div></div><p class="hint">손가락으로 끌어 책을 돌려 보세요</p>
   <div>
    <h1>이 책을<br>어떻게 건넬까요</h1>
    <p>받으신 두 권으로 할 수 있는 일, 열두 권으로 할 수 있는 일을 적어 두었습니다. 우리에게는 아직 낯선 풍경이라, 작은 길잡이가 있으면 좋겠다 싶었습니다.</p>
@@ -129,7 +130,7 @@ footer{padding:26px 0 40px}
   <h2>열두 권이면,<br>작은 출판기념회를</h2>
   <p class="lead">거창한 잔치가 아닙니다. 거실 한쪽, 단골 식당의 방 한 칸이면 충분합니다. 책 주인공을 가운데 모시고, 가족과 가까운 이웃 열 명 남짓. 한 시간이면 넉넉합니다.</p>
   <img class="hero2" src="img/party2.jpg" alt="국숫집 식탁에 가족과 이웃이 둘러앉아, 할머니가 책에 사인하고 손주들이 지켜보며 사람들이 책을 읽고 사진을 찍는 출판기념회 그림">
-  <p class="soft">그날의 모습을 김말순 여사님 댁으로 그려 보았습니다.</p>
+  <p class="soft">그날의 모습을 견본 책 「고래는 잘 있나」의 김말순 여사님 댁으로 그려 보았습니다.</p>
 
   <div class="scene"><div class="t"><span>1</span>상 위의<br>책 탑</div><div>
    <q>국숫집 단골 식탁 위에 책 열두 권이 탑처럼 쌓여 있다. 맨 위 한 권만 띠지를 벗겨 두었다. 여사님은 자꾸 그 탑을 손바닥으로 쓸어 본다.</q>
@@ -179,6 +180,7 @@ footer{padding:26px 0 40px}
  </div>
 </section>
 
+</div>
 <footer><div class="w small"><i style="font-family:Georgia,serif">Liferary</i> 살아온 이야기 · 부모님 이야기를 듣고, 그 삶에서 피어난 이야기를 한 권에 담아 손주에게 건넵니다.
  <div class="biz">
   <p>상호 이지EG유니버스 · 대표 조신영 · 사업자등록번호 265-17-02898</p>
@@ -190,14 +192,17 @@ footer{padding:26px 0 40px}
 <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" async></script>
 <script>
 {
-const SUPA='https://cyhlotwdisjvoxvfkpnd.supabase.co',KEY='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR',BOOK='whale';
-const REF=(new URLSearchParams(location.search).get('ref')||'').slice(0,40);
+const SUPA='https://cyhlotwdisjvoxvfkpnd.supabase.co',KEY='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR';
+const QS=new URLSearchParams(location.search),BOOK=(QS.get('b')||'').trim().toLowerCase(),REF=(QS.get('ref')||'').slice(0,40);
+const noBook=m=>{document.getElementById('page').hidden=true;document.getElementById('nobook').hidden=false;document.getElementById('nobook').style.display='grid';if(m)document.getElementById('nobookmsg').textContent=m};
+const VALID=/^[a-z0-9_-]{2,30}$/.test(BOOK);if(!VALID)noBook();
+let BD=16;
 const stage=document.getElementById('stage'),bk=document.getElementById('book'),sh=document.getElementById('sh');
-const BW=148,BH=210,BD=16;let u=2,rx=-8,ry=24,vx=0,vy=0,drag=null,auto=true;
-const fc=(c,w,h,t,img,x='')=>`<div class="f ${c}" style="width:${w*u}px;height:${h*u}px;left:${-w*u/2}px;top:${-h*u/2}px;transform:${t};${img?`background-image:url(img/b/${img}.jpg);`:''}${x}"></div>`;
+const BW=148,BH=210;let u=2,rx=-8,ry=24,vx=0,vy=0,drag=null,auto=true;
+const fc=(c,w,h,t,img,x='')=>`<div class="f ${c}" style="width:${w*u}px;height:${h*u}px;left:${-w*u/2}px;top:${-h*u/2}px;transform:${t};${img?`background-image:url(books/${BOOK}/${img}.jpg);`:''}${x}"></div>`;
 const build=()=>{u=Math.min(stage.clientWidth*0.62/BW,stage.clientHeight*0.8/BH);const w=BW*u,h=BH*u,d=BD*u;
 bk.innerHTML=fc('',BW,BH,`translateZ(${d/2}px)`,'front')+fc('',BW,BH,`rotateY(180deg) translateZ(${d/2}px)`,'back')+fc('',BD,BH,`rotateY(-90deg) translateZ(${w/2}px)`,'spine')+fc('pg',BD-0.6,BH-1,`rotateY(90deg) translateZ(${w/2-1}px)`,'','--dir:90deg')+fc('pg',BW-1,BD-0.6,`rotateX(90deg) translateZ(${h/2-0.5}px)`,'','--dir:0deg')+fc('pg',BW-1,BD-0.6,`rotateX(-90deg) translateZ(${h/2-0.5}px)`,'','--dir:0deg')+fc('wh',BW-1,BH-1,`translateZ(${d/2-1}px) rotateY(180deg)`)+fc('wh',BW-1,BH-1,`translateZ(${-d/2+1}px)`)+
-`<div class="f" style="left:${w/2}px;top:${-h/2}px;width:${90*u}px;height:${h}px;transform-origin:0 50%;transform:translateZ(${d/2-0.6}px) rotateY(-180.6deg);background-image:url(img/b/fflap.jpg)"></div>`;
+`<div class="f" style="left:${w/2}px;top:${-h/2}px;width:${90*u}px;height:${h}px;transform-origin:0 50%;transform:translateZ(${d/2-0.6}px) rotateY(-180.6deg);background-image:url(books/${BOOK}/fflap.jpg)"></div>`;
 sh.style.cssText=`width:${w*1.2}px;height:${d*2+24}px;margin-left:${-w*0.6}px;margin-top:${h*0.5+4}px`;spin()};
 const spin=()=>{bk.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -205,7 +210,7 @@ const tick=()=>{if(!drag){if(auto&&!still)ry+=0.25;else{ry+=vy;rx+=vx;vx*=0.93;v
 stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};auto=false});
 stage.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)>4&&!drag.cap){stage.setPointerCapture(e.pointerId);drag.cap=1}drag.x=e.clientX;drag.y=e.clientY;vy=dx*0.4;vx=-dy*0.2;ry+=vy;rx+=vx;spin()});
 const up=()=>{drag=null;setTimeout(()=>{if(!drag)auto=true},2500)};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
-const ro=new ResizeObserver(build);ro.observe(stage);build();tick();
+const ro=new ResizeObserver(build);if(VALID){ro.observe(stage);build();tick()}
 
 const steps=[["2주 전","날짜와 자리 잡기","주인공이 편한 낮 시간으로. 단골 식당 방이나 거실이면 됩니다."],["1주 전","열두 권 받기","받는 사람 이름을 붙임쪽지에 적어 한 권씩 붙여 둡니다."],["시작","책 탑 쌓기","상 가운데 책을 쌓고, 주인공 자리는 탑 바로 앞에."],["10분","한 편 낭독","손주가 좋아하는 한 쪽을 소리 내어 읽습니다."],["30분","면지에 사인","주인공이 한 권씩 이름을 부르며 사인합니다. 서두르지 않게."],["마무리","한 장의 사진","책을 든 주인공과 둘러앉은 사람들. 가족 단체 사진방에 남겨 두세요."]];
 document.getElementById('steps').innerHTML=steps.map(s=>`<li><span class="when">${s[0]}</span><div><b>${s[1]}</b><span class="soft">${s[2]}</span></div></li>`).join('');
@@ -213,7 +218,7 @@ const bag=["굵은 펜 두 자루","이름 붙임쪽지","꽃 한 송이","주�
 document.getElementById('bag').innerHTML=bag.map(b=>`<li>${b}</li>`).join('');
 
 /* 값 — 화면은 보여 주기만 한다. 실제 금액은 DB(liferary_order_place)가 다시 계산한다 */
-let n=1,P=22000,MAXB=10,TITLE='고래는 잘 있나';
+let n=1,P=0,MAXB=10,TITLE='',READY=false;
 const rate=k=>k>=4?.15:k==3?.10:k==2?.05:0,won=v=>Math.round(v).toLocaleString('ko-KR')+'원';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=document.getElementById('q'),each=document.getElementById('each'),note=document.getElementById('eachnote'),bill=document.getElementById('bill'),lad=document.getElementById('ladder');
@@ -221,10 +226,15 @@ const flow=[["주문","신청과 결제 안내","주문을 남기시면 결제 �
 document.getElementById('flow').innerHTML=flow.map(f=>`<li><div><b>${f[1]}</b><span>${f[2]}</span></div><em>${f[3]}</em></li>`).join('')+'<li><div><b>받으시기까지</b><span>주말과 공휴일은 빼고 셉니다.</span></div><em>약 2주</em></li>';
 const tiers=[[1,'1묶음'],[2,'2묶음'],[3,'3묶음'],[4,'4묶음 이상']];
 const draw=()=>{const r=rate(n),e=P*(1-r);q.textContent=`${n}묶음 · ${n*12}권`;each.textContent=won(e);note.textContent=r?`한 권 값 · ${Math.round(r*100)}% 할인`:'한 권 값';
+if(!READY){each.textContent='—';return}
 lad.innerHTML=tiers.map(([k,l])=>`<li class="${(n>=4?4:n)==k?'on':''}">${l}<b>${won(P*(1-rate(k)))}</b>${rate(k)?Math.round(rate(k)*100)+'% 할인':'정가'}</li>`).join('');bill.hidden=true};
-fetch(`${SUPA}/rest/v1/liferary_books?code=eq.${BOOK}&select=title,unit_price,max_bundles`,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(r=>r.ok?r.json():[]).then(a=>{if(a&&a[0]){P=a[0].unit_price;MAXB=a[0].max_bundles;TITLE=a[0].title;if(n>MAXB)n=MAXB;draw()}}).catch(()=>{});
+const buyB=document.getElementById('buy');buyB.disabled=true;buyB.textContent='불러오는 중…';
+if(VALID)fetch(`${SUPA}/rest/v1/liferary_books?code=eq.${encodeURIComponent(BOOK)}&select=title,subject,unit_price,max_bundles,spine_mm`,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const b=a&&a[0];if(!b)return noBook();
+ P=b.unit_price;MAXB=b.max_bundles;TITLE=b.title;BD=+b.spine_mm||16;READY=true;if(n>MAXB)n=MAXB;
+ document.title=`${b.title} · 온라인 주문 | 라이프러리`;stage.setAttribute('aria-label',`띠지를 두른 책 「${b.title}」을 입체로 돌려 보는 모형`);
+ buyB.disabled=false;buyB.textContent='신청하기';build();draw()}).catch(()=>{buyB.textContent='잠시 뒤 다시 열어 주세요';document.getElementById('eachnote').textContent='값을 불러오지 못했습니다. 070-5278-0024';});
 
-const show=()=>{const r=rate(n),e=P*(1-r),books=n*12;bill.innerHTML=`<h3>주문 명세서</h3><div class="row"><span>${esc(TITLE)}</span><span>${n}묶음 · ${books}권</span></div><div class="row"><span>한 권 정가</span><span>${won(P)}</span></div>${r?`<div class="row dc"><span>묶음 할인 ${Math.round(r*100)}%</span><span>한 권당 −${won(P*r)}</span></div><div class="row"><span>한 권 값</span><span>${won(e)}</span></div><div class="row dc"><span>할인 합계</span><span>−${won(P*r*books)}</span></div>`:''}<div class="row sum"><span>총액</span><b>${won(e*books)}</b></div><p class="vat">부가세 · 택배비 포함</p><button type="button" class="copy" id="copy">명세서 복사</button><p class="cmsg" id="cmsg" role="status"></p>
+const show=()=>{if(!READY)return;const r=rate(n),e=P*(1-r),books=n*12;bill.innerHTML=`<h3>주문 명세서</h3><div class="row"><span>${esc(TITLE)}</span><span>${n}묶음 · ${books}권</span></div><div class="row"><span>한 권 정가</span><span>${won(P)}</span></div>${r?`<div class="row dc"><span>묶음 할인 ${Math.round(r*100)}%</span><span>한 권당 −${won(P*r)}</span></div><div class="row"><span>한 권 값</span><span>${won(e)}</span></div><div class="row dc"><span>할인 합계</span><span>−${won(P*r*books)}</span></div>`:''}<div class="row sum"><span>총액</span><b>${won(e*books)}</b></div><p class="vat">부가세 · 택배비 포함</p><button type="button" class="copy" id="copy">명세서 복사</button><p class="cmsg" id="cmsg" role="status"></p>
 <form class="ship" id="ship" novalidate><h3>받으실 곳</h3>
 <label for="nm">받는 분</label><input id="nm" autocomplete="name" maxlength="40" required>
 <label for="ph">휴대폰 <small>결제 안내와 배송 소식을 문자로 드립니다</small></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
