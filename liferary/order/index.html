@@ -245,6 +245,7 @@ const show=()=>{if(!READY)return;const r=rate(n),e=P*(1-r),books=n*12;bill.inner
 <label for="memo">남기실 말 <small>있으시면</small></label><textarea id="memo" rows="2" maxlength="500" placeholder="예: 경비실에 맡겨 주세요"></textarea>
 <label class="agree"><input type="checkbox" id="ag"><span>주문과 배송을 위해 받는 분 성함 · 휴대폰 · 주소를 모으고 쓰는 데 동의합니다. <small>(필수)</small></span></label>
 <details class="priv"><summary>자세히 보기</summary><p>모으는 것: 받는 분 성함, 휴대폰 번호, 주소, 행사 날짜와 남기신 말(적으신 경우). 쓰는 곳: 결제 안내, 인쇄와 배송, 배송 소식 문자. 보관: 전자상거래법에 따라 계약 기록으로 5년 보관한 뒤 지웁니다. 동의하지 않으시면 주문을 받을 수 없습니다.</p></details>
+<label class="agree"><input type="checkbox" id="rf"><span>책은 주문을 받은 뒤 이 주문만을 위해 새로 찍습니다. 인쇄에 들어가기 전에는 언제든 전액 돌려드리고, 인쇄가 시작된 뒤에는 취소가 어렵습니다. 파본이나 잘못 찍힌 책은 바로 새로 보내 드립니다. <small>(필수)</small></span></label>
 ${SAMPLE?`<p class="fnote" style="color:#26302d;background:#efe3c8;margin-top:14px"><b>견본이라 실제 주문은 되지 않아요.</b><br>손님 책 뒤표지 QR로 열리면 여기서 주문이 들어갑니다.</p>`:`<button class="btn pay" type="submit" id="send">주문 남기기</button>`}<p class="cmsg" id="pmsg" role="status"></p></form>`;bill.hidden=false;
 const txt=`${TITLE} 추가 주문\n${n}묶음 · ${books}권\n한 권 ${won(e)}${r?` (정가 ${won(P)}에서 ${Math.round(r*100)}% 할인)`:''}\n총액 ${won(e*books)} (부가세·택배비 포함)\n${location.origin}${location.pathname}?b=${encodeURIComponent(BOOK)}${REF?'&ref='+encodeURIComponent(REF):''}`;
 const pmsg=document.getElementById('pmsg'),zipbox=document.getElementById('zipbox');
@@ -258,6 +259,7 @@ document.getElementById('ship').onsubmit=async ev=>{ev.preventDefault();if(SAMPL
  if(!/^01[0-9]{8,9}$/.test(ph)){pmsg.textContent='휴대폰 번호를 다시 확인해 주세요.';return document.getElementById('ph').focus()}
  if(v('ad1').length<4){pmsg.textContent='받으실 주소를 적어 주세요.';return document.getElementById('ad1').focus()}
  if(!document.getElementById('ag').checked){pmsg.textContent='개인정보 동의에 체크해 주세요.';return document.getElementById('ag').focus()}
+ if(!document.getElementById('rf').checked){pmsg.textContent='취소·환불 안내를 읽고 체크해 주세요.';return document.getElementById('rf').focus()}
  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='남기는 중…';pmsg.className='cmsg';pmsg.textContent='';
  try{const res=await fetch(`${SUPA}/rest/v1/rpc/liferary_order_place`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},
    body:JSON.stringify({p_book:BOOK,p_bundles:n,p_name:v('nm'),p_phone:ph,p_zip:v('zip'),p_addr1:v('ad1'),p_addr2:v('ad2')||null,p_event_date:v('dt')||null,p_memo:v('memo')||null,p_ref:REF||null,p_agree:true})});
