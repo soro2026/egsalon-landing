@@ -5,7 +5,7 @@
 <meta name="description" content="받으신 두 권을 선물로 건네는 법, 열두 권으로 작은 출판기념회를 여는 법, 그리고 같은 책을 열두 권 한 묶음으로 다시 주문하는 곳입니다.">
 <meta property="og:title" content="라이프러리 · 온라인 주문">
 <meta property="og:description" content="이 책을 어떻게 건넬까요. 두 권은 선물로, 열두 권은 작은 출판기념회로.">
-<meta property="og:image" content="https://egsalon.com/liferary/order/books/whale/front.jpg">
+<meta property="og:image" content="https://egsalon.com/liferary/renoir.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -189,16 +189,18 @@ footer{padding:26px 0 40px}
 <script>
 {
 const SUPA='https://cyhlotwdisjvoxvfkpnd.supabase.co',KEY='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR';
-const QS=new URLSearchParams(location.search),BOOK=(QS.get('b')||'').trim().toLowerCase(),REF=(QS.get('ref')||'').slice(0,40);
+const QS=new URLSearchParams(location.search),BOOK=(QS.get('b')||'').trim().toLowerCase(),REF=(QS.get('ref')||'').slice(0,40),SAMPLE=REF==='sample';
 const noBook=m=>{document.getElementById('page').hidden=true;document.getElementById('nobook').hidden=false;document.getElementById('nobook').style.display='grid';if(m)document.getElementById('nobookmsg').textContent=m};
 const VALID=/^[a-z0-9_-]{2,30}$/.test(BOOK);if(!VALID)noBook();
-let BD=16;
+let BD=16,IMG='';
 const stage=document.getElementById('stage'),bk=document.getElementById('book'),sh=document.getElementById('sh');
 const BW=148,BH=210;let u=2,rx=-8,ry=24,vx=0,vy=0,drag=null,auto=true;
-const fc=(c,w,h,t,img,x='')=>`<div class="f ${c}" style="width:${w*u}px;height:${h*u}px;left:${-w*u/2}px;top:${-h*u/2}px;transform:${t};${img?`background-image:url(books/${BOOK}/${img}.jpg);`:''}${x}"></div>`;
+/* 그림이 없으면(손님 책 그림은 공개 저장소에 두지 않음) 제목만 얹은 책 모형 */
+const PLAIN={front:'background:#3d5a55',back:'background:#f2eee3',spine:'background:#34504b',fflap:'background:#f2eee3'};
+const fc=(c,w,h,t,img,x='')=>`<div class="f ${c}" style="width:${w*u}px;height:${h*u}px;left:${-w*u/2}px;top:${-h*u/2}px;transform:${t};${img?(IMG?`background-image:url(${IMG}${img}.jpg);`:PLAIN[img]):''}${x}">${img==='front'&&!IMG?`<div style="position:absolute;right:12%;top:9%;writing-mode:vertical-rl;font:700 ${u*13}px 'Gowun Batang',serif;color:#f4f1ea;letter-spacing:.15em">${esc(TITLE)}</div><div style="position:absolute;left:10%;bottom:7%;font:400 ${u*6}px Georgia,serif;color:#e3a83c">Liferary</div>`:''}</div>`;
 const build=()=>{u=Math.min(stage.clientWidth*0.62/BW,stage.clientHeight*0.8/BH);const w=BW*u,h=BH*u,d=BD*u;
 bk.innerHTML=fc('',BW,BH,`translateZ(${d/2}px)`,'front')+fc('',BW,BH,`rotateY(180deg) translateZ(${d/2}px)`,'back')+fc('',BD,BH,`rotateY(-90deg) translateZ(${w/2}px)`,'spine')+fc('pg',BD-0.6,BH-1,`rotateY(90deg) translateZ(${w/2-1}px)`,'','--dir:90deg')+fc('pg',BW-1,BD-0.6,`rotateX(90deg) translateZ(${h/2-0.5}px)`,'','--dir:0deg')+fc('pg',BW-1,BD-0.6,`rotateX(-90deg) translateZ(${h/2-0.5}px)`,'','--dir:0deg')+fc('wh',BW-1,BH-1,`translateZ(${d/2-1}px) rotateY(180deg)`)+fc('wh',BW-1,BH-1,`translateZ(${-d/2+1}px)`)+
-`<div class="f" style="left:${w/2}px;top:${-h/2}px;width:${90*u}px;height:${h}px;transform-origin:0 50%;transform:translateZ(${d/2-0.6}px) rotateY(-180.6deg);background-image:url(books/${BOOK}/fflap.jpg)"></div>`;
+`<div class="f" style="left:${w/2}px;top:${-h/2}px;width:${90*u}px;height:${h}px;transform-origin:0 50%;transform:translateZ(${d/2-0.6}px) rotateY(-180.6deg);${IMG?`background-image:url(${IMG}fflap.jpg)`:PLAIN.fflap}"></div>`;
 sh.style.cssText=`width:${w*1.2}px;height:${d*2+24}px;margin-left:${-w*0.6}px;margin-top:${h*0.5+4}px`;spin()};
 const spin=()=>{bk.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -206,7 +208,7 @@ const tick=()=>{if(!drag){if(auto&&!still)ry+=0.25;else{ry+=vy;rx+=vx;vx*=0.93;v
 stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};auto=false});
 stage.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)>4&&!drag.cap){stage.setPointerCapture(e.pointerId);drag.cap=1}drag.x=e.clientX;drag.y=e.clientY;vy=dx*0.4;vx=-dy*0.2;ry+=vy;rx+=vx;spin()});
 const up=()=>{drag=null;setTimeout(()=>{if(!drag)auto=true},2500)};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
-const ro=new ResizeObserver(build);if(VALID){ro.observe(stage);build();tick();document.getElementById('stackimg').src=`books/${BOOK}/stack.jpg`}
+const ro=new ResizeObserver(build);
 
 const steps=[["2주 전","날짜와 자리 잡기","주인공이 편한 낮 시간으로. 단골 식당 방이나 거실이면 됩니다."],["1주 전","열두 권 받기","받는 사람 이름을 붙임쪽지에 적어 한 권씩 붙여 둡니다."],["시작","책 탑 쌓기","상 가운데 책을 쌓고, 주인공 자리는 탑 바로 앞에."],["10분","한 편 낭독","손주가 좋아하는 한 쪽을 소리 내어 읽습니다."],["30분","면지에 사인","주인공이 한 권씩 이름을 부르며 사인합니다. 서두르지 않게."],["마무리","한 장의 사진","책을 든 주인공과 둘러앉은 사람들. 가족 단체 사진방에 남겨 두세요."]];
 document.getElementById('steps').innerHTML=steps.map(s=>`<li><span class="when">${s[0]}</span><div><b>${s[1]}</b><span class="soft">${s[2]}</span></div></li>`).join('');
@@ -225,8 +227,10 @@ const draw=()=>{const r=rate(n),e=P*(1-r);q.textContent=`${n}묶음 · ${n*12}�
 if(!READY){each.textContent='—';return}
 lad.innerHTML=tiers.map(([k,l])=>`<li class="${(n>=4?4:n)==k?'on':''}">${l}<b>${won(P*(1-rate(k)))}</b>${rate(k)?Math.round(rate(k)*100)+'% 할인':'정가'}</li>`).join('');bill.hidden=true};
 const buyB=document.getElementById('buy');buyB.disabled=true;buyB.textContent='불러오는 중…';
-if(VALID)fetch(`${SUPA}/rest/v1/liferary_books?code=eq.${encodeURIComponent(BOOK)}&select=title,subject,unit_price,max_bundles,spine_mm`,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const b=a&&a[0];if(!b)return noBook();
- P=b.unit_price;MAXB=b.max_bundles;TITLE=b.title;BD=+b.spine_mm||16;READY=true;if(n>MAXB)n=MAXB;
+if(VALID)fetch(`${SUPA}/rest/v1/rpc/liferary_book_info`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_code:BOOK})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{if(!b||!b.title)return noBook();
+ P=b.unit_price;MAXB=b.max_bundles;TITLE=b.title;BD=+b.spine_mm||16;IMG=b.img_base||'';READY=true;if(n>MAXB)n=MAXB;
+ const si=document.getElementById('stackimg');if(IMG)si.src=IMG+'stack.jpg';else si.remove();
+ ro.observe(stage);tick();
  document.title=`${b.title} · 온라인 주문 | 라이프러리`;stage.setAttribute('aria-label',`띠지를 두른 책 「${b.title}」을 입체로 돌려 보는 모형`);
  buyB.disabled=false;buyB.textContent='신청하기';build();draw()}).catch(()=>{buyB.textContent='잠시 뒤 다시 열어 주세요';document.getElementById('eachnote').textContent='값을 불러오지 못했습니다. 070-5278-0024';});
 
@@ -241,14 +245,14 @@ const show=()=>{if(!READY)return;const r=rate(n),e=P*(1-r),books=n*12;bill.inner
 <label for="memo">남기실 말 <small>있으시면</small></label><textarea id="memo" rows="2" maxlength="500" placeholder="예: 경비실에 맡겨 주세요"></textarea>
 <label class="agree"><input type="checkbox" id="ag"><span>주문과 배송을 위해 받는 분 성함 · 휴대폰 · 주소를 모으고 쓰는 데 동의합니다. <small>(필수)</small></span></label>
 <details class="priv"><summary>자세히 보기</summary><p>모으는 것: 받는 분 성함, 휴대폰 번호, 주소, 행사 날짜와 남기신 말(적으신 경우). 쓰는 곳: 결제 안내, 인쇄와 배송, 배송 소식 문자. 보관: 전자상거래법에 따라 계약 기록으로 5년 보관한 뒤 지웁니다. 동의하지 않으시면 주문을 받을 수 없습니다.</p></details>
-<button class="btn pay" type="submit" id="send">주문 남기기</button><p class="cmsg" id="pmsg" role="status"></p></form>`;bill.hidden=false;
+${SAMPLE?`<p class="fnote" style="color:#26302d;background:#efe3c8;margin-top:14px"><b>견본이라 실제 주문은 되지 않아요.</b><br>손님 책 뒤표지 QR로 열리면 여기서 주문이 들어갑니다.</p>`:`<button class="btn pay" type="submit" id="send">주문 남기기</button>`}<p class="cmsg" id="pmsg" role="status"></p></form>`;bill.hidden=false;
 const txt=`${TITLE} 추가 주문\n${n}묶음 · ${books}권\n한 권 ${won(e)}${r?` (정가 ${won(P)}에서 ${Math.round(r*100)}% 할인)`:''}\n총액 ${won(e*books)} (부가세·택배비 포함)\n${location.origin}${location.pathname}?b=${encodeURIComponent(BOOK)}${REF?'&ref='+encodeURIComponent(REF):''}`;
 const pmsg=document.getElementById('pmsg'),zipbox=document.getElementById('zipbox');
 document.getElementById('zb').onclick=()=>{if(!window.daum||!daum.Postcode){pmsg.textContent='주소 찾기를 불러오지 못했습니다. 주소를 직접 적어 주세요.';return}
  zipbox.style.display='block';new daum.Postcode({oncomplete:d=>{document.getElementById('zip').value=d.zonecode;document.getElementById('ad1').value=d.roadAddress||d.jibunAddress;zipbox.style.display='none';document.getElementById('ad2').focus()},width:'100%',height:'100%'}).embed(zipbox,{autoClose:true})};
 document.getElementById('zipx').onclick=()=>{zipbox.style.display='none'};
 document.getElementById('dt').onchange=e=>{const v=e.target.value;if(!v)return;const [y,m,d]=v.split('-').map(Number),gap=(new Date(y,m-1,d)-new Date())/864e5;pmsg.className='cmsg';pmsg.textContent=gap<14?'행사까지 2주가 안 남았습니다. 날짜에 맞출 수 있는지 문자로 바로 알려 드립니다.':''};
-document.getElementById('ship').onsubmit=async ev=>{ev.preventDefault();pmsg.className='cmsg err';
+document.getElementById('ship').onsubmit=async ev=>{ev.preventDefault();if(SAMPLE)return;pmsg.className='cmsg err';
  const v=id=>document.getElementById(id).value.trim(),ph=v('ph').replace(/[^0-9]/g,'');
  if(!v('nm')){pmsg.textContent='받는 분 성함을 적어 주세요.';return document.getElementById('nm').focus()}
  if(!/^01[0-9]{8,9}$/.test(ph)){pmsg.textContent='휴대폰 번호를 다시 확인해 주세요.';return document.getElementById('ph').focus()}
