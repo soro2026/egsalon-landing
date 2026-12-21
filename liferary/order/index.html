@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고래는 잘 있나 · 온라인 주문 | 라이프러리</title>
+<meta name="description" content="받으신 두 권을 선물로 건네는 법, 열두 권으로 작은 출판기념회를 여는 법, 그리고 같은 책을 열두 권 한 묶음으로 다시 주문하는 곳입니다.">
+<meta property="og:title" content="고래는 잘 있나 · 온라인 주문">
+<meta property="og:description" content="이 책을 어떻게 건넬까요. 두 권은 선물로, 열두 권은 작은 출판기념회로.">
+<meta property="og:image" content="https://egsalon.com/liferary/order/img/b/front.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2eee7,#1b2422);--ink:light-dark(#26302d,#ece6da);--soft:light-dark(#5d645f,#b9b3a7);--green:#2f4a45;--mus:#e3a83c;--card:light-dark(#fbf8f2,#24302d);--line:light-dark(#ddd5c6,#3a4744)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;display:block}
+.w{max-width:640px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(36px,7vw,72px)}
+h1,h2,h3,.serif{font-family:"Gowun Batang",serif;font-weight:700}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.15;margin:0 0 14px}
+h2{font-size:clamp(26px,6vw,34px);line-height:1.2;margin:0 0 12px}
+h3{font-size:20px;line-height:1.35;margin:0 0 6px}
+p{margin:0 0 14px}
+.soft{color:var(--soft)}
+.small{font-size:13px;color:var(--soft)}
+.hero{background:var(--green);color:#f2eee7;padding-top:28px}
+.hero .w{display:grid;gap:22px}
+.brand{font-size:14px;opacity:.85}.brand i{font-family:Georgia,serif;font-size:17px;margin-right:6px}
+#stage{position:relative;height:clamp(340px,62vw,480px);perspective:1600px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#book{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d}
+#book .f{position:absolute;background-size:100% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#book .pg{background:repeating-linear-gradient(var(--dir),#f7f2e7 0 1px,#e6dfd0 1px 2.4px)}
+#book .wh{background:#f4efe5}
+.sh{position:absolute;left:50%;top:48%;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(24px);pointer-events:none}
+.hint{text-align:center;font-size:10px;letter-spacing:.02em;color:rgba(242,238,231,.45);margin:-10px 0 0}
+.hero p{color:#dcd6c9;font-size:17px}
+.jump{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:30px}
+.jump a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:500;padding:13px 10px;border-radius:999px;min-height:48px;border:1.5px solid #f2eee7;color:#f2eee7}
+.jump a.on{background:var(--mus);border-color:var(--mus);color:#26302d}
+.jump a:focus-visible,.btn:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.pair div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.pair b{display:block;font-family:"Gowun Batang",serif;font-size:19px;margin-bottom:4px}
+.note{border-left:3px solid var(--mus);padding:4px 0 4px 16px;margin:20px 0;font-family:"Gowun Batang",serif;font-size:18px;line-height:1.75}
+.party{background:var(--mus);color:#26302d}
+.party .soft{color:#4f4228}
+.party .lead{font-size:17px}
+.scene{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid rgba(38,48,45,.25)}
+.scene:first-of-type{border-top:0}
+.scene .t{font-family:"Gowun Batang",serif;font-size:15px;font-weight:700;line-height:1.3;padding-top:5px}
+.scene .t span{display:block;font-size:30px;line-height:1}
+.scene q{display:block;quotes:none;font-family:"Gowun Batang",serif;font-size:19px;line-height:1.75;margin-bottom:8px}
+.hero2{width:100%;border-radius:6px;margin:8px 0 18px;box-shadow:0 18px 36px -16px rgba(0,0,0,.45)}
+.pic{width:100%;max-width:420px;border-radius:4px;margin:6px 0 14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.sign{background:#fbf8f2;color:#26302d;border-radius:4px;padding:18px 20px;margin:10px 0 4px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);transform:rotate(-1.2deg);max-width:340px}
+.sign .hand{font-family:"Gowun Batang",serif;font-size:21px;line-height:1.6}
+.sign .hand em{font-style:normal;display:block;text-align:right;font-size:18px}
+.photo{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:end;margin:26px 0 6px}
+.photo img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.steps{list-style:none;margin:20px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li b{font-family:"Gowun Batang",serif;font-size:18px;display:block}
+.steps .when{font-size:14px;font-weight:700;color:light-dark(var(--green),var(--mus));padding-top:3px}
+.bag{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.bag li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.order{background:var(--green);color:#f2eee7}
+.order .soft,.order .small{color:#c9c3b6}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 4px}
+.price b{font-family:"Gowun Batang",serif;font-size:44px;line-height:1}
+.qty{display:flex;align-items:center;gap:10px;margin:22px 0 14px;flex-wrap:wrap}
+.qty button{width:48px;height:48px;border-radius:50%;border:1.5px solid #f2eee7;background:none;color:#f2eee7;font-size:22px;cursor:pointer}
+.qty output{font-size:18px;min-width:120px;text-align:center}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:999px;background:var(--mus);color:#26302d;font:700 17px "Noto Sans KR",sans-serif;cursor:pointer;min-height:52px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.ladder{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ladder li{border:1.5px solid rgba(242,238,231,.35);border-radius:6px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.45;color:#c9c3b6}
+.ladder li b{display:block;font-size:16px;color:#f2eee7}
+.ladder li.on{border-color:var(--mus);background:rgba(227,168,60,.14)}
+.ladder li.on b{color:var(--mus)}
+.bill{background:#fbf8f2;color:#26302d;border-radius:6px;padding:20px;margin-top:16px}
+.bill h3{font-size:18px;margin:0 0 10px}
+.bill .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #d7cfbf;font-size:15px}
+.bill .dc{color:#a5651a}
+.bill .sum{border-bottom:0;border-top:2px solid #26302d;margin-top:8px;padding-top:12px;font-weight:700;font-size:18px}
+.bill .sum b{font-family:"Gowun Batang",serif;font-size:26px}
+.bill .vat{font-size:13px;color:#5d645f;text-align:right;margin:4px 0 0}
+.copy{display:block;width:100%;margin-top:16px;min-height:48px;border:1.5px solid #26302d;border-radius:999px;background:none;color:#26302d;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}.copy:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.cmsg{margin:10px 0 0;font-size:14px;color:#5d645f}.cmsg textarea{display:block;width:100%;margin-top:8px;font:16px/1.5 "Noto Sans KR",sans-serif;border:1px solid #d7cfbf;border-radius:4px;padding:8px}
+.err{color:#a3361f;font-weight:500}
+.fh{margin:34px 0 8px;font-size:20px}.flow{list-style:none;margin:0;padding:0;position:relative}.flow li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;position:relative}.flow li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--mus);margin:7px 0 0 5px}.flow li:not(:last-child)::after{content:"";position:absolute;left:10px;top:30px;bottom:-8px;width:2px;background:rgba(242,238,231,.3)}.flow b{display:block;font-family:"Gowun Batang",serif;font-size:17px}.flow span{font-size:14px;color:#c9c3b6}.flow em{font-style:normal;font-size:14px;font-weight:700;color:var(--mus);white-space:nowrap;padding-top:3px}.fnote{margin:12px 0 18px;padding:12px 14px;border-radius:6px;background:rgba(227,168,60,.14);font-size:15px}
+.ship{margin-top:22px;border-top:2px solid #26302d;padding-top:16px;display:grid;gap:6px}.ship h3{margin:0 0 4px}.ship label{font-size:14px;font-weight:700;margin-top:8px}.ship small{font-weight:400;color:#5d645f}.ship input,.ship textarea{width:100%;font:16px "Noto Sans KR",sans-serif;padding:11px 12px;min-height:46px;border:1px solid #cfc6b4;border-radius:6px;background:#fff;color:#26302d}.ship input:focus,.ship textarea:focus{outline:3px solid var(--mus);outline-offset:1px}.zr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.zb{min-height:46px;padding:0 14px;border:1.5px solid #26302d;border-radius:6px;background:none;color:#26302d;font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}.pay{margin-top:14px;background:#2f4a45;color:#f2eee7}
+.agree{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;margin-top:14px;font-size:14px;font-weight:400!important}.agree input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:#2f4a45}
+details.priv{font-size:13px;color:#5d645f;margin:2px 0 0 34px}details.priv summary{cursor:pointer;text-decoration:underline}details.priv p{margin:6px 0 0}
+#zipbox{display:none;border:1px solid #cfc6b4;border-radius:6px;overflow:hidden;height:420px;position:relative;margin-top:6px}#zipbox button{position:absolute;right:6px;top:6px;z-index:2;border:0;background:#26302d;color:#fff;border-radius:4px;padding:4px 10px;cursor:pointer}
+.done{text-align:left}.done .no{font-family:"Gowun Batang",serif;font-size:26px;margin:4px 0 14px}.done ol{margin:10px 0 0;padding-left:20px}.done li{margin:4px 0}
+footer{padding:26px 0 40px}
+.biz{margin-top:14px;font-size:12px;line-height:1.7;color:var(--soft)}.biz p{margin:0}.biz a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header class="hero">
+ <div class="w">
+  <div class="brand"><i>Liferary</i>살아온 이야기</div>
+  <div id="stage" role="img" aria-label="회화 표지에 띠지를 두른 책 「고래는 잘 있나」를 입체로 돌려 보는 모형"><div class="sh" id="sh"></div><div id="book"></div></div><p class="hint">손가락으로 끌어 책을 돌려 보세요</p>
+  <div>
+   <h1>이 책을<br>어떻게 건넬까요</h1>
+   <p>받으신 두 권으로 할 수 있는 일, 열두 권으로 할 수 있는 일을 적어 두었습니다. 우리에게는 아직 낯선 풍경이라, 작은 길잡이가 있으면 좋겠다 싶었습니다.</p>
+  </div>
+  <nav class="jump"><a href="#gift">두 권, 선물로</a><a href="#party" class="on">열두 권, 출판기념회</a></nav>
+ </div>
+</header>
+
+<section class="band" id="gift">
+ <div class="w">
+  <h2>두 권은<br>정중한 선물로</h2>
+  <p>처음 받으신 두 권은 한 권씩 제자리가 있습니다. 둘 다 서랍에 두지 마시고, 하나는 꼭 손에서 손으로 건네 보세요.</p>
+  <div class="pair">
+   <div><b>한 권은 그분께</b><span class="soft">주인공의 책장, 늘 앉으시는 자리 옆에.</span></div>
+   <div><b>한 권은 다음 사람께</b><span class="soft">손주, 멀리 사는 형제, 그분을 오래 아신 분께.</span></div>
+  </div>
+  <p>건넬 때는 봉투 없이, 띠지를 두른 그대로가 좋습니다. 띠지에 그분 얼굴이 있으니까요. 메모 한 장만 면지 사이에 끼워 두세요.</p>
+  <div class="note">“어머니 이야기가 책이 됐어요.<br>열한 번째 이야기부터 읽어 보세요.”</div>
+  <p class="soft">어느 편부터 읽으라고 콕 집어 드리면, 받는 분이 바로 책을 펼칩니다.</p>
+ </div>
+</section>
+
+<section class="party band" id="party">
+ <div class="w">
+  <h2>열두 권이면,<br>작은 출판기념회를</h2>
+  <p class="lead">거창한 잔치가 아닙니다. 거실 한쪽, 단골 식당의 방 한 칸이면 충분합니다. 책 주인공을 가운데 모시고, 가족과 가까운 이웃 열 명 남짓. 한 시간이면 넉넉합니다.</p>
+  <img class="hero2" src="img/party2.jpg" alt="국숫집 식탁에 가족과 이웃이 둘러앉아, 할머니가 책에 사인하고 손주들이 지켜보며 사람들이 책을 읽고 사진을 찍는 출판기념회 그림">
+  <p class="soft">그날의 모습을 김말순 여사님 댁으로 그려 보았습니다.</p>
+
+  <div class="scene"><div class="t"><span>1</span>상 위의<br>책 탑</div><div>
+   <q>국숫집 단골 식탁 위에 책 열두 권이 탑처럼 쌓여 있다. 맨 위 한 권만 띠지를 벗겨 두었다. 여사님은 자꾸 그 탑을 손바닥으로 쓸어 본다.</q>
+   <p class="soft">책은 포장을 뜯어 보이게 쌓아 두세요. 오는 사람마다 한 번씩 들어 봅니다.</p></div></div>
+
+  <div class="scene"><div class="t"><span>2</span>한 편<br>소리 내어</div><div>
+   <q>열 살 손녀가 일어나 첫 번째 이야기의 첫 쪽을 읽는다. “천장으로 산다는 건…” 여사님은 창밖을 보는 척하신다.</q>
+   <p class="soft">낭독은 손주에게 맡기세요. 짧은 한 쪽이면 됩니다. 박수는 저절로 나옵니다.</p></div></div>
+
+  <div class="scene"><div class="t"><span>3</span>면지에<br>사인</div><div>
+   <q>여사님이 굵은 펜을 쥐고 첫 장 빈 종이를 한참 내려다본다. 그리고 천천히 쓴다.</q>
+   <img class="pic" src="img/sign.jpg" alt="국숫집 나무 식탁에서 할머니의 손이 펼친 책 면지에 펜으로 사인하는 그림. 옆에는 책이 쌓여 있고 국수 한 그릇이 놓여 있다">
+   <div class="sign"><div class="hand">수아야,<br>할매 이야기 잘 들어 줘서 고맙다.<em>2027년 봄, 김말순</em></div></div>
+   <p class="soft">사인은 주인공이, 받는 사람 이름은 미리 붙임쪽지로. 글씨가 서툴러도 그게 가장 귀한 쪽이 됩니다.</p></div></div>
+
+  <div class="scene"><div class="t"><span>4</span>이웃에게<br>한 권씩</div><div>
+   <q>옆집 할머니가 책을 받아 들고 띠지 사진을 손가락으로 짚는다. “아이고, 니 사진이 책에 다 나왔네.” 여사님은 손사래를 치면서도 다음 권에 이름을 또 쓴다.</q>
+   <p class="soft">사인한 책을 주인공이 직접 건네게 해 주세요. 받는 쪽보다 건네는 쪽이 더 오래 기억합니다.</p></div></div>
+
+  <div class="photo"><img src="img/malsun.jpg" alt="환하게 웃는 할머니 사진(견본)"><p class="small" style="color:#4f4228">김말순 여사님은 견본 책의 주인공으로 지은 인물이고, 사진도 견본입니다. 장면 그림도 견본입니다.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="w">
+  <h2>그날의 순서</h2>
+  <p class="soft">이대로 하지 않으셔도 됩니다. 처음이라 막막하실 때 펼쳐 보는 쪽지 정도로 여겨 주세요.</p>
+  <ol class="steps" id="steps"></ol>
+  <h3 style="margin-top:30px">챙길 것</h3>
+  <ul class="bag" id="bag"></ul>
+ </div>
+</section>
+
+<section class="order band" id="order">
+ <div class="w" id="orderBox">
+  <h2>열두 권 한 묶음</h2>
+  <p class="soft">같은 책을 그대로 다시 찍어 보내 드립니다. 책을 만드는 공정에서는 열두 권이 가장 알뜰하게 나오는 단위입니다. 낱권으로 찍으면 값이 올라가서, 열두 권 한 묶음으로 찍어 한 권 값을 낮췄습니다.</p>
+  <div class="price"><b id="each">22,000원</b><span id="eachnote">한 권 값</span></div>
+  <ul class="ladder" id="ladder"></ul>
+  <div class="qty"><button type="button" id="minus" aria-label="한 묶음 빼기">−</button><output id="q" aria-live="polite">1묶음 · 12권</output><button type="button" id="plus" aria-label="한 묶음 더하기">+</button></div>
+  <button class="btn" type="button" id="buy">신청하기</button>
+  <div class="bill" id="bill" hidden></div>
+  <h3 class="fh">주문하시면 이렇게 갑니다</h3>
+  <ol class="flow" id="flow"></ol>
+  <p class="fnote">출판기념회 날짜가 있으시면 <b>2주 전</b>까지 주문해 주세요.</p>
+  <p class="small">값은 부가세와 택배비를 모두 넣은 값입니다.</p>
+ </div>
+</section>
+
+<footer><div class="w small"><i style="font-family:Georgia,serif">Liferary</i> 살아온 이야기 · 부모님 이야기를 듣고, 그 삶에서 피어난 이야기를 한 권에 담아 손주에게 건넵니다.
+ <div class="biz">
+  <p>상호 이지EG유니버스 · 대표 조신영 · 사업자등록번호 265-17-02898</p>
+  <p>경상북도 포항시 북구 흥해읍 동해대로1574번길 13, 다308호</p>
+  <p>상담 <a href="tel:07052780024">070-5278-0024</a> · 메일 <a href="mailto:lonelywalden@gmail.com">lonelywalden@gmail.com</a> · <a href="/terms.html">이용약관</a></p>
+ </div>
+</div></footer>
+
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" async></script>
+<script>
+{
+const SUPA='https://cyhlotwdisjvoxvfkpnd.supabase.co',KEY='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR',BOOK='whale';
+const REF=(new URLSearchParams(location.search).get('ref')||'').slice(0,40);
+const stage=document.getElementById('stage'),bk=document.getElementById('book'),sh=document.getElementById('sh');
+const BW=148,BH=210,BD=16;let u=2,rx=-8,ry=24,vx=0,vy=0,drag=null,auto=true;
+const fc=(c,w,h,t,img,x='')=>`<div class="f ${c}" style="width:${w*u}px;height:${h*u}px;left:${-w*u/2}px;top:${-h*u/2}px;transform:${t};${img?`background-image:url(img/b/${img}.jpg);`:''}${x}"></div>`;
+const build=()=>{u=Math.min(stage.clientWidth*0.62/BW,stage.clientHeight*0.8/BH);const w=BW*u,h=BH*u,d=BD*u;
+bk.innerHTML=fc('',BW,BH,`translateZ(${d/2}px)`,'front')+fc('',BW,BH,`rotateY(180deg) translateZ(${d/2}px)`,'back')+fc('',BD,BH,`rotateY(-90deg) translateZ(${w/2}px)`,'spine')+fc('pg',BD-0.6,BH-1,`rotateY(90deg) translateZ(${w/2-1}px)`,'','--dir:90deg')+fc('pg',BW-1,BD-0.6,`rotateX(90deg) translateZ(${h/2-0.5}px)`,'','--dir:0deg')+fc('pg',BW-1,BD-0.6,`rotateX(-90deg) translateZ(${h/2-0.5}px)`,'','--dir:0deg')+fc('wh',BW-1,BH-1,`translateZ(${d/2-1}px) rotateY(180deg)`)+fc('wh',BW-1,BH-1,`translateZ(${-d/2+1}px)`)+
+`<div class="f" style="left:${w/2}px;top:${-h/2}px;width:${90*u}px;height:${h}px;transform-origin:0 50%;transform:translateZ(${d/2-0.6}px) rotateY(-180.6deg);background-image:url(img/b/fflap.jpg)"></div>`;
+sh.style.cssText=`width:${w*1.2}px;height:${d*2+24}px;margin-left:${-w*0.6}px;margin-top:${h*0.5+4}px`;spin()};
+const spin=()=>{bk.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{if(!drag){if(auto&&!still)ry+=0.25;else{ry+=vy;rx+=vx;vx*=0.93;vy*=0.93}rx=Math.max(-60,Math.min(60,rx));spin()}requestAnimationFrame(tick)};
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};auto=false});
+stage.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)>4&&!drag.cap){stage.setPointerCapture(e.pointerId);drag.cap=1}drag.x=e.clientX;drag.y=e.clientY;vy=dx*0.4;vx=-dy*0.2;ry+=vy;rx+=vx;spin()});
+const up=()=>{drag=null;setTimeout(()=>{if(!drag)auto=true},2500)};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+const ro=new ResizeObserver(build);ro.observe(stage);build();tick();
+
+const steps=[["2주 전","날짜와 자리 잡기","주인공이 편한 낮 시간으로. 단골 식당 방이나 거실이면 됩니다."],["1주 전","열두 권 받기","받는 사람 이름을 붙임쪽지에 적어 한 권씩 붙여 둡니다."],["시작","책 탑 쌓기","상 가운데 책을 쌓고, 주인공 자리는 탑 바로 앞에."],["10분","한 편 낭독","손주가 좋아하는 한 쪽을 소리 내어 읽습니다."],["30분","면지에 사인","주인공이 한 권씩 이름을 부르며 사인합니다. 서두르지 않게."],["마무리","한 장의 사진","책을 든 주인공과 둘러앉은 사람들. 가족 단체 사진방에 남겨 두세요."]];
+document.getElementById('steps').innerHTML=steps.map(s=>`<li><span class="when">${s[0]}</span><div><b>${s[1]}</b><span class="soft">${s[2]}</span></div></li>`).join('');
+const bag=["굵은 펜 두 자루","이름 붙임쪽지","꽃 한 송이","주인공이 좋아하는 음식 한 가지","책갈피 끈 대신 메모지"];
+document.getElementById('bag').innerHTML=bag.map(b=>`<li>${b}</li>`).join('');
+
+/* 값 — 화면은 보여 주기만 한다. 실제 금액은 DB(liferary_order_place)가 다시 계산한다 */
+let n=1,P=22000,MAXB=10,TITLE='고래는 잘 있나';
+const rate=k=>k>=4?.15:k==3?.10:k==2?.05:0,won=v=>Math.round(v).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=document.getElementById('q'),each=document.getElementById('each'),note=document.getElementById('eachnote'),bill=document.getElementById('bill'),lad=document.getElementById('ladder');
+const flow=[["주문","신청과 결제 안내","주문을 남기시면 결제 안내 문자를 보내 드립니다. 결제가 확인되면 바로 인쇄에 들어갑니다.","1일"],["인쇄","같은 판으로 다시 인쇄","처음 받으신 책과 똑같이 찍습니다.","5~7일"],["제본","제본과 띠지, 한 권씩 검수","날개를 접고 띠지를 두른 뒤 한 권씩 넘겨 봅니다.","1~2일"],["배송","택배로 한 상자","열두 권씩 한 상자에 담아 보냅니다.","1~2일"]];
+document.getElementById('flow').innerHTML=flow.map(f=>`<li><div><b>${f[1]}</b><span>${f[2]}</span></div><em>${f[3]}</em></li>`).join('')+'<li><div><b>받으시기까지</b><span>주말과 공휴일은 빼고 셉니다.</span></div><em>약 2주</em></li>';
+const tiers=[[1,'1묶음'],[2,'2묶음'],[3,'3묶음'],[4,'4묶음 이상']];
+const draw=()=>{const r=rate(n),e=P*(1-r);q.textContent=`${n}묶음 · ${n*12}권`;each.textContent=won(e);note.textContent=r?`한 권 값 · ${Math.round(r*100)}% 할인`:'한 권 값';
+lad.innerHTML=tiers.map(([k,l])=>`<li class="${(n>=4?4:n)==k?'on':''}">${l}<b>${won(P*(1-rate(k)))}</b>${rate(k)?Math.round(rate(k)*100)+'% 할인':'정가'}</li>`).join('');bill.hidden=true};
+fetch(`${SUPA}/rest/v1/liferary_books?code=eq.${BOOK}&select=title,unit_price,max_bundles`,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(r=>r.ok?r.json():[]).then(a=>{if(a&&a[0]){P=a[0].unit_price;MAXB=a[0].max_bundles;TITLE=a[0].title;if(n>MAXB)n=MAXB;draw()}}).catch(()=>{});
+
+const show=()=>{const r=rate(n),e=P*(1-r),books=n*12;bill.innerHTML=`<h3>주문 명세서</h3><div class="row"><span>${esc(TITLE)}</span><span>${n}묶음 · ${books}권</span></div><div class="row"><span>한 권 정가</span><span>${won(P)}</span></div>${r?`<div class="row dc"><span>묶음 할인 ${Math.round(r*100)}%</span><span>한 권당 −${won(P*r)}</span></div><div class="row"><span>한 권 값</span><span>${won(e)}</span></div><div class="row dc"><span>할인 합계</span><span>−${won(P*r*books)}</span></div>`:''}<div class="row sum"><span>총액</span><b>${won(e*books)}</b></div><p class="vat">부가세 · 택배비 포함</p><button type="button" class="copy" id="copy">명세서 복사</button><p class="cmsg" id="cmsg" role="status"></p>
+<form class="ship" id="ship" novalidate><h3>받으실 곳</h3>
+<label for="nm">받는 분</label><input id="nm" autocomplete="name" maxlength="40" required>
+<label for="ph">휴대폰 <small>결제 안내와 배송 소식을 문자로 드립니다</small></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
+<label for="zip">주소</label><div class="zr"><input id="zip" inputmode="numeric" autocomplete="postal-code" placeholder="우편번호" maxlength="10"><button type="button" class="zb" id="zb">주소 찾기</button></div>
+<div id="zipbox"><button type="button" id="zipx" aria-label="주소 찾기 닫기">닫기</button></div>
+<input id="ad1" autocomplete="address-line1" placeholder="기본 주소" maxlength="200" required><input id="ad2" autocomplete="address-line2" placeholder="상세 주소 (동, 호수)" maxlength="200">
+<label for="dt">행사 날짜 <small>있으시면</small></label><input id="dt" type="date">
+<label for="memo">남기실 말 <small>있으시면</small></label><textarea id="memo" rows="2" maxlength="500" placeholder="예: 경비실에 맡겨 주세요"></textarea>
+<label class="agree"><input type="checkbox" id="ag"><span>주문과 배송을 위해 받는 분 성함 · 휴대폰 · 주소를 모으고 쓰는 데 동의합니다. <small>(필수)</small></span></label>
+<details class="priv"><summary>자세히 보기</summary><p>모으는 것: 받는 분 성함, 휴대폰 번호, 주소, 행사 날짜와 남기신 말(적으신 경우). 쓰는 곳: 결제 안내, 인쇄와 배송, 배송 소식 문자. 보관: 전자상거래법에 따라 계약 기록으로 5년 보관한 뒤 지웁니다. 동의하지 않으시면 주문을 받을 수 없습니다.</p></details>
+<button class="btn pay" type="submit" id="send">주문 남기기</button><p class="cmsg" id="pmsg" role="status"></p></form>`;bill.hidden=false;
+const txt=`${TITLE} 추가 주문\n${n}묶음 · ${books}권\n한 권 ${won(e)}${r?` (정가 ${won(P)}에서 ${Math.round(r*100)}% 할인)`:''}\n총액 ${won(e*books)} (부가세·택배비 포함)\n${location.origin}${location.pathname}`;
+const pmsg=document.getElementById('pmsg'),zipbox=document.getElementById('zipbox');
+document.getElementById('zb').onclick=()=>{if(!window.daum||!daum.Postcode){pmsg.textContent='주소 찾기를 불러오지 못했습니다. 주소를 직접 적어 주세요.';return}
+ zipbox.style.display='block';new daum.Postcode({oncomplete:d=>{document.getElementById('zip').value=d.zonecode;document.getElementById('ad1').value=d.roadAddress||d.jibunAddress;zipbox.style.display='none';document.getElementById('ad2').focus()},width:'100%',height:'100%'}).embed(zipbox,{autoClose:true})};
+document.getElementById('zipx').onclick=()=>{zipbox.style.display='none'};
+document.getElementById('dt').onchange=e=>{const v=e.target.value;if(!v)return;const [y,m,d]=v.split('-').map(Number),gap=(new Date(y,m-1,d)-new Date())/864e5;pmsg.className='cmsg';pmsg.textContent=gap<14?'행사까지 2주가 안 남았습니다. 날짜에 맞출 수 있는지 문자로 바로 알려 드립니다.':''};
+document.getElementById('ship').onsubmit=async ev=>{ev.preventDefault();pmsg.className='cmsg err';
+ const v=id=>document.getElementById(id).value.trim(),ph=v('ph').replace(/[^0-9]/g,'');
+ if(!v('nm')){pmsg.textContent='받는 분 성함을 적어 주세요.';return document.getElementById('nm').focus()}
+ if(!/^01[0-9]{8,9}$/.test(ph)){pmsg.textContent='휴대폰 번호를 다시 확인해 주세요.';return document.getElementById('ph').focus()}
+ if(v('ad1').length<4){pmsg.textContent='받으실 주소를 적어 주세요.';return document.getElementById('ad1').focus()}
+ if(!document.getElementById('ag').checked){pmsg.textContent='개인정보 동의에 체크해 주세요.';return document.getElementById('ag').focus()}
+ const btn=document.getElementById('send');btn.disabled=true;btn.textContent='남기는 중…';pmsg.className='cmsg';pmsg.textContent='';
+ try{const res=await fetch(`${SUPA}/rest/v1/rpc/liferary_order_place`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},
+   body:JSON.stringify({p_book:BOOK,p_bundles:n,p_name:v('nm'),p_phone:ph,p_zip:v('zip'),p_addr1:v('ad1'),p_addr2:v('ad2')||null,p_event_date:v('dt')||null,p_memo:v('memo')||null,p_ref:REF||null,p_agree:true})});
+  const out=await res.json().catch(()=>({}));
+  if(!res.ok){const m=String(out.message||'');throw new Error(m.includes('too_many')?'잠시 뒤에 다시 시도해 주세요.':m.includes('bad_phone')?'휴대폰 번호를 다시 확인해 주세요.':m.includes('bad_address')?'받으실 주소를 다시 확인해 주세요.':'')}
+  document.getElementById('orderBox').innerHTML=`<div class="bill done" tabindex="-1" id="doneBox"><h3>주문을 잘 받았습니다</h3><p style="margin:0">주문번호</p><p class="no">${esc(out.order_no)}</p>
+   <div class="row"><span>${esc(TITLE)}</span><span>${out.copies}권</span></div><div class="row sum"><span>총액</span><b>${won(out.total)}</b></div><p class="vat">부가세 · 택배비 포함</p>
+   <ol><li><b>결제 안내 문자</b>를 ${esc(ph.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'))}로 보내 드립니다. 주말과 공휴일엔 다음 영업일에 갑니다.</li><li>결제가 확인되면 같은 판으로 인쇄에 들어갑니다.</li><li>받으시기까지 약 2주 걸립니다.</li></ol>
+   <p class="small" style="color:#5d645f;margin-top:14px">궁금하신 점은 <a href="tel:07052780024" style="color:inherit">070-5278-0024</a>로 연락 주세요. 이 화면은 캡처해 두시면 좋습니다.</p></div>`;
+  const db=document.getElementById('doneBox');db.scrollIntoView({behavior:'smooth',block:'start'});db.focus({preventScroll:true});
+ }catch(err){btn.disabled=false;btn.textContent='주문 남기기';pmsg.className='cmsg err';pmsg.textContent=err.message||'잠시 문제가 생겼습니다. 다시 한 번 눌러 주시거나 070-5278-0024로 연락 주세요.'}};
+document.getElementById('copy').onclick=async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(txt);m.textContent='복사했습니다. 가족 단톡방에 붙여 넣어 보세요.'}catch(_){m.innerHTML='';const ta=document.createElement('textarea');ta.value=txt;ta.rows=5;ta.readOnly=true;m.append('아래 글을 길게 눌러 복사해 주세요.',ta);ta.select()}};bill.scrollIntoView({behavior:'smooth',block:'nearest'})};
+document.getElementById('minus').onclick=()=>{if(n>1){n--;draw()}};
+document.getElementById('plus').onclick=()=>{if(n<MAXB){n++;draw()}};
+document.getElementById('buy').onclick=show;draw();
+}
+</script>
+</body></html>
