@@ -89,7 +89,7 @@ p{margin:0 0 14px}
 .agree{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;margin-top:14px;font-size:14px;font-weight:400!important}.agree input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:#2f4a45}
 details.priv{font-size:13px;color:#5d645f;margin:2px 0 0 34px}details.priv summary{cursor:pointer;text-decoration:underline}details.priv p{margin:6px 0 0}
 #zipbox{display:none;border:1px solid #cfc6b4;border-radius:6px;overflow:hidden;height:420px;position:relative;margin-top:6px}#zipbox button{position:absolute;right:6px;top:6px;z-index:2;border:0;background:#26302d;color:#fff;border-radius:4px;padding:4px 10px;cursor:pointer}
-.done{text-align:left}.done .no{font-family:"Gowun Batang",serif;font-size:26px;margin:4px 0 14px}.done ol{margin:10px 0 0;padding-left:20px}.done li{margin:4px 0}
+.bank{background:#f3ecdc;border-radius:6px;padding:14px 16px;margin:6px 0 12px}.done{text-align:left}.done .no{font-family:"Gowun Batang",serif;font-size:26px;margin:4px 0 14px}.done ol{margin:10px 0 0;padding-left:20px}.done li{margin:4px 0}
 footer{padding:26px 0 40px}
 .biz{margin-top:14px;font-size:12px;line-height:1.7;color:var(--soft)}.biz p{margin:0}.biz a{color:inherit}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -220,7 +220,7 @@ let n=1,P=0,MAXB=10,TITLE='',READY=false;
 const rate=k=>k>=4?.15:k==3?.10:k==2?.05:0,won=v=>Math.round(v).toLocaleString('ko-KR')+'원';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=document.getElementById('q'),each=document.getElementById('each'),note=document.getElementById('eachnote'),bill=document.getElementById('bill'),lad=document.getElementById('ladder');
-const flow=[["주문","신청과 결제 안내","주문을 남기시면 결제 안내 문자를 보내 드립니다. 결제가 확인되면 바로 인쇄에 들어갑니다.","1일"],["인쇄","같은 판으로 다시 인쇄","처음 받으신 책과 똑같이 찍습니다.","5~7일"],["제본","제본과 띠지, 한 권씩 검수","날개를 접고 띠지를 두른 뒤 한 권씩 넘겨 봅니다.","1~2일"],["배송","택배로 한 상자","열두 권씩 한 상자에 담아 보냅니다.","1~2일"]];
+const flow=[["주문","신청과 계좌이체","주문을 남기시면 바로 입금하실 계좌를 알려 드립니다. 입금이 확인되면 문자를 드리고 인쇄에 들어갑니다.","1일"],["인쇄","같은 판으로 다시 인쇄","처음 받으신 책과 똑같이 찍습니다.","5~7일"],["제본","제본과 띠지, 한 권씩 검수","날개를 접고 띠지를 두른 뒤 한 권씩 넘겨 봅니다.","1~2일"],["배송","택배로 한 상자","열두 권씩 한 상자에 담아 보냅니다.","1~2일"]];
 document.getElementById('flow').innerHTML=flow.map(f=>`<li><div><b>${f[1]}</b><span>${f[2]}</span></div><em>${f[3]}</em></li>`).join('')+'<li><div><b>받으시기까지</b><span>주말과 공휴일은 빼고 셉니다.</span></div><em>약 2주</em></li>';
 const tiers=[[1,'1묶음'],[2,'2묶음'],[3,'3묶음'],[4,'4묶음 이상']];
 const draw=()=>{const r=rate(n),e=P*(1-r);q.textContent=`${n}묶음 · ${n*12}권`;each.textContent=won(e);note.textContent=r?`한 권 값 · ${Math.round(r*100)}% 할인`:'한 권 값';
@@ -237,14 +237,15 @@ if(VALID)fetch(`${SUPA}/rest/v1/rpc/liferary_book_info`,{method:'POST',headers:{
 const show=()=>{if(!READY)return;const r=rate(n),e=P*(1-r),books=n*12;bill.innerHTML=`<h3>주문 명세서</h3><div class="row"><span>${esc(TITLE)}</span><span>${n}묶음 · ${books}권</span></div><div class="row"><span>한 권 정가</span><span>${won(P)}</span></div>${r?`<div class="row dc"><span>묶음 할인 ${Math.round(r*100)}%</span><span>한 권당 −${won(P*r)}</span></div><div class="row"><span>한 권 값</span><span>${won(e)}</span></div><div class="row dc"><span>할인 합계</span><span>−${won(P*r*books)}</span></div>`:''}<div class="row sum"><span>총액</span><b>${won(e*books)}</b></div><p class="vat">부가세 · 택배비 포함</p><button type="button" class="copy" id="copy">명세서 복사</button><p class="cmsg" id="cmsg" role="status"></p>
 <form class="ship" id="ship" novalidate><h3>받으실 곳</h3>
 <label for="nm">받는 분</label><input id="nm" autocomplete="name" maxlength="40" required>
-<label for="ph">휴대폰 <small>결제 안내와 배송 소식을 문자로 드립니다</small></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
+<label for="ph">휴대폰 <small>입금 확인과 배송 소식을 문자로 드립니다</small></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
 <label for="zip">주소</label><div class="zr"><input id="zip" inputmode="numeric" autocomplete="postal-code" placeholder="우편번호" maxlength="10"><button type="button" class="zb" id="zb">주소 찾기</button></div>
 <div id="zipbox"><button type="button" id="zipx" aria-label="주소 찾기 닫기">닫기</button></div>
 <input id="ad1" autocomplete="address-line1" placeholder="기본 주소" maxlength="200" required><input id="ad2" autocomplete="address-line2" placeholder="상세 주소 (동, 호수)" maxlength="200">
 <label for="dt">행사 날짜 <small>있으시면</small></label><input id="dt" type="date">
+<label for="rc">현금영수증 <small>필요하시면 휴대폰 번호나 사업자번호</small></label><input id="rc" inputmode="numeric" maxlength="13" placeholder="비워 두셔도 됩니다">
 <label for="memo">남기실 말 <small>있으시면</small></label><textarea id="memo" rows="2" maxlength="500" placeholder="예: 경비실에 맡겨 주세요"></textarea>
 <label class="agree"><input type="checkbox" id="ag"><span>주문과 배송을 위해 받는 분 성함 · 휴대폰 · 주소를 모으고 쓰는 데 동의합니다. <small>(필수)</small></span></label>
-<details class="priv"><summary>자세히 보기</summary><p>모으는 것: 받는 분 성함, 휴대폰 번호, 주소, 행사 날짜와 남기신 말(적으신 경우). 쓰는 곳: 결제 안내, 인쇄와 배송, 배송 소식 문자. 보관: 전자상거래법에 따라 계약 기록으로 5년 보관한 뒤 지웁니다. 동의하지 않으시면 주문을 받을 수 없습니다.</p></details>
+<details class="priv"><summary>자세히 보기</summary><p>모으는 것: 받는 분 성함, 휴대폰 번호, 주소, 행사 날짜와 남기신 말(적으신 경우). 쓰는 곳: 입금 확인, 현금영수증(적으신 경우), 인쇄와 배송, 배송 소식 문자. 보관: 전자상거래법에 따라 계약 기록으로 5년 보관한 뒤 지웁니다. 동의하지 않으시면 주문을 받을 수 없습니다.</p></details>
 <label class="agree"><input type="checkbox" id="rf"><span>책은 주문을 받은 뒤 이 주문만을 위해 새로 찍습니다. 인쇄에 들어가기 전에는 언제든 전액 돌려드리고, 인쇄가 시작된 뒤에는 취소가 어렵습니다. 파본이나 잘못 찍힌 책은 바로 새로 보내 드립니다. <small>(필수)</small></span></label>
 ${SAMPLE?`<p class="fnote" style="color:#26302d;background:#efe3c8;margin-top:14px"><b>견본이라 실제 주문은 되지 않아요.</b><br>손님 책 뒤표지 QR로 열리면 여기서 주문이 들어갑니다.</p>`:`<button class="btn pay" type="submit" id="send">주문 남기기</button>`}<p class="cmsg" id="pmsg" role="status"></p></form>`;bill.hidden=false;
 const txt=`${TITLE} 추가 주문\n${n}묶음 · ${books}권\n한 권 ${won(e)}${r?` (정가 ${won(P)}에서 ${Math.round(r*100)}% 할인)`:''}\n총액 ${won(e*books)} (부가세·택배비 포함)\n${location.origin}${location.pathname}?b=${encodeURIComponent(BOOK)}${REF?'&ref='+encodeURIComponent(REF):''}`;
@@ -262,13 +263,14 @@ document.getElementById('ship').onsubmit=async ev=>{ev.preventDefault();if(SAMPL
  if(!document.getElementById('rf').checked){pmsg.textContent='취소·환불 안내를 읽고 체크해 주세요.';return document.getElementById('rf').focus()}
  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='남기는 중…';pmsg.className='cmsg';pmsg.textContent='';
  try{const res=await fetch(`${SUPA}/rest/v1/rpc/liferary_order_place`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},
-   body:JSON.stringify({p_book:BOOK,p_bundles:n,p_name:v('nm'),p_phone:ph,p_zip:v('zip'),p_addr1:v('ad1'),p_addr2:v('ad2')||null,p_event_date:v('dt')||null,p_memo:v('memo')||null,p_ref:REF||null,p_agree:true})});
+   body:JSON.stringify({p_book:BOOK,p_bundles:n,p_name:v('nm'),p_phone:ph,p_zip:v('zip'),p_addr1:v('ad1'),p_addr2:v('ad2')||null,p_event_date:v('dt')||null,p_memo:v('memo')||null,p_ref:REF||null,p_agree:true,p_receipt:v('rc')||null})});
   const out=await res.json().catch(()=>({}));
   if(!res.ok){const m=String(out.message||'');throw new Error(m.includes('too_many')?'잠시 뒤에 다시 시도해 주세요.':m.includes('bad_phone')?'휴대폰 번호를 다시 확인해 주세요.':m.includes('bad_address')?'받으실 주소를 다시 확인해 주세요.':'')}
   document.getElementById('orderBox').innerHTML=`<div class="bill done" tabindex="-1" id="doneBox"><h3>주문을 잘 받았습니다</h3><p style="margin:0">주문번호</p><p class="no">${esc(out.order_no)}</p>
    <div class="row"><span>${esc(TITLE)}</span><span>${out.copies}권</span></div><div class="row sum"><span>총액</span><b>${won(out.total)}</b></div><p class="vat">부가세 · 택배비 포함</p>
-   <ol><li><b>결제 안내 문자</b>를 ${esc(ph.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'))}로 보내 드립니다. 주말과 공휴일엔 다음 영업일에 갑니다.</li><li>결제가 확인되면 같은 판으로 인쇄에 들어갑니다.</li><li>받으시기까지 약 2주 걸립니다.</li></ol>
+   ${out.pay&&out.pay.account?`<div class="bank"><p style="margin:0 0 6px;font-weight:700">아래 계좌로 입금해 주세요</p><div class="row"><span>은행</span><span>${esc(out.pay.bank)}</span></div><div class="row"><span>계좌번호</span><span id="acct">${esc(out.pay.account)}</span></div><div class="row"><span>예금주</span><span>${esc(out.pay.holder)}</span></div><div class="row"><span>입금하실 금액</span><b>${won(out.total)}</b></div><div class="row"><span>입금자명</span><span>${esc(v('nm'))}</span></div><div class="row"><span>입금 기한</span><span>${esc(out.pay.due)}</span></div><button type="button" class="copy" id="acopy">계좌번호 복사</button><p class="cmsg" id="amsg" role="status"></p></div><ol><li>입금이 확인되면 ${esc(ph.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'))}로 문자를 드립니다. 기한이 지나도록 입금이 없으면 주문은 정리됩니다.</li>`:`<ol><li><b>결제 안내 문자</b>를 ${esc(ph.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'))}로 보내 드립니다. 주말과 공휴일엔 다음 영업일에 갑니다.</li>`}<li>${out.pay&&out.pay.account?'입금이':'결제가'} 확인되면 같은 판으로 인쇄에 들어갑니다.</li><li>받으시기까지 약 2주 걸립니다.</li></ol>
    <p class="small" style="color:#5d645f;margin-top:14px">궁금하신 점은 <a href="tel:07052780024" style="color:inherit">070-5278-0024</a>로 연락 주세요. 이 화면은 캡처해 두시면 좋습니다.</p></div>`;
+  const ac=document.getElementById('acopy');if(ac)ac.onclick=async()=>{const m=document.getElementById('amsg');try{await navigator.clipboard.writeText(out.pay.account);m.textContent='계좌번호를 복사했습니다.'}catch(_){m.textContent='계좌번호를 길게 눌러 복사해 주세요.'}};
   const db=document.getElementById('doneBox');db.scrollIntoView({behavior:'smooth',block:'start'});db.focus({preventScroll:true});
  }catch(err){btn.disabled=false;btn.textContent='주문 남기기';pmsg.className='cmsg err';pmsg.textContent=err.message||'잠시 문제가 생겼습니다. 다시 한 번 눌러 주시거나 070-5278-0024로 연락 주세요.'}};
 document.getElementById('copy').onclick=async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(txt);m.textContent='복사했습니다. 가족 단톡방에 붙여 넣어 보세요.'}catch(_){m.innerHTML='';const ta=document.createElement('textarea');ta.value=txt;ta.rows=5;ta.readOnly=true;m.append('아래 글을 길게 눌러 복사해 주세요.',ta);ta.select()}};bill.scrollIntoView({behavior:'smooth',block:'nearest'})};
