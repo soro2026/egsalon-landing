@@ -41,6 +41,7 @@ button:disabled{opacity:.5;cursor:default}
 .hint{font-size:13.5px;color:var(--mute);margin:6px 0 0;line-height:1.6}
 .lead{font-size:16px;margin:0 0 6px}
 h2 small{font:400 14px "Gothic A1",sans-serif;color:var(--mute);margin-left:6px}
+.sample{display:flex;gap:18px;align-items:flex-start;margin:6px 0 4px}.sample img{width:84px;height:auto;flex:none;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.18)}.sample p{margin:0}
 .who-pick{display:flex;gap:12px;margin:16px 0 4px}
 .who-pick label{flex:0 1 11em;margin:0;cursor:pointer}
 .who-pick input{position:absolute;opacity:0;width:1px;height:1px}
@@ -57,17 +58,24 @@ section.blk{margin-top:40px}
  <div id="main">
 
  <section id="step1">
- <h1>축하드립니다.<br>이제 부모님과의 첫 전화 수다를 준비합니다</h1>
+ <h1><span class="nm-hi"></span>축하드립니다.<br>이제 부모님과의 첫 전화 수다를 준비합니다</h1>
  <p class="mute lead">첫 통화에 필요한 것부터 여쭙겠습니다. 사진과 이야기 실마리는 신청서를 제출하신 뒤 이어지는 화면에서 받고, 같은 주소로 다시 들어와 채우실 수도 있습니다.</p>
 
  <form id="f" autocomplete="on" novalidate>
- <h2>신청하신 분</h2>
+ <h2 id="h-me">신청하신 분</h2>
  <div class="fld w-name"><label>이름 <em>*</em></label><input name="child_name" required maxlength="40" autocomplete="name"></div>
+ <p class="hint" id="nm-tip" style="display:none;margin-top:4px">이름은 미리 적어 두었습니다. 다르면 고쳐 주세요.</p>
  <div class="f">
   <div class="fld w-tel"><label>휴대폰 <em>*</em></label><input name="child_phone" inputmode="tel" required placeholder="010-0000-0000" autocomplete="tel"></div>
   <div class="fld w-mail"><label>이메일 <em>*</em></label><input name="child_email" type="email" inputmode="email" required placeholder="name@example.com" autocomplete="email"></div>
  </div>
  <p class="hint">진행 소식과 원고 확인 안내를 이 휴대폰과 이메일로 드립니다.</p>
+
+ <h2>견본 책을 먼저 보내 드립니다</h2>
+ <div class="sample"><img src="img/goraeneun_s.jpg" alt="견본 책 「고래는 잘 있나」 앞표지" width="84" height="119">
+  <p class="mute small">라이프러리가 지은 견본 책 『고래는 잘 있나』 한 권을 <span class="nm-call">신청하신 분</span>께 보내 드립니다. 부모님 책이 어떤 모습으로 나오는지 먼저 넘겨 보세요. 완성된 책도 이 주소로 보내 드립니다.</p></div>
+ <div class="fld w-addr"><label>받으실 주소 <em>*</em></label><input name="r1_addr" required maxlength="200" placeholder="도로명 주소와 동·호수까지" autocomplete="street-address"></div>
+ <p class="hint">받는 분과 연락처는 위에 적어 주신 이름과 휴대폰으로 합니다.</p>
 
  <h2>이번 책의 주인공은 어느 분이신가요?</h2>
  <p class="mute small" style="margin:0">한 권에는 한 분의 이야기를 담습니다.</p>
@@ -103,7 +111,7 @@ section.blk{margin-top:40px}
  </section>
 
  <section id="step2">
- <div class="card done"><b>신청서를 잘 받았습니다.</b> 신청 번호 <b id="no"></b><br><span class="mute small">첫 전화는 1월 4일(월)부터 드립니다. 아래 칸은 이 주소로 언제든 다시 들어와 이어서 채우실 수 있습니다.</span></div>
+ <div class="card done"><b><span class="nm-hi"></span>신청서를 잘 받았습니다.</b> 신청 번호 <b id="no"></b><br><span class="mute small">첫 전화는 1월 4일(월)부터 드립니다. 아래 칸은 이 주소로 언제든 다시 들어와 이어서 채우실 수 있습니다.</span></div>
 
  <section class="blk">
  <span class="step-no">하나</span>
@@ -146,18 +154,14 @@ section.blk{margin-top:40px}
   <div class="fld w-name"><label>또 한 분의 연락처</label><input name="em2_name" maxlength="200" placeholder="이름 · 관계"></div>
   <div class="fld w-tel"><label>그분 휴대폰</label><input name="em2_phone" inputmode="tel" maxlength="200" placeholder="010-0000-0000" aria-label="또 한 분의 휴대폰"></div>
  </div>
- <p class="hint">통화 중에 급히 도움이 필요해 보이면 신청하신 분께 먼저, 그다음 이분께 연락드립니다.</p>
+ <p class="hint">통화 중에 급히 도움이 필요해 보이면 <span class="nm-call">신청하신 분</span>께 먼저, 그다음 이분께 연락드립니다.</p>
  </section>
 
  <section class="blk">
  <span class="step-no">다섯</span>
- <h2 style="margin-top:0">책 받으실 곳 <small>1월 20일까지</small></h2>
- <p class="mute small" style="margin:0">책 한 권으로 엮어 <span class="who">어머니</span>와 자녀께 한 권씩, 두 권을 신청하신 분께 함께 보내 드립니다. <span class="who">어머니</span>께는 직접 건네 주세요.</p>
- <div class="f">
-  <div class="fld w-name"><label>받는 분</label><input name="r1_name" maxlength="200" autocomplete="name"></div>
-  <div class="fld w-tel"><label>연락처</label><input name="r1_phone" inputmode="tel" maxlength="200" autocomplete="tel" placeholder="010-0000-0000"></div>
- </div>
- <div class="fld w-addr"><label>주소</label><input name="r1_addr" maxlength="200" placeholder="도로명 주소와 동·호수까지" autocomplete="street-address"></div>
+ <h2 style="margin-top:0">완성된 책 받으실 곳</h2>
+ <p class="mute small" style="margin:0">완성된 책은 <span class="who">어머니</span>와 자녀께 한 권씩, 두 권을 앞서 적어 주신 주소로 함께 보내 드립니다. <span class="who">어머니</span>께는 직접 건네 주세요. 그사이 주소가 바뀌면 1월 20일까지 여기에 새 주소를 적어 주세요.</p>
+ <div class="fld w-addr"><label>바뀐 주소</label><input name="r1_addr" maxlength="200" placeholder="도로명 주소와 동·호수까지" autocomplete="street-address"></div>
  </section>
 
  <button id="go2" type="submit">적은 칸 저장하기</button>
@@ -171,16 +175,19 @@ const SUPA='https://cyhlotwdisjvoxvfkpnd.supabase.co',KEY='sb_publishable_jYYfQV
 const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
 const code=(new URLSearchParams(location.search).get('c')||'').trim().toUpperCase();
 const VIEW=code==='VIEW';
+const setName=n=>{if(!n)return;document.querySelectorAll('.nm-hi').forEach(e=>e.textContent=n+' 님, ');document.querySelectorAll('.nm-call').forEach(e=>e.textContent=n+' 님');
+ const h=document.getElementById('h-me');if(h)h.textContent=n+' 님께 여쭙니다';const i=document.querySelector('#f [name=child_name]');if(i&&!i.value){i.value=n;const t=document.getElementById('nm-tip');if(t)t.style.display='block'}};
 const $=id=>document.getElementById(id);
 const rpc=async(fn,body)=>{const r=await fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||'');return j};
-const ERR={bad_code:'신청 주소가 맞지 않습니다. 문자의 링크로 다시 들어와 주세요.',agree_required:'동의 다섯 가지에 모두 표시해 주세요.',bad_child_name:'신청하신 분 이름을 적어 주세요.',bad_child_phone:'신청하신 분 휴대폰 번호를 확인해 주세요.',bad_email:'이메일 주소를 확인해 주세요.',bad_role:'이번 책의 주인공을 골라 주세요.',bad_parent_name:'주인공 되실 분의 성함을 적어 주세요.',bad_parent_phone:'주인공 되실 분의 휴대폰 번호를 확인해 주세요.',bad_year:'태어나신 해를 네 자리로 적어 주세요. 이번 체험단은 1940~1960년생 부모님과 함께합니다.',bad_recipient:'받는 분 연락처를 확인해 주세요.',bad_emergency:'또 한 분의 연락처 번호를 확인해 주세요.',too_many:'지금 신청이 몰리고 있습니다. 잠시 뒤 다시 내 주세요.',too_long:'적어 주신 글이 너무 깁니다. 조금 줄여 주세요.'};
+const ERR={bad_code:'신청 주소가 맞지 않습니다. 문자의 링크로 다시 들어와 주세요.',agree_required:'동의 다섯 가지에 모두 표시해 주세요.',bad_child_name:'신청하신 분 이름을 적어 주세요.',bad_child_phone:'신청하신 분 휴대폰 번호를 확인해 주세요.',bad_email:'이메일 주소를 확인해 주세요.',bad_addr:'견본 책 받으실 주소를 동·호수까지 적어 주세요.',bad_role:'이번 책의 주인공을 골라 주세요.',bad_parent_name:'주인공 되실 분의 성함을 적어 주세요.',bad_parent_phone:'주인공 되실 분의 휴대폰 번호를 확인해 주세요.',bad_year:'태어나신 해를 네 자리로 적어 주세요. 이번 체험단은 1940~1960년생 부모님과 함께합니다.',bad_recipient:'받는 분 연락처를 확인해 주세요.',bad_emergency:'또 한 분의 연락처 번호를 확인해 주세요.',too_many:'지금 신청이 몰리고 있습니다. 잠시 뒤 다시 내 주세요.',too_long:'적어 주신 글이 너무 깁니다. 조금 줄여 주세요.'};
 const msg=e=>{const k=Object.keys(ERR).find(k=>(e.message||'').includes(k));return ERR[k]||'제출하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'};
 let KEYUP=null;
 const setWho=role=>{if(!role)return;document.querySelectorAll('.who').forEach(s=>s.textContent=role);document.querySelectorAll('.who-l').forEach(s=>s.textContent=role)};
 const showStep2=(no,role)=>{setWho(role);$('no').textContent=no;$('step1').style.display='none';$('step2').style.display='block';window.scrollTo(0,0)};
 document.querySelectorAll('input[name=parent_role]').forEach(r=>r.addEventListener('change',()=>{setWho(r.value);const p=$('pfields');if(p.style.display!=='block'){p.style.display='block';setTimeout(()=>p.querySelector('input').focus({preventScroll:false}),50)}}));
 if(!code){$('gate').style.display='block';$('main').style.display='none'}
-else if(!VIEW){rpc('liferary_app_status',{p_code:code}).then(j=>{if(j.applied){KEYUP=j.upload_key;showStep2(j.app_no,j.parent_role);if(j.photo_count)$('pm').textContent=`지금까지 ${j.photo_count}장 받았습니다. 더 있으시면 또 골라 주세요.`;if(j.has_addr)$('m2').textContent='책 받으실 곳은 이미 받았습니다. 바꾸실 때만 다시 적어 주세요.'}}).catch(()=>{})}
+if(VIEW)setName('홍길동');else if(code)rpc('liferary_invite_hello',{p_code:code}).then(j=>setName(j&&j.name)).catch(()=>{});
+else if(!VIEW){rpc('liferary_app_status',{p_code:code}).then(j=>{if(j.applied){KEYUP=j.upload_key;showStep2(j.app_no,j.parent_role);if(j.photo_count)$('pm').textContent=`지금까지 ${j.photo_count}장 받았습니다. 더 있으시면 또 골라 주세요.`}}).catch(()=>{})}
 const ag=[...document.querySelectorAll('.agrees input')];
 $('all').addEventListener('change',e=>ag.forEach(c=>c.checked=e.target.checked));
 ag.forEach(c=>c.addEventListener('change',()=>$('all').checked=ag.every(x=>x.checked)));
@@ -190,7 +197,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('m');m.c
  if(VIEW){showStep2('보기용',role);$('pm').textContent='보기용 주소라 실제로 저장되지는 않습니다.';return}
  m.textContent='제출하는 중…';const p={};new FormData($('f')).forEach((v,k)=>p[k]=typeof v==='string'?v.trim():v);
  ag.forEach(c=>p[c.name]=c.checked);const b=$('go');b.disabled=true;
- try{const j=await rpc('liferary_apply2',{p_code:code,p});KEYUP=j.upload_key;m.textContent='';showStep2(j.app_no,role)}
+ try{const j=await rpc('liferary_apply2',{p_code:code,p});KEYUP=j.upload_key;m.textContent='';setName(p.child_name);showStep2(j.app_no,role)}
  catch(err){m.className='msg err';m.textContent=msg(err)}finally{b.disabled=false}});
 $('f2').addEventListener('submit',async e=>{e.preventDefault();const m=$('m2');m.className='msg';
  if(VIEW){m.textContent='보기용 주소라 저장하지 않았습니다.';return}
