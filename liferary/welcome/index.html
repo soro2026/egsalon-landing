@@ -58,7 +58,7 @@ section.blk{margin-top:40px}
 
  <section id="step1">
  <h1>축하드립니다.<br>이제 부모님과의 첫 전화 수다를 준비합니다</h1>
- <p class="mute lead">첫 통화에 필요한 것부터 여쭙겠습니다. 사진과 이야기 실마리는 신청서를 내신 뒤 이어지는 화면에서 받고, 같은 주소로 다시 들어와 채우실 수도 있습니다.</p>
+ <p class="mute lead">첫 통화에 필요한 것부터 여쭙겠습니다. 사진과 이야기 실마리는 신청서를 제출하신 뒤 이어지는 화면에서 받고, 같은 주소로 다시 들어와 채우실 수도 있습니다.</p>
 
  <form id="f" autocomplete="on" novalidate>
  <h2>신청하신 분</h2>
@@ -97,7 +97,7 @@ section.blk{margin-top:40px}
  <label class="agree"><input type="checkbox" name="agree_parent"><span><b><span class="who-l">부모님</span> 본인 동의</b> · 위 내용을 <span class="who-l">부모님</span>께 직접 말씀드리고 동의를 받았습니다.</span></label>
  </div>
 
- <button id="go" type="submit">신청서 내기</button>
+ <button id="go" type="submit">신청서 제출하기</button>
  <p id="m" class="msg"></p>
  </form>
  </section>
@@ -174,7 +174,7 @@ const VIEW=code==='VIEW';
 const $=id=>document.getElementById(id);
 const rpc=async(fn,body)=>{const r=await fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||'');return j};
 const ERR={bad_code:'신청 주소가 맞지 않습니다. 문자의 링크로 다시 들어와 주세요.',agree_required:'동의 다섯 가지에 모두 표시해 주세요.',bad_child_name:'신청하신 분 이름을 적어 주세요.',bad_child_phone:'신청하신 분 휴대폰 번호를 확인해 주세요.',bad_email:'이메일 주소를 확인해 주세요.',bad_role:'이번 책의 주인공을 골라 주세요.',bad_parent_name:'주인공 되실 분의 성함을 적어 주세요.',bad_parent_phone:'주인공 되실 분의 휴대폰 번호를 확인해 주세요.',bad_year:'태어나신 해를 네 자리로 적어 주세요. 이번 체험단은 1940~1960년생 부모님과 함께합니다.',bad_recipient:'받는 분 연락처를 확인해 주세요.',bad_emergency:'또 한 분의 연락처 번호를 확인해 주세요.',too_many:'지금 신청이 몰리고 있습니다. 잠시 뒤 다시 내 주세요.',too_long:'적어 주신 글이 너무 깁니다. 조금 줄여 주세요.'};
-const msg=e=>{const k=Object.keys(ERR).find(k=>(e.message||'').includes(k));return ERR[k]||'보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.'};
+const msg=e=>{const k=Object.keys(ERR).find(k=>(e.message||'').includes(k));return ERR[k]||'제출하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'};
 let KEYUP=null;
 const setWho=role=>{if(!role)return;document.querySelectorAll('.who').forEach(s=>s.textContent=role);document.querySelectorAll('.who-l').forEach(s=>s.textContent=role)};
 const showStep2=(no,role)=>{setWho(role);$('no').textContent=no;$('step1').style.display='none';$('step2').style.display='block';window.scrollTo(0,0)};
@@ -188,7 +188,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('m');m.c
  const role=(document.querySelector('input[name=parent_role]:checked')||{}).value;
  if(!role){m.className='msg err';m.textContent=ERR.bad_role;return}
  if(VIEW){showStep2('보기용',role);$('pm').textContent='보기용 주소라 실제로 저장되지는 않습니다.';return}
- m.textContent='보내는 중…';const p={};new FormData($('f')).forEach((v,k)=>p[k]=typeof v==='string'?v.trim():v);
+ m.textContent='제출하는 중…';const p={};new FormData($('f')).forEach((v,k)=>p[k]=typeof v==='string'?v.trim():v);
  ag.forEach(c=>p[c.name]=c.checked);const b=$('go');b.disabled=true;
  try{const j=await rpc('liferary_apply2',{p_code:code,p});KEYUP=j.upload_key;m.textContent='';showStep2(j.app_no,role)}
  catch(err){m.className='msg err';m.textContent=msg(err)}finally{b.disabled=false}});
