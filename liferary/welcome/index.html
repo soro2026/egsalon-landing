@@ -183,7 +183,7 @@ const showStep2=(no,role)=>{setWho(role);$('no').textContent=no;$('step1').style
 document.querySelectorAll('input[name=parent_role]').forEach(r=>r.addEventListener('change',()=>{setWho(r.value);const p=$('pfields');if(p.style.display!=='block'){p.style.display='block';setTimeout(()=>p.querySelector('input').focus({preventScroll:false}),50)}}));
 if(!code){$('gate').style.display='block';$('main').style.display='none'}
 if(VIEW)setName('홍길동');else if(code)rpc('liferary_invite_hello',{p_code:code}).then(j=>setName(j&&j.name)).catch(()=>{});
-else if(!VIEW){rpc('liferary_app_status',{p_code:code}).then(j=>{if(j.applied){KEYUP=j.upload_key;showStep2(j.app_no,j.parent_role);if(j.photo_count)$('pm').textContent=`지금까지 ${j.photo_count}장 받았습니다. 더 있으시면 또 골라 주세요.`}}).catch(()=>{})}
+if(code&&!VIEW){rpc('liferary_app_status',{p_code:code}).then(j=>{if(j.applied){KEYUP=j.upload_key;showStep2(j.app_no,j.parent_role);if(j.photo_count)$('pm').textContent=`지금까지 ${j.photo_count}장 받았습니다. 더 있으시면 또 골라 주세요.`}}).catch(()=>{})}
 const ag=[...document.querySelectorAll('.agrees input')];
 $('all').addEventListener('change',e=>ag.forEach(c=>c.checked=e.target.checked));
 ag.forEach(c=>c.addEventListener('change',()=>$('all').checked=ag.every(x=>x.checked)));
@@ -197,6 +197,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('m');m.c
  catch(err){m.className='msg err';m.textContent=msg(err)}finally{b.disabled=false}});
 $('f2').addEventListener('submit',async e=>{e.preventDefault();const m=$('m2');m.className='msg';
  if(VIEW){m.textContent='보기용 주소라 저장하지 않았습니다.';return}
+ const na=($('f2').querySelector('[name=r1_addr]').value||'').trim();if(na&&na.length<8){m.className='msg err';m.textContent='새 주소는 도로명 주소와 동·호수까지 적어 주세요.';return}
  m.textContent='저장하는 중…';const p={};new FormData($('f2')).forEach((v,k)=>p[k]=typeof v==='string'?v.trim():v);const b=$('go2');b.disabled=true;
  try{await rpc('liferary_more',{p_code:code,p});m.textContent='저장했습니다. 남은 칸은 언제든 다시 들어와 채우실 수 있습니다.'}
  catch(err){m.className='msg err';m.textContent=msg(err)}finally{b.disabled=false}});
