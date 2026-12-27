@@ -75,6 +75,7 @@ p{margin:0 0 14px}
 .step{display:flex;align-items:center;gap:4px}.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(242,238,231,.6);background:none;color:#f2eee7;font-size:20px;cursor:pointer}.step button:focus-visible,.ghost:focus-visible{outline:3px solid var(--mus);outline-offset:2px}.step output{min-width:34px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
 .sumline{margin:14px 0 10px;font-family:"Gowun Batang",serif;font-size:18px;line-height:1.6}.sumline em{font-style:normal;color:var(--mus)}
 .ghost{display:block;width:100%;min-height:48px;border:1.5px solid var(--mus);border-radius:999px;background:none;color:var(--mus);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.first{margin:12px 0 0;text-align:center;font-size:14px;color:#c9c3b6}.first button{display:block;margin:0 auto 2px;background:none;border:0;color:#f2eee7;font:500 15px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 10px}.first button:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 .skip{margin:12px 0 0;text-align:center}.skip a{color:#c9c3b6}
 .ladder{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .ladder li{border:1.5px solid rgba(242,238,231,.35);border-radius:6px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.45;color:#c9c3b6}
@@ -177,6 +178,7 @@ footer{padding:26px 0 40px}
    <ul class="who" id="who"></ul>
    <p class="sumline" id="sumline" aria-live="polite">떠올린 분을 세어 보세요.</p>
    <button type="button" class="ghost" id="useCount" hidden>이 숫자로 묶음 정하기</button>
+   <p class="first" id="firstWrap" hidden><button type="button" id="firstOne">가까운 분들께 먼저 12권</button><span>나머지 분들 몫은 같은 판으로 언제든 이어서 찍어 드립니다.</span></p>
    <p class="small skip"><a href="#qty" id="skipCount">세지 않고 바로 권수 고르기</a></p>
   </div>
   <div class="price"><b id="each">22,000원</b><span id="eachnote">한 권 값</span></div>
@@ -295,12 +297,14 @@ const WHO=[["형제 · 자매","그분의 형제, 자녀분의 형제"],["자녀
 const cnt=WHO.map(()=>0);
 const whoEl=document.getElementById('who'),sumEl=document.getElementById('sumline'),useB=document.getElementById('useCount');
 whoEl.innerHTML=WHO.map(([t,h],i)=>`<li><div><b>${t}</b>${h?`<small>${h}</small>`:''}</div><div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="${t} 한 분 빼기">−</button><output id="w${i}" aria-label="${t}">0</output><button type="button" data-i="${i}" data-d="1" aria-label="${t} 한 분 더하기">+</button></div></li>`).join('');
-const sumDraw=()=>{const t=cnt.reduce((a,b)=>a+b,0);useB.hidden=!t;
+const firstW=document.getElementById('firstWrap');
+const sumDraw=()=>{const t=cnt.reduce((a,b)=>a+b,0);useB.hidden=!t;firstW.hidden=t<=12;
  if(!t){sumEl.textContent='떠올린 분을 세어 보세요.';return}
  const k=Math.min(Math.ceil(t/12),MAXB),books=k*12,left=books-t;
  sumEl.innerHTML=`모두 <em>${t}분</em>이 떠오르셨네요.<br>${k}묶음 ${books}권이면 ${left?`한 분께 한 권씩 건네시고, ${left}권은 그분 책장과 나중에 떠오를 분들 몫입니다.`:'한 분께 한 권씩, 꼭 맞습니다.'}`+(t>MAXB*12?`<br><span style="font-size:15px">${MAXB*12}권이 넘으면 070-5278-0024로 말씀 주세요.</span>`:'')};
 whoEl.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;cnt[i]=Math.max(0,Math.min(99,cnt[i]+(+b.dataset.d)));document.getElementById('w'+i).textContent=cnt[i];sumDraw()};
 useB.onclick=()=>{const t=cnt.reduce((a,b)=>a+b,0);n=Math.max(1,Math.min(Math.ceil(t/12),MAXB));draw();document.getElementById('qty').scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('firstOne').onclick=()=>{n=1;draw();document.getElementById('qty').scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('skipCount').onclick=e=>{e.preventDefault();document.getElementById('qty').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('plus').focus({preventScroll:true})};
 document.getElementById('minus').onclick=()=>{if(n>1){n--;draw()}};
 document.getElementById('plus').onclick=()=>{if(n<MAXB){n++;draw()}};
