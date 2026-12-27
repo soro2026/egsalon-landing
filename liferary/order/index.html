@@ -298,7 +298,7 @@ whoEl.innerHTML=WHO.map(([t,h],i)=>`<li><div><b>${t}</b>${h?`<small>${h}</small>
 const sumDraw=()=>{const t=cnt.reduce((a,b)=>a+b,0);useB.hidden=!t;
  if(!t){sumEl.textContent='떠올린 분을 세어 보세요.';return}
  const k=Math.min(Math.ceil(t/12),MAXB),books=k*12,left=books-t;
- sumEl.innerHTML=`모두 <em>${t}분</em>이 떠오르셨네요.<br>${k}묶음 ${books}권이면 한 분께 한 권씩 건네시고, ${left?`${left}권은 그분 책장과 나중에 떠오를 분들 몫입니다.`:'꼭 맞습니다.'}`+(t>MAXB*12?`<br><span style="font-size:15px">${MAXB*12}권이 넘으면 070-5278-0024로 말씀 주세요.</span>`:'')};
+ sumEl.innerHTML=`모두 <em>${t}분</em>이 떠오르셨네요.<br>${k}묶음 ${books}권이면 ${left?`한 분께 한 권씩 건네시고, ${left}권은 그분 책장과 나중에 떠오를 분들 몫입니다.`:'한 분께 한 권씩, 꼭 맞습니다.'}`+(t>MAXB*12?`<br><span style="font-size:15px">${MAXB*12}권이 넘으면 070-5278-0024로 말씀 주세요.</span>`:'')};
 whoEl.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;cnt[i]=Math.max(0,Math.min(99,cnt[i]+(+b.dataset.d)));document.getElementById('w'+i).textContent=cnt[i];sumDraw()};
 useB.onclick=()=>{const t=cnt.reduce((a,b)=>a+b,0);n=Math.max(1,Math.min(Math.ceil(t/12),MAXB));draw();document.getElementById('qty').scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('skipCount').onclick=e=>{e.preventDefault();document.getElementById('qty').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('plus').focus({preventScroll:true})};
