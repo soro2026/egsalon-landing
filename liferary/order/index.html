@@ -50,6 +50,7 @@ p{margin:0 0 14px}
 .scene .t{font-family:"Gowun Batang",serif;font-size:15px;font-weight:700;line-height:1.3;padding-top:5px}
 .scene .t span{display:block;font-size:30px;line-height:1}
 .scene q{display:block;quotes:none;font-family:"Gowun Batang",serif;font-size:19px;line-height:1.75;margin-bottom:8px}
+.pic{width:100%;max-width:420px;border-radius:4px;margin:6px 0 14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
 .hero2{width:100%;max-width:460px;margin-inline:auto;border-radius:6px;margin:8px 0 18px;box-shadow:0 18px 36px -16px rgba(0,0,0,.45)}
 .sign{background:#fbf8f2;color:#26302d;border-radius:4px;padding:18px 20px;margin:10px 0 4px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);transform:rotate(-1.2deg);max-width:340px}
 .sign .hand{font-family:"Gowun Batang",serif;font-size:21px;line-height:1.6}
@@ -126,11 +127,12 @@ footer{padding:26px 0 40px}
  <div class="w">
   <h2>열두 권이면,<br>작은 출판기념회를</h2>
   <p class="lead">거창한 잔치가 아닙니다. 거실 한쪽, 단골 식당의 방 한 칸이면 충분합니다. 책 주인공을 가운데 모시고, 가족과 가까운 이웃 열 명 남짓. 한 시간이면 넉넉합니다.</p>
-  <img class="hero2" id="stackimg" alt="같은 책 열두 권을 눕혀 쌓은 책 탑">
-  <p class="soft">열두 권을 쌓으면 이만큼입니다. 아래 장면 글은 견본 책 「고래는 잘 있나」의 김말순 여사님 댁으로 지어 보았습니다.</p>
+  <img class="hero2" src="img/party.jpg" alt="국숫집 식탁에서 할머니가 책에 사인하고, 손녀 둘이 턱을 괴고 지켜보는 그림. 식탁에는 책 다섯 권이 쌓여 있다">
+  <p class="soft">그날의 모습을 견본 책 「고래는 잘 있나」의 김말순 여사님 댁으로 그려 보았습니다. 아래 장면 글도 같은 댁 이야기입니다.</p>
 
   <div class="scene"><div class="t"><span>1</span>상 위의<br>책 탑</div><div>
    <q>국숫집 단골 식탁 위에 책 열두 권이 탑처럼 쌓여 있다. 맨 위 한 권만 띠지를 벗겨 두었다. 여사님은 자꾸 그 탑을 손바닥으로 쓸어 본다.</q>
+   <img class="pic" id="stackimg" alt="같은 책 열두 권을 눕혀 쌓은 책 탑"><p class="small" id="stackcap" style="color:#4f4228;margin:-6px 0 12px">이 책 열두 권을 쌓으면 이만큼입니다.</p>
    <p class="soft">책은 포장을 뜯어 보이게 쌓아 두세요. 오는 사람마다 한 번씩 들어 봅니다.</p></div></div>
 
   <div class="scene"><div class="t"><span>2</span>한 편<br>소리 내어</div><div>
@@ -139,6 +141,7 @@ footer{padding:26px 0 40px}
 
   <div class="scene"><div class="t"><span>3</span>면지에<br>사인</div><div>
    <q>여사님이 굵은 펜을 쥐고 첫 장 빈 종이를 한참 내려다본다. 그리고 천천히 쓴다.</q>
+   <img class="pic" src="img/sign.jpg" alt="국숫집 나무 식탁에서 할머니의 손이 펼친 책 면지에 펜으로 사인하는 그림. 옆에는 책이 쌓여 있고 국수 한 그릇이 놓여 있다">
    <div class="sign"><div class="hand">수아야,<br>할매 이야기 잘 들어 줘서 고맙다.<em>2027년 봄, 김말순</em></div></div>
    <p class="soft">사인은 주인공이, 받는 사람 이름은 미리 붙임쪽지로. 글씨가 서툴러도 그게 가장 귀한 쪽이 됩니다.</p></div></div>
 
@@ -229,7 +232,7 @@ lad.innerHTML=tiers.map(([k,l])=>`<li class="${(n>=4?4:n)==k?'on':''}">${l}<b>${
 const buyB=document.getElementById('buy');buyB.disabled=true;buyB.textContent='불러오는 중…';
 if(VALID)fetch(`${SUPA}/rest/v1/rpc/liferary_book_info`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_code:BOOK})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{if(!b||!b.title)return noBook();
  P=b.unit_price;MAXB=b.max_bundles;TITLE=b.title;BD=+b.spine_mm||16;IMG=b.img_base||'';READY=true;if(n>MAXB)n=MAXB;
- const si=document.getElementById('stackimg');if(IMG)si.src=IMG+'stack.jpg';else si.remove();
+ const si=document.getElementById('stackimg');if(IMG)si.src=IMG+'stack.jpg';else{si.remove();document.getElementById('stackcap').remove()}
  ro.observe(stage);tick();
  document.title=`${b.title} · 온라인 주문 | 라이프러리`;stage.setAttribute('aria-label',`띠지를 두른 책 「${b.title}」을 입체로 돌려 보는 모형`);
  buyB.disabled=false;buyB.textContent='신청하기';build();draw()}).catch(()=>{buyB.textContent='잠시 뒤 다시 열어 주세요';document.getElementById('eachnote').textContent='값을 불러오지 못했습니다. 070-5278-0024';});
