@@ -192,7 +192,7 @@ footer .logo{width:96px}
   <div class="scene" id="scene" aria-label="견본 책 「고래는 잘 있나」 입체 보기. 끌어서 돌려 볼 수 있습니다.">
    <div class="book" id="book">
     <div class="face cv front"><img src="img/c_front.jpg" alt="견본 책 앞표지"><div class="obi"><img src="img/o_front.jpg" alt=""></div></div>
-    <div class="face cv back"><img src="img/c_back.jpg" alt="견본 책 뒤표지"><div class="obi"><img src="img/o_back.jpg" alt=""></div></div>
+    <div class="face cv back"><img src="img/c_back.jpg?v=1230" alt="견본 책 뒤표지"><div class="obi"><img src="img/o_back.jpg" alt=""></div></div>
     <div class="face spine"><img src="img/c_spine.jpg" alt=""><div class="obi"><img src="img/o_spine.jpg" alt=""></div></div>
     <div class="fore"></div><div class="top"></div><div class="bot"></div>
     <div class="flap ff"><div class="face pr"><img src="img/c_frontflap.jpg" alt="앞날개"><div class="obi"><img src="img/o_frontflap.jpg" alt=""></div></div><div class="face in"></div></div>
@@ -470,7 +470,7 @@ const end=`<div class="endp"><h3>첫 번째 이야기는 여기까지입니다.<
 // leaves: [front,back]
 const L=[[`<img src="img/c_front.jpg" alt="앞표지"><div class="obi" style="height:33.34%"><img src="img/o_front.jpg" alt=""></div>`,`<div class="mend" style="position:absolute;inset:0"></div>`]];
 for(let n=1;n<=25;n+=2)L.push([`<img loading="lazy" src="${pg(n)}" alt="${n}쪽">`,`<img loading="lazy" src="${pg(n+1)}" alt="${n+1}쪽">`]);
-L.push([end,`<img loading="lazy" src="img/c_back.jpg" alt="뒤표지">`]);
+L.push([end,`<img loading="lazy" src="img/c_back.jpg?v=1230" alt="뒤표지">`]);
 const flip=$('flip');
 flip.innerHTML=L.map((l,i)=>`<div class="leaf" data-i="${i}"><div class="f">${l[0]}</div><div class="b">${l[1]}</div></div>`).join('');
 const leaves=[...flip.children];let cur=0;const N=leaves.length;
