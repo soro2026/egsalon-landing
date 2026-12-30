@@ -49,7 +49,25 @@ li.done u{background:var(--yel);box-shadow:none}
 li.cur u{width:26px;height:26px;margin:0;background:var(--yel);box-shadow:none}li.cur svg{position:absolute;inset:2px;width:22px;height:22px}
 li b{display:block;font-weight:600;line-height:1.55}li.cur b{font-weight:800}li:not(.done,.cur) b{color:var(--soft)}
 li small{display:block;font-size:14px;line-height:1.5;color:var(--soft)}li time{font-size:14px;color:var(--soft);padding-top:2px;white-space:nowrap}
-.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:8px 0 2px;max-width:300px}.dots span{height:8px;border-radius:4px;background:var(--line)}.dots .on{background:var(--yel)}
+/* 열두 번의 수다: 도장과 쪽지 */
+#log{margin-top:18px}#log.in{grid-column:2/-1;margin:8px 0 6px}
+.stamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px}
+.stamps button{position:relative;padding:0;aspect-ratio:1;max-width:58px;width:100%;justify-self:center;border-radius:50%;border:2px dashed var(--line);display:grid;place-content:center;text-align:center;line-height:1.15;color:var(--soft);font-variant-numeric:tabular-nums}
+.stamps b{font-size:18px;font-weight:600}.stamps span{font-size:12px;min-height:14px;display:block}
+.stamps .on{border:2px solid var(--link);color:var(--link);background:color-mix(in srgb,var(--link) 7%,var(--bg));cursor:pointer}.stamps .on b{font-weight:800}
+.stamps .on:nth-child(3n+1){transform:rotate(-7deg)}.stamps .on:nth-child(3n){transform:rotate(6deg)}
+.stamps .on.big{background:var(--yel);border-color:#3a2a00;color:#231a00;transform:rotate(-4deg)}
+.stamps .on[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--link)}
+.stamps .hit{animation:hit .45s cubic-bezier(.2,1.3,.4,1)}
+.slip{margin-top:14px;border-radius:12px;background:color-mix(in srgb,var(--sea) 24%,var(--bg));padding:14px 16px}
+.slip h2{font-size:18px;line-height:1.4;font-weight:800}.slip em{font-style:normal;font-size:14px;font-weight:800;color:#231a00;background:var(--yel);border-radius:6px;padding:2px 8px;margin-left:8px;white-space:nowrap}
+.slip dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin-top:8px;font-size:15px;line-height:1.5}.slip dt{color:var(--soft)}.slip dd{margin:0}
+#mk{position:absolute;inset:0;pointer-events:none}
+.post{position:absolute;left:calc(50% + 60px);top:calc(50% - 74px);width:84px;height:84px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.25;transform:rotate(-9deg);color:var(--link);background:color-mix(in srgb,var(--bg) 88%,transparent);border:3px solid var(--link);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px var(--link)}
+.post i{font-style:normal;font-size:11px;font-weight:600}.post b{font-size:14px;font-weight:800}.post strong{font-size:18px;font-weight:800;line-height:1.1}
+.post.big{background:var(--yel);color:#231a00;border-color:#3a2a00;box-shadow:inset 0 0 0 3px var(--yel),inset 0 0 0 4px #3a2a00}
+#mk p{display:none}.hit .post{animation:hit .5s cubic-bezier(.2,1.3,.4,1)}.hit p{animation:rise .5s .35s both}
+@keyframes hit{from{transform:scale(2.6) rotate(12deg);opacity:0}60%{opacity:1}}@keyframes rise{from{transform:translate(-50%,16px);opacity:0}}
 .gift{border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--soft)}
 #act a{display:grid;place-items:center;text-decoration:none;min-height:52px;border-radius:12px;background:var(--yel);color:#231a00;font-weight:800;font-size:17px}
 #act button:disabled{opacity:.6;cursor:default}
@@ -61,12 +79,14 @@ li small{display:block;font-size:14px;line-height:1.5;color:var(--soft)}li time{
 #ph input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}#ph u{display:block;height:4px;border-radius:2px;margin-top:8px;background:var(--line);overflow:hidden}#ph u i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}#ph p{font-size:14px;color:var(--soft);margin-top:6px}
 ol{padding-top:22px}.eta:not([hidden])+ol{padding-top:0}
 [hidden]{display:none!important}
+@media(min-width:900px){.post{width:132px;height:132px;left:calc(50% + 78px);top:calc(50% - 150px)}.post i{font-size:13px}.post b{font-size:20px}.post strong{font-size:26px}#mk p{display:block;position:absolute;left:50%;bottom:98px;transform:translateX(-50%);width:max-content;max-width:min(430px,calc(100% - 40px));padding:12px 20px;border-radius:14px;background:var(--bg);box-shadow:0 2px 14px #0a1a2838;font-size:16px;text-align:center}#mk p b{display:block;font-size:19px;font-weight:800}}
 @media(min-width:900px){#map{position:fixed;inset:0 440px 0 0;height:auto}#sheet{margin:0 0 0 auto;width:440px;border-radius:0;min-height:100%;padding:32px 30px 110px}#view{bottom:32px}#pl{bottom:30px}#by{bottom:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="map"><div id="mg" aria-hidden="true"></div><canvas id="cv" role="img" aria-label="인천에서 이스탄불을 거쳐 도착 도시로 가는 지도 위의 책 비행기"></canvas>
 <div id="who" hidden><b id="wn"></b><span id="wy"></span></div><div id="tool" hidden><button id="in" aria-label="지도 당겨 보기">+</button><button id="out" aria-label="지도 멀리 보기">−</button></div>
 <div id="pl" hidden><button id="pv" aria-label="앞 지점 보기">‹</button><div><b id="pn"></b><span id="ps"></span></div><button id="nx" aria-label="다음 지점 보기">›</button></div>
+<div id="mk" aria-hidden="true" hidden></div>
 <button id="view" hidden>전체 길 보기</button><p id="by" hidden>지도 <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p></div>
 <main id="sheet">
 <div class="now"><div aria-live="polite"><p class="leg" id="leg"></p><h1 id="h"></h1><p id="p"></p></div>
@@ -90,12 +110,13 @@ const SHIP={cj:['CJ대한통운','https://trace.cjlogistics.com/next/tracking.ht
 const names=()=>[['탑승 수속','신청서와 사진을 받습니다'],['이륙',`${D.mom}께 첫 전화를 드립니다`],['순항','하루 한 통, 열두 번의 수다'],['이스탄불 경유','이야기가 열두 편의 글이 됩니다'],['기내에서 먼저 읽기',`${D.child} 님이 원고를 먼저 보십니다`],['인쇄 도시 통과','표지를 입고 인쇄합니다'],['착륙 준비','택배로 댁까지 갑니다'],['도착','책을 받으십니다']].map((s,j)=>[...s,day(D.days[j])]);
 const NUM=['','첫','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두'];
 const way=()=>SKY.dest[CODE]||{name:'',print:'인쇄 도시'};let CODE='';
+const MOM=()=>D.mom,chats=()=>(D.calls||[]).map(c=>{const m=/T(\d\d):(\d\d)/.exec((c||{}).at||'');return m?{d:day(c.at),t:`${+m[1]<12?'오전':'오후'} ${+m[1]%12||12}시${+m[2]?` ${+m[2]}분`:''}`,sum:c.sum}:{}});
 function say(i){const M=D.mom;
   if(D.rest)return['잠시 쉬어 가고 있습니다',`책은 지금 자리에서 기다리고 있습니다. 궁금하신 점은 ${TEL}로 편하게 전화 주세요.`,''];
   if(i===0&&CALL){const[h,p]=calls();return[h,p,'아직 하얀 책']}
-  if(i===0)return D.photo?['첫 전화를 준비하고 있습니다','신청서와 사진을 잘 받았습니다. 첫 전화를 드리고 나면 책 비행기가 떠오릅니다.','아직 하얀 책']:['탑승 수속을 하고 있습니다',`신청서는 잘 받았습니다. ${M}의 옛 사진을 실으면 첫 전화를 준비합니다.`,'아직 하얀 책'];
+  if(i===0)return D.photo?['첫 전화를 준비하고 있습니다','신청서와 사진을 잘 받았습니다. 첫 전화를 드리고 나면 책 비행기가 떠오릅니다.','아직 하얀 책']:['탑승 수속을 하고 있습니다',`신청서는 잘 받았습니다. 첫 전화를 드리고 나면 책 비행기가 떠오릅니다. ${M}의 옛 사진은 이 화면에서도 올리실 수 있습니다.`,'아직 하얀 책'];
   if(i===1)return['첫 전화로 이륙했습니다',`${M}과 첫 수다를 나누었습니다. 책 비행기가 서해 위로 떠올랐습니다.`,'첫 이야기를 실었습니다'];
-  if(i<12)return[`${NUM[i]} 번째 수다까지 마쳤습니다`,`열두 번 가운데 ${NUM[i]} 번입니다. ${M}이 쉬고 싶으신 날은 쉬었다가 다시 전화를 드립니다.`,`이야기 ${NUM[i]} 통을 실었습니다`];
+  if(i<12)return[`${NUM[i]} 번째 수다를 마쳤습니다`,i===6?'열두 번 가운데 여섯 번, 꼭 절반을 날아왔습니다.':`열두 번 가운데 ${NUM[i]} 번입니다. 책에 실을 이야기가 ${NUM[i]} 통이 되었습니다.`,`이야기 ${NUM[i]} 통을 실었습니다`];
   return[['열두 번의 수다를 모두 마쳤습니다',`${M}의 이야기가 가득 실렸습니다. 이제 이스탄불에 내려 글이 될 차례입니다.`,'이야기 열두 통을 실었습니다'],
   ['이야기가 글이 되고 있습니다',`${M}이 들려주신 순간마다 단편이 한 편씩 피어납니다. 모두 열두 편입니다.`,'글이 앉고 있습니다'],
   [`${D.child} 님이 먼저 읽어 보세요`,`빼고 싶은 대목이나 고칠 이름이 있으면 ${D.due?day(D.due)+'까지 ':''}알려 주세요.${D.due?' 따로 말씀이 없으시면 이대로 인쇄합니다.':''}`,D.title?'제목이 생겼습니다':'글이 모두 앉았습니다'],
@@ -146,6 +167,23 @@ function acts(i){const a=$('#act');a.replaceChildren();if(D.rest)return;
   const c=i===16&&D.ship&&SHIP[D.ship.by];if(c){const no=D.ship.no,b=el('button',{type:'button',textContent:'번호 복사'});
     b.onclick=async()=>{try{await navigator.clipboard.writeText(no);b.textContent='복사했습니다'}catch{getSelection().selectAllChildren(n);b.textContent='번호를 골라 두었습니다'}};
     const n=el('b',{textContent:no});a.append(el('div',{className:'no'},el('span',{},c[0]+' 송장 번호',n),b),link(c[1]+(c[2]?no:''),'택배 어디쯤 왔는지 보기'))}}
+/* ── 열두 번의 수다 ── 통화 한 번마다 도장 하나. chats() = [{d:'3월 21일',t:'오전 10시 3분',sum:여기까지 더한 분}, …] 장부에 있는 것만. 없으면 그 줄을 뺀다.
+   통화에서 하신 말씀은 싣지 않는다. 한 번의 길이도 싣지 않고(짧은 날이 나쁘게 읽히지 않게) 모두 더한 시간만, 세 번째부터 보인다 */
+const SPOT=['','인천을 떠나 가장 먼저 건너는 바다입니다.','옛 황제들이 살던 자금성 바로 위를 지납니다.','공룡 알이 둥지째 발견된 사막입니다.','「금으로 된 산」이라는 뜻을 지닌 산맥입니다.','세계에서 가장 오래된 호수 가운데 하나로 꼽힙니다.','한쪽은 민물이고 한쪽은 짠물인 신기한 호수입니다.','동서로 2천 킬로미터가 넘는 풀의 바다입니다.','말라 가던 물이 북쪽부터 되돌아오고 있는 호수입니다.','이름은 바다지만 세계에서 가장 큰 호수입니다.','유럽에서 가장 높은 산으로 꼽히는 엘브루스가 솟은 곳입니다.','황금 양털을 찾아 떠난 그리스 신화의 배가 건넌 바다입니다.','이 바다 끝 해협을 지나면 이스탄불입니다.'];
+let pick=0,pend=0;const log=document.createElement('div');log.id='log';
+const spent=n=>{const m=(chats()[n-1]||{}).sum;if(n<3||!(m>0))return'';const h=Math.floor(m/60);return(h?h+'시간'+(m%60?' ':''):'')+(m%60||!h?m%60+'분':'')};
+// i = 지금 칸, n = 마친 수다. 순항하는 동안은 큰 글 바로 아래에, 그 뒤에는 「순항」 줄 안에 놓인다
+function talks(i,rest){const n=Math.min(12,i),c=chats();log.hidden=n<1||rest;if(log.hidden)return;if(!pick||pick>n||i<=12)pick=i<=12?n:pick&&pick<=n?pick:0;
+  if(i<=12)$('#act').after(log);else $('#ol').children[2].append(log);log.className=i>12?'in':'';paint(n,c,i)}
+function paint(n,c,i){const x=c[pick-1]||{},rows=pick?[['통화한 날',[x.d,x.t].filter(Boolean).join(' ')],[pick===i?'지나는 곳':'지나온 곳',`<b>${PT[pick][1]}</b> ${SPOT[pick]}`],['함께 나눈 수다',spent(pick)&&`모두 ${spent(pick)}`],['다음 전화',pick===i&&pick<12?`${NUM[pick+1]} 번째 수다는 약속한 때에 이어집니다. ${MOM()}이 쉬고 싶으신 날은 쉬어 갑니다.`:'']].filter(r=>r[1]):[];
+  log.innerHTML=`<div class="stamps" role="group" aria-label="열두 번의 수다">${Array.from({length:12},(_,j)=>{const k=j+1,on=k<=n&&k!==pend,d=/(\d+)월 (\d+)일/.exec((c[j]||{}).d||'');return`<button data-k="${k}" class="${on?'on':''}${k%6?'':' big'}" ${on?'':'disabled'} aria-pressed="${k===pick}" aria-label="${k}번 통화${on?' 완료':''}"><b>${k}</b><span>${on?(d?d[1]+'.'+d[2]:'완료'):k===6?'절반':k===12?'완주':''}</span></button>`}).join('')}</div>`+
+    (pick?`<div class="slip"><h2>${pick}번 통화 완료${pick===6?'<em>절반을 날아왔습니다</em>':pick===12?'<em>열두 번 완주</em>':''}</h2><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`:'');
+  log.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;pick=k===pick&&i>12?0:k;paint(n,c,i);log.querySelector(`[data-k="${k}"]`).focus({preventScroll:true})})}
+// 비행기가 닿으면 지도에 도장을 찍는다
+function mark(thump){const i=step,ok=i>0&&i<13&&mode!=='air'&&!pend&&!whole&&!free&&eye<0&&!log.hidden,m=$('#mk');m.hidden=!ok;if(!ok)return;const d=(chats()[i-1]||{}).d;
+  if(m.dataset.i!=i||thump){m.dataset.i=i;m.innerHTML=`<div class="post${i%6?'':' big'}"><i>${PT[i][1]}</i><b>${i}번 통화</b><strong>완료</strong>${d?`<i>${d}</i>`:''}</div><p><b>${PT[i][1]}</b>${SPOT[i]}</p>`}
+  if(thump&&!calm){m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');const b=log.querySelector(`[data-k="${i}"]`);b&&b.classList.add('hit')}}
+
 /* ── 지도 ── 레이더와 같은 메르카토르 좌표(경도 1도 = 10칸). 두 겹이다.
    아래: 실제 지도(MapLibre). 우리 주소의 ground/ 꾸러미로 그리고, 손님이 손수 지도를 움직이실 때만 바깥(OpenFreeMap)에서 더 받는다.
    위: 우리 그림(canvas). 멀리서는 바탕 지도까지 그리고, 당길수록 바탕이 옅어져 실제 지도가 드러난다. 실제 지도를 못 받으면 우리 그림만으로 끝까지 간다 */
@@ -212,11 +250,13 @@ function glide(b,ms){const a={...cam},d=hyp([a.x,a.y],[b.x,b.y]),dip=Math.min(0,
   const span=Math.abs(Math.log(b.k/a.k))+2*Math.abs(dip);if(span<.01&&d*a.k<1){cam=b;return go()}trip={t:0,ms:ms||cl(700+span*520,900,5200),f:t=>{const i=Math.min(99,Math.floor(t*100)),m=mix(M[i],M[i+1],t*100-i)/M[100];return{k:Math.exp(lk(t)),x:mix(a.x,b.x,m),y:mix(a.y,b.y,m)}}};mode='fly';if(calm){cam=b;mode=''}go()}
 // 비행: 활주로와 지점 가까이에서는 낮게, 그 사이에서는 높이. 낮을수록 화면 속 빠르기가 같도록 천천히 간다
 function depart(i){const B=SP[i];if(B<=S||calm){S=B;return glide(want())}const d=B-S;air={A:S<UP?UP:S,a:S,B:i===17?DN:B,E:B,i,kA:cam.k,kc:cl(vw*.6/d,near(),12),t:0};mode='air';where();go()}
-function airStep(dt){const o=air,C=150,kB=deep(o.i),dA=Math.max(1e-6,S-o.A),dB=Math.max(1e-6,o.B-S),kt=Math.max(o.kc,Math.min(o.kA,C/dA),Math.min(kB,C/dB));o.t+=dt;cam.k*=(kt/cam.k)**(1-Math.exp(-dt*3.2));
+let hurry=1; // 수다와 수다 사이를 빠르게
+function airStep(dt){dt*=hurry;const o=air,C=150,kB=deep(o.i),dA=Math.max(1e-6,S-o.A),dB=Math.max(1e-6,o.B-S),kt=Math.max(o.kc,Math.min(o.kA,C/dA),Math.min(kB,C/dB));o.t+=dt;cam.k*=(kt/cam.k)**(1-Math.exp(-dt*3.2));
   const cruise=Math.max(120,(o.B-o.A)*o.kc/8),V=mix(105,cruise,cl(o.kc/cam.k,0,1)**.6),rem=(o.E-S)*cam.k,slow=o.i===17&&S>DN?Math.sqrt(cl((o.E-S)/(END-DN),0,1))+.02:Math.min(1,Math.sqrt(rem/140)+.03),ramp=Math.min(1,.04+(o.t/(o.a<UP?3.4:1.4))**1.7);
   S+=V/cam.k*slow*ramp*dt;if(S>=o.E||rem<.6){S=o.E;air=null;mode='';if(o.i===17)burst=performance.now();land_()}
   const p=at(S);cam.x=p[0]-shy(cam.k);cam.y=p[1]+shift(cam.k)}
-let onLand=null;const land_=()=>{const f=onLand;onLand=null;where();f&&f()};
+let onLand=null;const land_=()=>{const f=onLand;onLand=null;arrive();f&&f()};
+const arrive=()=>{if(pend){pend=0;card();where();mark(1)}else where()};
 function draw(){
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,vw,vh);const k=cam.k,X=q=>[(q[0]-cam.x)*k+vw/2,(q[1]-cam.y)*k+vh/2],p=at(S),e=6/k,h0=at(S-e),h1=at(S+e),dir=Math.atan2(h1[1]-h0[1],h1[0]-h0[0]);
   mz=mok?mzOf(k):0;$('#mg').style.visibility=mz?'visible':'hidden';$('#by').hidden=mz<.35;
@@ -258,7 +298,7 @@ cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
 const nudge=f=>{if(!(free&&!mode||manual()))return;const k=cl(cam.k*f,wholeCam().k*.8,ZK(16.4));glide({x:cam.x,y:cam.y,k},450)};$('#in').onclick=()=>nudge(2.4);$('#out').onclick=()=>nudge(1/2.4);
 const eyeNow=()=>eye<0?step:eye;$('#pv').onclick=()=>look(Math.max(0,eyeNow()-1));$('#nx').onclick=()=>look(Math.min(top(),eyeNow()+1));
 function where(){const i=eyeNow(),t=['떠나는 곳',...Array.from({length:12},(_,j)=>(j?NUM[j+1]:'첫')+' 번째 수다'),'글을 짓는 곳','먼저 읽는 곳','인쇄하는 곳','택배가 떠나는 곳','도착할 곳'];$('#pl').hidden=!mok||whole||mode==='air';$('#pn').textContent=PT[i][1]+(i===0||i===17?' 공항':'');$('#ps').textContent=i===step?'지금 여기':t[i];$('#pv').disabled=i===0;$('#nx').disabled=i>=top();
-  $('#view').textContent=free||eye>=0||whole?'비행기로 돌아가기':'전체 길 보기'}
+  mark();$('#view').textContent=free||eye>=0||whole?'비행기로 돌아가기':'전체 길 보기'}
 $('#view').onclick=()=>{if(mode==='air')return;if(free||eye>=0||whole){whole=free=false;eye=-1}else whole=true;glide(want());where()};
 const size=()=>{dpr=Math.min(2,devicePixelRatio||1);vw=cv.clientWidth;vh=cv.clientHeight;cv.width=vw*dpr;cv.height=vh*dpr;if(!mode&&!free&&PT.length)cam=want();if(ml)ml.resize();if(PT.length)draw()};
 const theme=()=>{const c=getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g),d=+c[0]<128&&!c[0].startsWith('0.9')&&+c[0]!==1;if(d!==dark||!ml){dark=d;if(ml)ml.setStyle(style())}if(PT.length)draw()};
@@ -277,17 +317,17 @@ function card(){const i=step,k=PT[i][4],[h,p,c]=say(i);
   const n=Math.min(12,i),th=3+Math.round(n*.7);
   $('#book').className='book'+(D.title?' t':'')+(D.cover?' p':'');$('#book').querySelectorAll('i.pg').forEach((e,j)=>e.style.transform=`translate(${Math.min(j,th)}px,${Math.min(j,th)*.55}px)`);
   $('#book').querySelectorAll('s').forEach((e,j)=>e.classList.toggle('on',j<n));
-  $('#ol').innerHTML=ST.map((s,j)=>{const d=j<k||j===7&&k===7;return`<li class="${j===k?'cur':d?'done':''}"${j===k?' aria-current="step"':''}><u>${j===k?small:''}</u><div><b>${j===5&&TO?PT[15][1]+' 통과':s[0]}</b><small>${esc(s[1])}</small>${j===2&&k>0&&k<4?`<div class="dots" role="img" aria-label="열두 번 가운데 ${n}번">${Array.from({length:12},(_,q)=>`<span class="${q<n?'on':''}"></span>`).join('')}</div>`:''}</div>${d&&s[2]?`<time>${s[2]}</time>`:''}</li>`}).join('');
-}
+  $('#ol').innerHTML=ST.map((s,j)=>{const d=j<k||j===7&&k===7;return`<li class="${j===k?'cur':d?'done':''}"${j===k?' aria-current="step"':''}><u>${j===k?small:''}</u><div><b>${j===5&&TO?PT[15][1]+' 통과':s[0]}</b><small>${j===2&&k>0&&k<3?`열두 번 가운데 ${n}번을 마쳤습니다`:esc(s[1])}</small></div>${d&&s[2]?`<time>${s[2]}</time>`:''}</li>`}).join('');
+  talks(i,D.rest)}
 /* 새로 닿은 칸까지 난다. 실제 지도가 오면(길어도 6초) 떠난다 */
-let turn=0;async function set(i){const n=++turn;eye=-1;whole=free=false;if(i<=step||calm){step=i;S=SP[i];air=null;mode='';card();where();if(!lite)pack(PT[i][0]);return glide(want())}
-  step=i;card();where();await prep(i);if(n===turn&&D)depart(i)}
+let turn=0;async function set(i){const n=++turn;eye=-1;whole=free=false;pend=0;if(i<=step||calm){step=i;S=SP[i];air=null;mode='';card();where();mark(1);if(!lite)pack(PT[i][0]);return glide(want())}
+  step=i;pend=i<13&&!D.rest?i:0;pick=0;card();where();await prep(i);if(n===turn&&D)depart(i)}
 $('#book').innerHTML=Array.from({length:12},(_,j)=>`<i class="pg" style="z-index:${12-j}"></i>`).join('')+`<i class="cv" style="z-index:13">${LINES.map((w,j)=>`<s style="top:${20+j*8}px;width:${w}px"></s>`).join('')}<img alt=""><b></b><em></em></i>`;
 const ro=new ResizeObserver(size);theme();ro.observe(cv);const mo=new MutationObserver(theme);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
 land.onload=draw;land.src='img/land.jpg';document.fonts?.ready.then(draw);route('');whole=true;size();where();size();
 /* 장부 읽기: 여실 때, 돌아오실 때, 켜 두신 동안 1분마다. 송장이 적히면 새로고침 없이 나타난다 */
 let seen='',busy=0;
-function plain(h,p){D=null;CALL=null;dial=false;seen='';for(const q of['#who','#view','#bk','#er','#gift'])$(q).hidden=true;$('#ol').replaceChildren();$('#act').replaceChildren();$('#ph').hidden=true;$('#leg').textContent='';$('#h').textContent=h;$('#p').textContent=p;turn++;air=null;mode='';eye=-1;free=false;whole=true;glide(want());where()}
+function plain(h,p){D=null;CALL=null;dial=false;seen='';for(const q of['#who','#view','#bk','#er','#gift'])$(q).hidden=true;$('#ol').replaceChildren();$('#act').replaceChildren();$('#ph').hidden=true;log.hidden=true;$('#mk').hidden=true;$('#leg').textContent='';$('#h').textContent=h;$('#p').textContent=p;turn++;air=null;mode='';eye=-1;free=false;whole=true;glide(want());where()}
 const shut=()=>plain('지금은 이 화면을 열 수 없습니다',`궁금하신 점은 ${TEL}로 편하게 전화 주세요.`);
 function show(d){const first=!D,box=$('#book'),mem='flight.'+KEY.slice(0,8);let was=0;try{was=Math.min(d.step,+localStorage[mem]||0)}catch{}
   D=d;D.child=D.child||'신청하신 분';D.parent=D.parent||D.mom;ST=names();document.title=`${D.parent} 님의 책 비행`;
