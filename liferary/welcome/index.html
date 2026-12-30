@@ -117,6 +117,8 @@ section.blk{margin-top:40px}
  <span class="step-no">하나</span>
  <h2 style="margin-top:0">번호 하나 저장해 주세요</h2>
  <div class="card save"><span class="who">어머니</span> 휴대폰 연락처에 <b>070-5278-4977</b>을 <b>「이야기 듣는 혜진」</b>으로 저장해 주세요. 첫 통화가 반가운 이름으로 뜹니다.<br><a class="vcf" href="/liferary/hyejin.vcf">연락처 카드 받기</a><br><span class="mute small">누르시면 연락처 카드가 열립니다. 아이폰은 아래쪽 「새로운 연락처 등록」을 누르시면 저장돼요. 저장하신 뒤 카카오톡 「연락처 보내기」로 <span class="who">어머니</span>께 그대로 보내 드릴 수 있어요.</span><br><span class="mute small">그리고 한마디 귀띔해 주세요. "라이프러리에서 이야기 듣는 AI 혜진이 전화로 옛날이야기 들으러 올 거예요."</span></div>
+ <label class="agree" style="margin-top:.8em"><input type="checkbox" id="saved"><span>저장했고, <span class="who">어머니</span>께도 말씀드렸어요</span></label>
+ <p id="sm" class="msg small"></p>
  </section>
 
  <section class="blk">
@@ -199,6 +201,11 @@ $('f2').addEventListener('submit',async e=>{e.preventDefault();const m=$('m2');m
  m.textContent='저장하는 중…';const p={};new FormData($('f2')).forEach((v,k)=>p[k]=typeof v==='string'?v.trim():v);const b=$('go2');b.disabled=true;
  try{await rpc('liferary_more',{p_code:code,p});m.textContent='저장했습니다. 남은 칸은 언제든 다시 들어와 채우실 수 있습니다.'}
  catch(err){m.className='msg err';m.textContent=msg(err)}finally{b.disabled=false}});
+$('saved').addEventListener('change',async e=>{const m=$('sm');m.className='msg small';
+ if(VIEW){m.textContent='보기용 주소라 저장하지 않았습니다.';return}
+ if(!e.target.checked){m.textContent='';return}
+ try{await rpc('liferary_more',{p_code:code,p:{phone_saved:'yes'}});m.textContent='고맙습니다. 잘 전해 두었습니다.'}
+ catch(err){m.className='msg small err';m.textContent=msg(err);e.target.checked=false}});
 $('file').addEventListener('change',async e=>{
  const files=[...e.target.files];const pm=$('pm'),bar=$('bar');if(!files.length)return;
  if(VIEW||!KEYUP){pm.textContent='보기용 주소라 사진은 올라가지 않습니다.';e.target.value='';return}
