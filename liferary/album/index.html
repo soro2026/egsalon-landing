@@ -23,7 +23,7 @@ h2{font-size:17px;margin:1.2em 0 .4em}
 <input id="em" type="email" autocomplete="username" placeholder="이메일"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호">
 <button id="go">들어가기</button><p id="lm" class="msg"></p></div>
 <div id="main" style="display:none"><div id="apps" class="apps"></div><div id="view"></div></div>
-</div><div id="big"><img alt=""></div>
+</div><div id="big"><img alt=""><button id="bp" style="position:fixed;left:0;top:0;bottom:0;width:30%;background:transparent;opacity:0">이전</button><button id="bn" style="position:fixed;right:0;top:0;bottom:0;width:30%;background:transparent;opacity:0">다음</button></div>
 <script>
 const SUPA='https://cyhlotwdisjvoxvfkpnd.supabase.co',KEY='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR',FN=SUPA+'/functions/v1/liferary-album',LS='lf_album_sess';
 const $=id=>document.getElementById(id);
@@ -37,11 +37,14 @@ async function start(){try{const j=await call({});$('login').style.display='none
  $('apps').innerHTML='';j.apps.forEach(a=>{const b=document.createElement('button');b.textContent=a.name+' 님 · '+(a.role||'')+' '+(a.year||'')+'년생';b.onclick=()=>open_(a.app_no);$('apps').appendChild(b)})}
  catch(e){showLogin(e&&e.error==='denied'?'관리자 계정만 들어올 수 있습니다.':'')}}
 async function open_(no){$('view').innerHTML='<p class="mute">불러오는 중…</p>';try{const j=await call({app:no});
- let h='<h2>'+j.name+' 님 · 옛 사진 '+j.photos.length+'장</h2><div class="grid">'+j.photos.map(p=>'<img loading="lazy" src="'+p.url+'">').join('')+'</div>';
- h+='<h2>띠지 사진 '+j.band.length+'장</h2><div class="grid">'+j.band.map(p=>'<img loading="lazy" src="'+p.url+'">').join('')+'</div><p class="mute">사진 주소는 15분 뒤 닫힙니다. 그 뒤엔 이름을 다시 눌러 주세요. 같은 사진을 두 번 올리신 것은 한 장으로 보입니다.</p>';
- $('view').innerHTML=h;$('view').querySelectorAll('img').forEach(i=>i.onclick=()=>{$('big').firstChild.src=i.src;$('big').style.display='flex'});$('view').scrollIntoView()}
+ let h='<h2>'+j.name+' 님 · 옛 사진 '+j.photos.length+'장</h2><div class="grid">'+j.photos.map(p=>'<img loading="lazy" decoding="async" src="'+p.thumb+'" data-big="'+p.url+'">').join('')+'</div>';
+ h+='<h2>띠지 사진 '+j.band.length+'장</h2><div class="grid">'+j.band.map(p=>'<img loading="lazy" decoding="async" src="'+p.thumb+'" data-big="'+p.url+'">').join('')+'</div><p class="mute">사진 주소는 15분 뒤 닫힙니다. 그 뒤엔 이름을 다시 눌러 주세요. 같은 사진을 두 번 올리신 것은 한 장으로 보입니다. 크게 보기에서 왼쪽·오른쪽을 누르면 앞뒤 사진, 가운데를 누르면 닫힙니다.</p>';
+ $('view').innerHTML=h;BIGS=[...$('view').querySelectorAll('img')].map(i=>i.dataset.big);$('view').querySelectorAll('img').forEach((i,n)=>i.onclick=()=>showBig(n));$('view').scrollIntoView()}
  catch(e){$('view').innerHTML='<p class="msg">불러오지 못했습니다.</p>';if(e&&e.error==='login')showLogin()}}
-$('big').onclick=()=>$('big').style.display='none';
+let BIGS=[],CUR=0;const pre=[new Image(),new Image()];
+function showBig(n){if(n<0||n>=BIGS.length)return;CUR=n;$('big').firstChild.src=BIGS[n];$('big').style.display='flex';pre[0].src=BIGS[n+1]||'';pre[1].src=BIGS[n-1]||''}
+$('bp').onclick=e=>{e.stopPropagation();showBig(CUR-1)};$('bn').onclick=e=>{e.stopPropagation();showBig(CUR+1)};
+$('big').onclick=()=>{$('big').style.display='none';$('big').firstChild.removeAttribute('src')};
 $('go').onclick=async()=>{$('lm').textContent='';try{await auth({email:$('em').value.trim(),password:$('pw').value},'password');$('pw').value='';start()}catch(_){$('lm').textContent='이메일이나 비밀번호가 맞지 않습니다.'}};
 $('out').onclick=e=>{e.preventDefault();save(null);showLogin()};
 S?start():showLogin();
