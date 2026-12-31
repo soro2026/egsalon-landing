@@ -192,6 +192,7 @@ footer{padding:26px 0 40px}
 <script>
 {
 const SUPA='https://cyhlotwdisjvoxvfkpnd.supabase.co',KEY='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR';
+const ORDER_FN='liferary_order_place_mail'; // 이메일 칸 시안: 장부 쪽 새 함수 이름(확정 전)
 const QS=new URLSearchParams(location.search),BOOK=(QS.get('b')||'').trim().toLowerCase(),REF=(QS.get('ref')||'').slice(0,40),SAMPLE=REF==='sample';
 const noBook=m=>{document.getElementById('page').hidden=true;document.getElementById('nobook').hidden=false;document.getElementById('nobook').style.display='grid';if(m)document.getElementById('nobookmsg').textContent=m};
 const VALID=/^[a-z0-9_-]{2,30}$/.test(BOOK);if(!VALID)noBook();
@@ -241,13 +242,17 @@ const show=()=>{if(!READY)return;const r=rate(n),e=P*(1-r),books=n*12;bill.inner
 <form class="ship" id="ship" novalidate><h3>받으실 곳</h3>
 <label for="nm">받는 분</label><input id="nm" autocomplete="name" maxlength="40" required>
 <label for="ph">휴대폰 <small>결제 안내와 배송 소식을 문자로 드립니다</small></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
+<label for="em">이메일 <small>입금 확인과 환불처럼 남겨 두실 안내를 문자와 함께 메일로도 보내 드립니다.</small></label><input id="em" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="name@example.com">
+<label class="agree"><input type="checkbox" id="mh"><span>메일은 잘 보지 않아요 <small>꼭 아셔야 할 내용은 문자에 모두 적어 드립니다. 같은 내용은 기록으로 남도록 메일로도 보내 드립니다.</small></span></label>
 <label for="zip">주소</label><div class="zr"><input id="zip" inputmode="numeric" autocomplete="postal-code" placeholder="우편번호" maxlength="10"><button type="button" class="zb" id="zb">주소 찾기</button></div>
 <div id="zipbox"><button type="button" id="zipx" aria-label="주소 찾기 닫기">닫기</button></div>
 <input id="ad1" autocomplete="address-line1" placeholder="기본 주소" maxlength="200" required><input id="ad2" autocomplete="address-line2" placeholder="상세 주소 (동, 호수)" maxlength="200">
 <label for="dt">행사 날짜 <small>있으시면</small></label><input id="dt" type="date">
 <label for="memo">남기실 말 <small>있으시면</small></label><textarea id="memo" rows="2" maxlength="500" placeholder="예: 경비실에 맡겨 주세요"></textarea>
 <label class="agree"><input type="checkbox" id="ag"><span>주문과 배송을 위해 받는 분 성함 · 휴대폰 · 주소를 모으고 쓰는 데 동의합니다. <small>(필수)</small></span></label>
-<details class="priv"><summary>자세히 보기</summary><p>모으는 것: 받는 분 성함, 휴대폰 번호, 주소, 행사 날짜와 남기신 말(적으신 경우). 쓰는 곳: 결제 안내, 인쇄와 배송, 배송 소식 문자. 보관: 전자상거래법에 따라 계약 기록으로 5년 보관한 뒤 지웁니다. 동의하지 않으시면 주문을 받을 수 없습니다.</p></details>
+<details class="priv"><summary>자세히 보기</summary><p>모으는 것: 받는 분 성함, 휴대폰 번호, 주소, 이메일·행사 날짜·남기신 말(적으신 경우). 쓰는 곳: 결제 안내, 인쇄와 배송, 배송 소식 문자, 안내 메일. 보관: 전자상거래법에 따라 계약 기록으로 5년 보관한 뒤 지웁니다. 동의하지 않으시면 주문을 받을 수 없습니다.</p></details>
+<label class="agree"><input type="checkbox" id="am"><span>안내 메일을 보내 드리기 위해 성함, 이메일 주소, 안내 내용이 미국 회사 Resend를 거치는 데 동의합니다. <small>(선택)</small></span></label>
+<details class="priv"><summary>자세히 보기</summary><p>받는 곳: Plus Five Five, Inc. (서비스 이름 Resend, 미국, support@resend.com)<br>전해지는 정보: 성함, 이메일 주소, 안내 내용<br>쓰는 곳: 안내 메일 보내기<br>때와 방법: 안내를 보내 드릴 때마다 인터넷으로 전해집니다<br>보관: Resend에는 30일 동안 남습니다<br>동의하지 않으셔도 주문하실 수 있습니다. 그때는 문자로만 안내해 드립니다.</p></details>
 <label class="agree"><input type="checkbox" id="rf"><span>책은 주문을 받은 뒤 이 주문만을 위해 새로 찍습니다. 인쇄에 들어가기 전에는 언제든 전액 돌려드리고, 인쇄가 시작된 뒤에는 취소가 어렵습니다. 파본이나 잘못 찍힌 책은 바로 새로 보내 드립니다. <small>(필수)</small></span></label>
 ${SAMPLE?`<p class="fnote" style="color:#26302d;background:#efe3c8;margin-top:14px"><b>견본이라 실제 주문은 되지 않아요.</b><br>손님 책 뒤표지 QR로 열리면 여기서 주문이 들어갑니다.</p>`:`<button class="btn pay" type="submit" id="send">주문 남기기</button>`}<p class="cmsg" id="pmsg" role="status"></p></form>`;bill.hidden=false;
 const txt=`${TITLE} 추가 주문\n${n}묶음 · ${books}권\n한 권 ${won(e)}${r?` (정가 ${won(P)}에서 ${Math.round(r*100)}% 할인)`:''}\n총액 ${won(e*books)} (부가세·택배비 포함)\n${location.origin}${location.pathname}?b=${encodeURIComponent(BOOK)}${REF?'&ref='+encodeURIComponent(REF):''}`;
@@ -260,17 +265,20 @@ document.getElementById('ship').onsubmit=async ev=>{ev.preventDefault();if(SAMPL
  const v=id=>document.getElementById(id).value.trim(),ph=v('ph').replace(/[^0-9]/g,'');
  if(!v('nm')){pmsg.textContent='받는 분 성함을 적어 주세요.';return document.getElementById('nm').focus()}
  if(!/^01[0-9]{8,9}$/.test(ph)){pmsg.textContent='휴대폰 번호를 다시 확인해 주세요.';return document.getElementById('ph').focus()}
+ const em=v('em'),am=document.getElementById('am').checked,mh=document.getElementById('mh').checked;
+ if(am&&!em){pmsg.textContent='메일을 받으실 주소를 적어 주세요.';return document.getElementById('em').focus()}
+ if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){pmsg.textContent='이메일 주소를 다시 확인해 주세요.';return document.getElementById('em').focus()}
  if(v('ad1').length<4){pmsg.textContent='받으실 주소를 적어 주세요.';return document.getElementById('ad1').focus()}
  if(!document.getElementById('ag').checked){pmsg.textContent='개인정보 동의에 체크해 주세요.';return document.getElementById('ag').focus()}
  if(!document.getElementById('rf').checked){pmsg.textContent='취소·환불 안내를 읽고 체크해 주세요.';return document.getElementById('rf').focus()}
  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='남기는 중…';pmsg.className='cmsg';pmsg.textContent='';
- try{const res=await fetch(`${SUPA}/rest/v1/rpc/liferary_order_place`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},
-   body:JSON.stringify({p_book:BOOK,p_bundles:n,p_name:v('nm'),p_phone:ph,p_zip:v('zip'),p_addr1:v('ad1'),p_addr2:v('ad2')||null,p_event_date:v('dt')||null,p_memo:v('memo')||null,p_ref:REF||null,p_agree:true})});
+ try{const res=await fetch(`${SUPA}/rest/v1/rpc/${ORDER_FN}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},
+   body:JSON.stringify({p_book:BOOK,p_bundles:n,p_name:v('nm'),p_phone:ph,p_zip:v('zip'),p_addr1:v('ad1'),p_addr2:v('ad2')||null,p_event_date:v('dt')||null,p_memo:v('memo')||null,p_ref:REF||null,p_agree:true,p_email:em||null,p_mail_habit:mh?'no':null,p_agree_mail:am})});
   const out=await res.json().catch(()=>({}));
   if(!res.ok){const m=String(out.message||'');throw new Error(m.includes('too_many')?'잠시 뒤에 다시 시도해 주세요.':m.includes('bad_phone')?'휴대폰 번호를 다시 확인해 주세요.':m.includes('bad_address')?'받으실 주소를 다시 확인해 주세요.':'')}
   document.getElementById('orderBox').innerHTML=`<div class="bill done" tabindex="-1" id="doneBox"><h3>주문을 잘 받았습니다</h3><p style="margin:0">주문번호</p><p class="no">${esc(out.order_no)}</p>
    <div class="row"><span>${esc(TITLE)}</span><span>${out.copies}권</span></div><div class="row sum"><span>총액</span><b>${won(out.total)}</b></div><p class="vat">부가세 · 택배비 포함</p>
-   <ol><li><b>결제 안내 문자</b>를 ${esc(ph.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'))}로 보내 드립니다. 주말과 공휴일엔 다음 영업일에 갑니다.</li><li>결제가 확인되면 같은 판으로 인쇄에 들어갑니다.</li><li>받으시기까지 약 2주 걸립니다.</li></ol>
+   <ol><li><b>결제 안내 문자</b>를 ${esc(ph.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'))}로 보내 드립니다. 주말과 공휴일엔 다음 영업일에 갑니다.${am&&em?' 같은 안내를 메일로도 보내 드립니다.':''}</li><li>결제가 확인되면 같은 판으로 인쇄에 들어갑니다.</li><li>받으시기까지 약 2주 걸립니다.</li></ol>
    <p class="small" style="color:#5d645f;margin-top:14px">궁금하신 점은 <a href="tel:07052780024" style="color:inherit">070-5278-0024</a>로 연락 주세요. 이 화면은 캡처해 두시면 좋습니다.</p></div>`;
   const db=document.getElementById('doneBox');db.scrollIntoView({behavior:'smooth',block:'start'});db.focus({preventScroll:true});
  }catch(err){btn.disabled=false;btn.textContent='주문 남기기';pmsg.className='cmsg err';pmsg.textContent=err.message||'잠시 문제가 생겼습니다. 다시 한 번 눌러 주시거나 070-5278-0024로 연락 주세요.'}};
