@@ -128,6 +128,10 @@ section.blk{margin-top:40px}
  <label class="drop" id="drop">여기를 눌러 앨범에서 고르세요<br><span class="small">여러 장 한 번에 · 한 장 20MB까지</span><input id="file" type="file" accept="image/*" multiple hidden></label>
  <div class="bar"><i id="bar"></i></div>
  <p id="pm" class="msg"></p>
+ <h3 style="margin:1.6em 0 .3em">띠지에 실을 사진 한 장</h3>
+ <p class="mute"><span class="who">어머니</span> 한 분만 나온 요즘 사진 한 장을 부탁드립니다. 얼굴이 잘 보이고 상반신이 나오는 사진이면 좋습니다. 마땅한 사진이 없으시면 휴대폰으로 새로 찍어 주셔도 됩니다. 밝은 창가에서 “사진 한 장 찍어 드릴게요” 하시면 충분합니다.</p>
+ <label class="drop" id="drop2">여기를 눌러 한 장 고르세요<br><span class="small">한 장 20MB까지</span><input id="file2" type="file" accept="image/*" hidden></label>
+ <p id="pm2" class="msg"></p>
  </section>
 
  <form id="f2" novalidate>
@@ -220,6 +224,17 @@ $('file').addEventListener('change',async e=>{
  }
  if(ok){rpc('liferary_photos_done',{p_key:KEYUP,p_count:ok}).catch(()=>{})}
  pm.className='msg'+(fail?' err':'');pm.textContent=`${ok}장 올렸습니다.`+(fail?` ${fail}장은 올리지 못했습니다(20MB가 넘는 사진이거나 연결 문제). 다시 골라 주세요.`:' 더 있으시면 또 골라 주세요.');
+ e.target.value='';
+});
+$('file2').addEventListener('change',async e=>{
+ const fl=e.target.files[0];const m=$('pm2');m.className='msg';if(!fl)return;
+ if(VIEW||!KEYUP){m.textContent='보기용 주소라 사진은 올라가지 않습니다.';e.target.value='';return}
+ if(fl.size>20*1024*1024){m.className='msg err';m.textContent='20MB가 넘는 사진입니다. 다른 사진을 골라 주세요.';e.target.value='';return}
+ const ext=(fl.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5);
+ m.textContent='올리는 중…';
+ try{const r=await fetch(SUPA+'/storage/v1/object/liferary-photos/'+KEYUP+'/band_'+Date.now()+'.'+ext,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':fl.type||'image/jpeg','x-upsert':'false'},body:fl});
+  if(!r.ok)throw 0;rpc('liferary_photos_done',{p_key:KEYUP,p_count:1}).catch(()=>{});m.textContent='고맙습니다. 띠지 사진을 받았습니다. 다른 사진으로 바꾸시려면 다시 골라 주세요.'}
+ catch(_){m.className='msg err';m.textContent='올리지 못했습니다. 잠시 뒤 다시 골라 주세요.'}
  e.target.value='';
 });
 </script>
