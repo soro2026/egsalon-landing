@@ -189,7 +189,7 @@ const showStep2=(no,role)=>{setWho(role);$('no').textContent=no;$('step1').style
 document.querySelectorAll('input[name=parent_role]').forEach(r=>r.addEventListener('change',()=>{setWho(r.value);const p=$('pfields');if(p.style.display!=='block'){p.style.display='block';setTimeout(()=>p.querySelector('input').focus({preventScroll:false}),50)}}));
 if(!code){$('gate').style.display='block';$('main').style.display='none'}
 if(VIEW)setName('홍길동');else if(code)rpc('liferary_invite_hello',{p_code:code}).then(j=>setName(j&&j.name)).catch(()=>{});
-const KEPT='저장되어 있습니다. 고치실 때만 새로 적어 주세요.';
+const KEPT='고치실 때만 새로 적어 주세요';
 const fmtT=t=>{try{return new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(_){return ''}};
 const paintStatus=j=>{if(!j||!j.applied)return;
  const sl=$('saved-line');const bits=['마지막 저장 '+fmtT(j.saved_at)];
