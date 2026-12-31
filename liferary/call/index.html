@@ -43,7 +43,7 @@ function show(){const[h,p,t]=say();if($('#h').textContent!==h)$('#h').textConten
   const b=$('#b');b.hidden=!D||D.done||!(can()||dial);b.disabled=dial;b.textContent=dial?'전화를 걸고 있습니다':'지금 전화 걸기';
   $('#a').hidden=!(D.done&&D.flight);$('#a').href='/liferary/flight/#'+KEY;$('#s').textContent=t?C&&C.state!=='idle'?'누르지 않으셔도 혜진이 다시 전화를 드립니다.':`누르지 않으셔도 ${when()} 혜진이 먼저 전화를 드립니다.`:''}
 function plain(h,p){D=C=null;$('#h').textContent=h;$('#p').textContent=p;$('#b').hidden=$('#a').hidden=true;$('#s').textContent=''}
-const shut=()=>plain('지금은 이 화면을 열 수 없습니다',`궁금하신 점은 ${TEL}로 편하게 전화 주세요.`);
+const shut=()=>plain('지금은 이 화면을 열 수 없습니다',`궁금하신 점은 ${TEL}로 편하게 전화나 문자 주세요.`);
 async function read(){if(busy||dial||document.hidden)return;if(!/^[0-9a-f]{32}$/.test(KEY))return shut();busy=true;clearTimeout(again);
   try{const d=await page();if(!d.ok)shut();else{let c=null;if(!d.done)try{c=await line('status')}catch{c=C}if(!dial){D=d;C=c&&c.ready?c:null;show()}}}
   catch{if(!D)plain('화면을 불러오지 못했습니다','인터넷이 이어지면 저절로 다시 열립니다.')}

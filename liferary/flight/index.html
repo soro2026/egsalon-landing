@@ -112,7 +112,7 @@ const NUM=['','첫','두','세','네','다섯','여섯','일곱','여덟','아�
 const way=()=>SKY.dest[CODE]||{name:'',print:'인쇄 도시'};let CODE='';
 const MOM=()=>D.mom,chats=()=>(D.calls||[]).map(c=>{const m=/T(\d\d):(\d\d)/.exec((c||{}).at||'');return m?{d:day(c.at),t:`${+m[1]<12?'오전':'오후'} ${+m[1]%12||12}시${+m[2]?` ${+m[2]}분`:''}`,sum:c.sum}:{}});
 function say(i){const M=D.mom;
-  if(D.rest)return['잠시 쉬어 가고 있습니다',`책은 지금 자리에서 기다리고 있습니다. 궁금하신 점은 ${TEL}로 편하게 전화 주세요.`,''];
+  if(D.rest)return['잠시 쉬어 가고 있습니다',`책은 지금 자리에서 기다리고 있습니다. 궁금하신 점은 ${TEL}로 편하게 전화나 문자 주세요.`,''];
   if(i===0)return D.photo?['첫 전화를 준비하고 있습니다','신청서와 사진을 잘 받았습니다. 첫 전화를 드리고 나면 책 비행기가 떠오릅니다.','아직 하얀 책']:['탑승 수속을 하고 있습니다',`신청서는 잘 받았습니다. 첫 전화를 드리고 나면 책 비행기가 떠오릅니다. ${M}의 옛 사진은 이 화면에서도 올리실 수 있습니다.`,'아직 하얀 책'];
   if(i===1)return['첫 전화로 이륙했습니다',`${M}과 첫 수다를 나누었습니다. 책 비행기가 서해 위로 떠올랐습니다.`,'첫 이야기를 실었습니다'];
   if(i<12)return[`${NUM[i]} 번째 수다를 마쳤습니다`,i===6?'열두 번 가운데 여섯 번, 꼭 절반을 날아왔습니다.':`열두 번 가운데 ${NUM[i]} 번입니다. 책에 실을 이야기가 ${NUM[i]} 통이 되었습니다.`,`이야기 ${NUM[i]} 통을 실었습니다`];
@@ -305,7 +305,7 @@ land.onload=draw;land.src='img/land.jpg';document.fonts?.ready.then(draw);route(
 /* 장부 읽기: 여실 때, 돌아오실 때, 켜 두신 동안 1분마다. 송장이 적히면 새로고침 없이 나타난다 */
 let seen='',busy=0;
 function plain(h,p){D=null;seen='';for(const q of['#who','#view','#bk','#er','#gift'])$(q).hidden=true;$('#ol').replaceChildren();$('#act').replaceChildren();$('#ph').hidden=true;log.hidden=true;$('#mk').hidden=true;$('#leg').textContent='';$('#h').textContent=h;$('#p').textContent=p;turn++;air=null;mode='';eye=-1;free=false;whole=true;glide(want());where()}
-const shut=()=>plain('지금은 이 화면을 열 수 없습니다',`궁금하신 점은 ${TEL}로 편하게 전화 주세요.`);
+const shut=()=>plain('지금은 이 화면을 열 수 없습니다',`궁금하신 점은 ${TEL}로 편하게 전화나 문자 주세요.`);
 function show(d){const first=!D,box=$('#book'),mem='flight.'+KEY.slice(0,8);let was=0;try{was=Math.min(d.step,+localStorage[mem]||0)}catch{}
   D=d;D.child=D.child||'신청하신 분';D.parent=D.parent||D.mom;ST=names();document.title=`${D.parent} 님의 책 비행`;
   $('#wn').textContent=`${D.parent} 님의 책`;const y=/^\d{4}$/.test(D.year||'');$('#wy').textContent=y?`태어나신 해를 딴 ${D.year}편`:'';
