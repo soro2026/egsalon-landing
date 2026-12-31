@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>지금 전화 걸기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#15202a;--soft:#55636e;--link:#173f73;--yel:#ffc21a;--line:#d5dde3}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b26;--ink:#eef4f8;--soft:#a9b9c4;--link:#9fd0f5;--line:#2c3d49}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 24px;background:var(--bg);color:var(--ink);font:18px/1.6 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{width:100%;max-width:420px}
+h1{font-size:28px;line-height:1.35;font-weight:800;margin:0 0 14px;text-wrap:balance}p{margin:0}
+#p{white-space:pre-line}
+#b{display:block;width:100%;min-height:76px;margin:30px 0 0;border:0;border-radius:18px;background:var(--yel);color:#231a00;font:inherit;font-size:23px;font-weight:800;cursor:pointer}
+#b:disabled{opacity:.6;cursor:default}
+#a{display:grid;place-items:center;min-height:60px;margin-top:26px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--link);color:var(--link);font-weight:800;text-decoration:none}
+#b:focus-visible,#a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+#s{margin-top:22px;font-size:16px;color:var(--soft)}[hidden]{display:none!important}
+</style></head><body><main>
+<div aria-live="polite"><h1 id="h"></h1><p id="p"></p></div>
+<button id="b" type="button" hidden>지금 전화 걸기</button><a id="a" hidden>책 비행 화면 보기</a><p id="s"></p>
+</main><script>
+{
+const $=q=>document.querySelector(q),KEY=location.hash.slice(1),BASE='https://cyhlotwdisjvoxvfkpnd.supabase.co',PUB='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR',TEL='070\u20115278\u20110024';
+const post=async(u,h,b)=>{const r=await fetch(BASE+u,{method:'POST',cache:'no-store',headers:{'content-type':'application/json',...h},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json()};
+/* 거는 조건과 막는 조건은 모두 서버(liferary-call-now)가 정하고, 화면은 그 답을 말로 옮긴다 */
+const page=()=>post('/rest/v1/rpc/liferary_call_page',{apikey:PUB},{p_key:KEY}),line=async act=>{const c=await post('/functions/v1/liferary-call-now?forceFunctionRegion=ap-northeast-2',{},{key:KEY,act});if(!c||typeof c.ready!=='boolean')throw 0;return c};
+let D=null,C=null,dial=false,busy=false,again=0;
+const live=()=>C&&(C.state==='ringing'||C.state==='talking'),can=()=>!!C&&!live()&&(C.can||C.why==='error');
+const when=()=>{const m=/^(\d{1,2}):/.exec(D.slot||'');return m?`${+m[1]<12?'오전':'오후'} ${+m[1]%12||12}시쯤`:'약속한 때에'};
+function say(){const R=D.role,ga=R==='아버지'?'아버지가':'어머니가',{state:s,why}=C||{},then=can()?'잠시 뒤 다시 눌러 주세요.':'30분쯤 뒤 이 자리에 단추가 다시 나타납니다.',W='첫 전화를 기다리고 있습니다';
+  if(D.done||s==='talked'||why==='done')return['첫 이야기를 나누셨습니다',`다음부터는 약속한 때에 혜진이 전화를 드립니다. ${D.flight?'책이 되어 가는 길은 아래에서 보실 수 있습니다.':'책이 되어 가는 길을 보실 수 있는 화면은 문자로 보내 드리겠습니다.'}`,0];
+  if(s==='ringing')return['전화가 울리고 있습니다',`지금 ${R}께 혜진의 전화가 가고 있습니다.`,0];
+  if(s==='talking')return['이야기를 나누고 계십니다',`${ga} 혜진과 첫 수다를 나누시는 중입니다.`,0];
+  if(!C)return[W,'첫 전화 날 아침 9시부터 이 자리에 「지금 전화 걸기」 단추가 나타납니다.',1];
+  if(why==='night')return[W,'「지금 전화 걸기」 단추는 아침 9시부터 저녁 8시 30분까지 눌립니다.',1];
+  if(why==='limit')return[W,`오늘은 ${R}께 세 번 전화를 드렸습니다. 내일 혜진이 다시 전화를 드립니다.`,0];
+  if(why==='error'||s==='failed')return[W,`전화가 걸리지 않았습니다. ${then}`,1];
+  if(s==='noanswer'||s==='short')return[W,`${ga} 아직 받지 못하셨습니다. ${can()?'곁에 전화기가 있으신지 여쭤보시고 다시 눌러 주세요.':then}`,1];
+  if(s==='busy')return[W,`${ga} 다른 통화 중이십니다. ${then}`,1];
+  if(!can())return[W,`조금 전에 ${R}께 전화를 드렸습니다. ${then}`,1];
+  return[`${D.child?D.child+' 님, ':''}${R}께 먼저 전화하셨나요?`,'“지금 이야기 듣는 혜진이 전화할 거야”\n한마디 해 주시고, 끊으신 뒤 눌러 주세요.\n바로 혜진이 전화를 드립니다.',1]}
+function show(){const[h,p,t]=say();if($('#h').textContent!==h)$('#h').textContent=h;if($('#p').textContent!==p)$('#p').textContent=p;
+  const b=$('#b');b.hidden=!D||D.done||!(can()||dial);b.disabled=dial;b.textContent=dial?'전화를 걸고 있습니다':'지금 전화 걸기';
+  $('#a').hidden=!(D.done&&D.flight);$('#a').href='/liferary/flight/#'+KEY;$('#s').textContent=t?C&&C.state!=='idle'?'누르지 않으셔도 혜진이 다시 전화를 드립니다.':`누르지 않으셔도 ${when()} 혜진이 먼저 전화를 드립니다.`:''}
+function plain(h,p){D=C=null;$('#h').textContent=h;$('#p').textContent=p;$('#b').hidden=$('#a').hidden=true;$('#s').textContent=''}
+const shut=()=>plain('지금은 이 화면을 열 수 없습니다',`궁금하신 점은 ${TEL}로 편하게 전화 주세요.`);
+async function read(){if(busy||dial||document.hidden)return;if(!/^[0-9a-f]{32}$/.test(KEY))return shut();busy=true;clearTimeout(again);
+  try{const d=await page();if(!d.ok)shut();else{let c=null;if(!d.done)try{c=await line('status')}catch{c=C}if(!dial){D=d;C=c&&c.ready?c:null;show()}}}
+  catch{if(!D)plain('화면을 불러오지 못했습니다','인터넷이 이어지면 저절로 다시 열립니다.')}
+  busy=false;again=setTimeout(read,live()?1e4:6e4)}
+$('#b').onclick=async()=>{if(dial||!D)return;dial=true;show();let c;try{c=await line('go')}catch{try{c=await line('status')}catch{c={ready:true,can:true,state:'failed'}}}dial=false;C=c.ready?c:null;show();clearTimeout(again);again=setTimeout(read,live()?1e4:6e4)};
+document.addEventListener('visibilitychange',read);addEventListener('online',read);addEventListener('hashchange',()=>location.reload());
+$('#h').textContent='잠시만 기다려 주세요';read();
+}
+</script></body></html>
