@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>사진첩 · 편집부</title>
+<style>
+body{margin:0;font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f6f1e8;color:#2b2722}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:20px;margin:.2em 0 .6em}
+input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #cbbfa9;width:100%;box-sizing:border-box;margin:6px 0}
+button{background:#2f5d50;color:#fff;border:0}
+.apps button{background:#fff;color:#2b2722;border:1px solid #cbbfa9;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:4px;background:#e8dfd0}
+.msg{color:#8a3b2e;font-size:14px}.mute{color:#7a7266;font-size:14px}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}
+#big img{max-width:100%;max-height:100%}
+.top{display:flex;justify-content:space-between;align-items:center}.top a{font-size:14px;color:#7a7266}
+h2{font-size:17px;margin:1.2em 0 .4em}
+</style></head><body><div class="wrap">
+<div class="top"><h1>사진첩</h1><a href="#" id="out" style="display:none">로그아웃</a></div>
+<div id="login" style="display:none"><p class="mute">관리자 계정으로 들어가 주세요.</p>
+<input id="em" type="email" autocomplete="username" placeholder="이메일"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호">
+<button id="go">들어가기</button><p id="lm" class="msg"></p></div>
+<div id="main" style="display:none"><div id="apps" class="apps"></div><div id="view"></div></div>
+</div><div id="big"><img alt=""></div>
+<script>
+const SUPA='https://cyhlotwdisjvoxvfkpnd.supabase.co',KEY='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR',FN=SUPA+'/functions/v1/liferary-album',LS='lf_album_sess';
+const $=id=>document.getElementById(id);
+let S=JSON.parse(localStorage.getItem(LS)||'null');
+const save=s=>{S=s;s?localStorage.setItem(LS,JSON.stringify(s)):localStorage.removeItem(LS)};
+async function auth(body,grant){const r=await fetch(SUPA+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw j;save({a:j.access_token,r:j.refresh_token,e:Date.now()+j.expires_in*1000-60000});}
+async function tok(){if(!S)return null;if(Date.now()>S.e){try{await auth({refresh_token:S.r},'refresh_token')}catch(_){save(null);return null}}return S.a}
+async function call(body){const t=await tok();if(!t)throw{error:'login'};const r=await fetch(FN,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw j;return j}
+function showLogin(m){$('login').style.display='block';$('main').style.display='none';$('out').style.display='none';$('lm').textContent=m||''}
+async function start(){try{const j=await call({});$('login').style.display='none';$('main').style.display='block';$('out').style.display='inline';
+ $('apps').innerHTML='';j.apps.forEach(a=>{const b=document.createElement('button');b.textContent=a.name+' 님 · '+(a.role||'')+' '+(a.year||'')+'년생';b.onclick=()=>open_(a.app_no);$('apps').appendChild(b)})}
+ catch(e){showLogin(e&&e.error==='denied'?'관리자 계정만 들어올 수 있습니다.':'')}}
+async function open_(no){$('view').innerHTML='<p class="mute">불러오는 중…</p>';try{const j=await call({app:no});
+ let h='<h2>'+j.name+' 님 · 옛 사진 '+j.photos.length+'장</h2><div class="grid">'+j.photos.map(p=>'<img loading="lazy" src="'+p.url+'">').join('')+'</div>';
+ h+='<h2>띠지 사진 '+j.band.length+'장</h2><div class="grid">'+j.band.map(p=>'<img loading="lazy" src="'+p.url+'">').join('')+'</div><p class="mute">사진 주소는 15분 뒤 닫힙니다. 그 뒤엔 이름을 다시 눌러 주세요. 같은 사진을 두 번 올리신 것은 한 장으로 보입니다.</p>';
+ $('view').innerHTML=h;$('view').querySelectorAll('img').forEach(i=>i.onclick=()=>{$('big').firstChild.src=i.src;$('big').style.display='flex'});$('view').scrollIntoView()}
+ catch(e){$('view').innerHTML='<p class="msg">불러오지 못했습니다.</p>';if(e&&e.error==='login')showLogin()}}
+$('big').onclick=()=>$('big').style.display='none';
+$('go').onclick=async()=>{$('lm').textContent='';try{await auth({email:$('em').value.trim(),password:$('pw').value},'password');$('pw').value='';start()}catch(_){$('lm').textContent='이메일이나 비밀번호가 맞지 않습니다.'}};
+$('out').onclick=e=>{e.preventDefault();save(null);showLogin()};
+S?start():showLogin();
+</script></body></html>
