@@ -200,10 +200,10 @@ const stage=document.getElementById('stage'),bk=document.getElementById('book'),
 const BW=148,BH=210;let u=2,rx=-8,ry=24,vx=0,vy=0,drag=null,auto=true;
 /* 그림이 없으면(손님 책 그림은 공개 저장소에 두지 않음) 제목만 얹은 책 모형 */
 const PLAIN={front:'background:#3d5a55',back:'background:#f2eee3',spine:'background:#34504b',fflap:'background:#f2eee3'};
-const fc=(c,w,h,t,img,x='')=>`<div class="f ${c}" style="width:${w*u}px;height:${h*u}px;left:${-w*u/2}px;top:${-h*u/2}px;transform:${t};${img?(IMG?`background-image:url(${IMG}${img}.jpg?v=1230);`:PLAIN[img]):''}${x}">${img==='front'&&!IMG?`<div style="position:absolute;right:12%;top:9%;writing-mode:vertical-rl;font:700 ${u*13}px 'Gowun Batang',serif;color:#f4f1ea;letter-spacing:.15em">${esc(TITLE)}</div><div style="position:absolute;left:10%;bottom:7%;font:400 ${u*6}px Georgia,serif;color:#e3a83c">Liferary</div>`:''}</div>`;
+const fc=(c,w,h,t,img,x='')=>`<div class="f ${c}" style="width:${w*u}px;height:${h*u}px;left:${-w*u/2}px;top:${-h*u/2}px;transform:${t};${img?(IMG?`background-image:url(${IMG}${img}.jpg?v=32);`:PLAIN[img]):''}${x}">${img==='front'&&!IMG?`<div style="position:absolute;right:12%;top:9%;writing-mode:vertical-rl;font:700 ${u*13}px 'Gowun Batang',serif;color:#f4f1ea;letter-spacing:.15em">${esc(TITLE)}</div><div style="position:absolute;left:10%;bottom:7%;font:400 ${u*6}px Georgia,serif;color:#e3a83c">Liferary</div>`:''}</div>`;
 const build=()=>{u=Math.min(stage.clientWidth*0.62/BW,stage.clientHeight*0.8/BH);const w=BW*u,h=BH*u,d=BD*u;
 bk.innerHTML=fc('',BW,BH,`translateZ(${d/2}px)`,'front')+fc('',BW,BH,`rotateY(180deg) translateZ(${d/2}px)`,'back')+fc('',BD,BH,`rotateY(-90deg) translateZ(${w/2}px)`,'spine')+fc('pg',BD-0.6,BH-1,`rotateY(90deg) translateZ(${w/2-1}px)`,'','--dir:90deg')+fc('pg',BW-1,BD-0.6,`rotateX(90deg) translateZ(${h/2-0.5}px)`,'','--dir:0deg')+fc('pg',BW-1,BD-0.6,`rotateX(-90deg) translateZ(${h/2-0.5}px)`,'','--dir:0deg')+fc('wh',BW-1,BH-1,`translateZ(${d/2-1}px) rotateY(180deg)`)+fc('wh',BW-1,BH-1,`translateZ(${-d/2+1}px)`)+
-`<div class="f" style="left:${w/2}px;top:${-h/2}px;width:${90*u}px;height:${h}px;transform-origin:0 50%;transform:translateZ(${d/2-0.6}px) rotateY(-180.6deg);${IMG?`background-image:url(${IMG}fflap.jpg)`:PLAIN.fflap}"></div>`;
+`<div class="f" style="left:${w/2}px;top:${-h/2}px;width:${90*u}px;height:${h}px;transform-origin:0 50%;transform:translateZ(${d/2-0.6}px) rotateY(-180.6deg);${IMG?`background-image:url(${IMG}fflap.jpg?v=32)`:PLAIN.fflap}"></div>`;
 sh.style.cssText=`width:${w*1.2}px;height:${d*2+24}px;margin-left:${-w*0.6}px;margin-top:${h*0.5+4}px`;spin()};
 const spin=()=>{bk.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -232,7 +232,7 @@ lad.innerHTML=tiers.map(([k,l])=>`<li class="${(n>=4?4:n)==k?'on':''}">${l}<b>${
 const buyB=document.getElementById('buy');buyB.disabled=true;buyB.textContent='불러오는 중…';
 if(VALID)fetch(`${SUPA}/rest/v1/rpc/liferary_book_info`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_code:BOOK})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{if(!b||!b.title)return noBook();
  P=b.unit_price;MAXB=b.max_bundles;TITLE=b.title;BD=+b.spine_mm||16;IMG=b.img_base||'';READY=true;if(n>MAXB)n=MAXB;
- const si=document.getElementById('stackimg');if(IMG)si.src=IMG+'stack.jpg';else{si.remove();document.getElementById('stackcap').remove()}
+ const si=document.getElementById('stackimg');if(IMG)si.src=IMG+'stack.jpg?v=32';else{si.remove();document.getElementById('stackcap').remove()}
  ro.observe(stage);tick();
  document.title=`${b.title} · 온라인 주문 | 라이프러리`;stage.setAttribute('aria-label',`띠지를 두른 책 「${b.title}」을 입체로 돌려 보는 모형`);
  buyB.disabled=false;buyB.textContent='신청하기';build();draw()}).catch(()=>{buyB.textContent='잠시 뒤 다시 열어 주세요';document.getElementById('eachnote').textContent='값을 불러오지 못했습니다. 070-5278-0024';});
