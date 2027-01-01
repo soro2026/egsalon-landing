@@ -389,7 +389,7 @@ if(!still)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disc
 <p>이름 석 자에 한참이 걸린다. 다 쓰고는 손바닥으로 한 번 쓸어 보고, 옆집 할머니께 내민다.</p>
 <strong>“내 얘기다. 읽어 봐라.”</strong>
 </div>
-<figure class="signing"><picture class="still"><img src="img/signing.jpg?v=4" alt="식탁에서 할머니가 책에 사인하고, 손녀가 턱을 괴고 지켜보는 그림. 뒤에서는 가족들이 국수를 나르고 사진을 찍으며 웃고 있다" width="1280" height="720" loading="lazy" decoding="async"></picture><video src="img/signing.mp4?v=4" poster="img/signing.jpg?v=4" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture aria-label="식탁에서 할머니가 책에 사인하고, 손녀가 턱을 괴고 지켜보는 그림. 뒤에서는 가족들이 국수를 나르고 사진을 찍으며 웃고 있다"></video><p class="snd"><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg><span>소리 켜기</span></button></p></figure>
+<figure class="signing"><picture class="still"><img src="img/signing_v5.jpg" alt="식탁에서 할머니가 책에 사인하고, 손녀가 턱을 괴고 지켜보는 그림. 뒤에서는 가족들이 국수를 나르고 사진을 찍으며 웃고 있다" width="1280" height="720" loading="lazy" decoding="async"></picture><video src="img/signing_v5.mp4" poster="img/signing_v5.jpg" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture aria-label="식탁에서 할머니가 책에 사인하고, 손녀가 턱을 괴고 지켜보는 그림. 뒤에서는 가족들이 국수를 나르고 사진을 찍으며 웃고 있다"></video><p class="snd"><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg><span>소리 켜기</span></button></p></figure>
 <div class="after"><p>책이 나오면, 부모님을 가운데 모시고 작은 출판기념회를 열어 보세요.</p></div>
 <p class="src">김말순 님은 견본 책의 주인공으로 지은 인물이고, 그림은 그날을 상상해 그렸습니다.</p>
 </div></section>
@@ -734,12 +734,18 @@ $('wf').addEventListener('submit',async e=>{
 }
 </script>
 <script>(()=>{const v=document.querySelector('.signing video'),b=document.getElementById('snd'),q=matchMedia('(prefers-reduced-motion:reduce)');if(!v||!('IntersectionObserver' in window)){b&&(b.parentNode.hidden=true);return}
-let near=false;const play=()=>{const p=v.play();p&&p.catch(()=>{})},go=()=>{if(near&&!q.matches&&!document.hidden)play();else v.pause()},
+let near=false,tick=0,last=-1,got=-1,still=0,again=0;const src=v.getAttribute('src'),want=()=>near&&!q.matches&&!document.hidden,
+play=()=>{const p=v.play();p&&p.catch(()=>{if(!v.muted&&want()){sound(false);play()}})},
+/* 멈춰 있으면 다시 틀고, 받은 파일이 깨졌거나 더 받지 못하면 새로 받음 */
+look=()=>{if(!want())return;const t=v.currentTime,n=v.buffered.length?v.buffered.end(v.buffered.length-1):0;if(t!==last&&!v.error){last=t;got=n;still=0;return}
+if(n!==got&&!v.error){got=n;still=0}else still++;if(v.error||still>=4){if(again<5){again++;still=0;last=-1;v.src=src+'?r='+Date.now();v.load()}else return}play()},
+go=()=>{clearInterval(tick);if(want()){still=0;last=-1;if(v.error)look();else play();tick=setInterval(look,1500)}else v.pause()},
 sound=on=>{v.muted=!on;b.querySelector('span').textContent=on?'소리 끄기':'소리 켜기';b.classList.toggle('on',on)};
 sound(false);
-new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;go()},{rootMargin:'200px 0px'}).observe(v);
+new IntersectionObserver(e=>{const n=e[e.length-1].isIntersecting;if(n!==near){near=n;again=0;go()}},{rootMargin:'200px 0px'}).observe(v);
 new IntersectionObserver(e=>{if(e[e.length-1].intersectionRatio<.25&&!v.muted)sound(false)},{threshold:[0,.25,.5]}).observe(v);
-b.addEventListener('click',()=>{const on=v.muted;if(on)document.querySelectorAll('audio').forEach(a=>a.pause());sound(on);if(on)play()});
+v.addEventListener('error',()=>setTimeout(look,400));v.addEventListener('click',()=>{again=0;go()});
+b.addEventListener('click',()=>{const on=v.muted;if(on)document.querySelectorAll('audio').forEach(a=>a.pause());sound(on);if(on){again=0;play()}});
 document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')sound(false)},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sound(false);go()});
 q.addEventListener&&q.addEventListener('change',()=>{sound(false);go()})})()</script>
