@@ -43,15 +43,15 @@ p{margin:0 0 18px}a{color:inherit}.mute{color:var(--mute)}.sm{font-size:14.5px;l
 .bk{position:relative;width:0;height:0;transform-style:preserve-3d}.bk>*{position:absolute;left:0;top:0;transform-style:preserve-3d}
 .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#f5eee0}.face img{display:block;width:100%;height:100%;pointer-events:none}.face img:not([src]){visibility:hidden}
 .cv{width:calc(var(--s)*148);height:calc(var(--s)*210);margin:calc(var(--s)*-105) 0 0 calc(var(--s)*-74)}
-.front{transform:translateZ(calc(var(--s)*6.5))}.back{transform:rotateY(180deg) translateZ(calc(var(--s)*6.5))}
-.spine{width:calc(var(--s)*13);height:calc(var(--s)*210);margin:calc(var(--s)*-105) 0 0 calc(var(--s)*-6.5);transform:rotateY(-90deg) translateZ(calc(var(--s)*74))}
-.fore{width:calc(var(--s)*12);height:calc(var(--s)*206);margin:calc(var(--s)*-103) 0 0 calc(var(--s)*-6);transform:rotateY(90deg) translateZ(calc(var(--s)*72.5));background:repeating-linear-gradient(90deg,#f3ecdc 0 1px,#e6dcc6 1px 2px)}
-.bk .top,.bk .bot{width:calc(var(--s)*145);height:calc(var(--s)*12);margin:calc(var(--s)*-6) 0 0 calc(var(--s)*-73);background:repeating-linear-gradient(0deg,#f3ecdc 0 1px,#e6dcc6 1px 2px)}
+.front{transform:translateZ(calc(var(--s)*6.1))}.back{transform:rotateY(180deg) translateZ(calc(var(--s)*6.1))}
+.spine{width:calc(var(--s)*12.2);height:calc(var(--s)*210);margin:calc(var(--s)*-105) 0 0 calc(var(--s)*-6.1);transform:rotateY(-90deg) translateZ(calc(var(--s)*74))}
+.fore{width:calc(var(--s)*11.2);height:calc(var(--s)*206);margin:calc(var(--s)*-103) 0 0 calc(var(--s)*-5.6);transform:rotateY(90deg) translateZ(calc(var(--s)*72.5));background:repeating-linear-gradient(90deg,#f3ecdc 0 1px,#e6dcc6 1px 2px)}
+.bk .top,.bk .bot{width:calc(var(--s)*145);height:calc(var(--s)*11.2);margin:calc(var(--s)*-5.6) 0 0 calc(var(--s)*-73);background:repeating-linear-gradient(0deg,#f3ecdc 0 1px,#e6dcc6 1px 2px)}
 .bk .top{transform:rotateX(90deg) translateZ(calc(var(--s)*103))}.bk .bot{transform:rotateX(-90deg) translateZ(calc(var(--s)*103))}
 .flap{width:calc(var(--s)*90);height:calc(var(--s)*210);margin:calc(var(--s)*-105) 0 0 0;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.6,.05,.25,1)}
 .flap .face{position:absolute;inset:0}.flap .in{background:#faf7f0}
-.ff{transform:translateX(calc(var(--s)*74)) translateZ(calc(var(--s)*6.5 - 1.5px)) rotateY(var(--ff,178deg))}.ff .in{transform:rotateY(180deg)}
-.bf{transform:translateX(calc(var(--s)*74)) translateZ(calc(var(--s)*-6.5 + 1.5px)) rotateY(calc(-1*var(--bf,178deg)))}.bf .pr{transform:rotateY(180deg)}
+.ff{transform:translateX(calc(var(--s)*74)) translateZ(calc(var(--s)*6.1 - 1.5px)) rotateY(var(--ff,178deg))}.ff .in{transform:rotateY(180deg)}
+.bf{transform:translateX(calc(var(--s)*74)) translateZ(calc(var(--s)*-6.1 + 1.5px)) rotateY(calc(-1*var(--bf,178deg)))}.bf .pr{transform:rotateY(180deg)}
 .obi{position:absolute;left:0;right:0;bottom:0;height:33.34%;transition:transform .9s cubic-bezier(.6,.05,.25,1),opacity .6s}.noobi .obi{transform:translateY(115%);opacity:0}
 .tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
 .tools button,.fnav button{font:400 14.5px/1.3 "Gothic A1",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:8px 13px;min-height:44px;cursor:pointer}.tools button:hover,.fnav button:hover{border-color:var(--ink)}.fnav button:disabled{opacity:.4;cursor:default}
@@ -178,7 +178,13 @@ footer{font-size:12px;padding:32px 0 48px}
 .shelf .tools button{color:#fffefb;background:transparent;border-color:rgba(255,254,251,.75)}.shelf .tools button:hover{color:#fffefb;background:rgba(255,254,251,.14);border-color:#fffefb}.shelf .tools button[aria-pressed=true]{color:#23271f;background:#fffefb;border-color:#fffefb}.shelf .tools button:focus-visible{outline:2px solid #fffefb;outline-offset:3px}
 .shelf .turnme{color:#dfe8e2;font-size:14px;text-align:center;margin:16px 0 0}
 @media(min-width:761px){.shelf .told p{font:400 clamp(20px,2vw,25px)/1.85 "Noto Serif KR",serif;margin:0}}
-</style>
+
+.pcs{background:#22302c;color:#f3efe4;padding:0 0 clamp(72px,10vw,120px)!important}.pcs canvas{display:block;width:100%;height:clamp(240px,34vw,420px)}
+.pcs .pn{max-width:690px;margin:0 auto;padding:0 24px}.pcs .pl{font:500 clamp(24px,3.1vw,34px)/1.6 "Noto Serif KR",serif;letter-spacing:-.02em;margin:8px 0 18px;color:#fffefb;word-break:keep-all;text-wrap:balance}
+.pcs p{font:300 clamp(17px,1.9vw,20px)/2 "Noto Serif KR",serif;margin:0 0 26px;color:#dfe5dc;word-break:keep-all}.pcs p:last-child{margin-bottom:0}
+.pcs .pk{font:400 15px/1.7 "Gothic A1",sans-serif;color:#b9c5bd;margin:0 0 14px}
+@media(max-width:760px){.pcs{padding-bottom:68px!important}.pcs .pn{padding:0 26px}.pcs .pl{font-size:21px;line-height:1.65;margin-bottom:16px;letter-spacing:-.03em}.pcs p{font-size:16px;margin-bottom:22px;letter-spacing:-.03em;text-wrap:wrap}.pcs .pk{font-size:13px}}
+.signing{margin:44px 0 0}.signing img,.signing video{display:block;width:100%;height:auto;border-radius:12px}.signing .still{display:none}@media(prefers-reduced-motion:reduce){.signing .still{display:block}.signing video{display:none}}#bout b,#bout span{display:block}#bout b{font-weight:600;color:var(--ink,#23271f)}#bout span{margin-top:6px}#bday .btn{grid-column:1/-1;justify-self:start;width:auto;margin:4px 0 0}#bday [hidden]{display:none}#rsf,#rok{grid-column:1/-1}#rsf{margin:8px 0 0;padding:0}#rsf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}#rsf label.ck{font-weight:400}#rsf label.ck b{font-weight:600}#bday #rm{min-height:0;margin-top:8px}#bday #rg{width:100%;margin-top:18px}#bday.done>label,#bday.done>select,#bday.done>#bout{display:none}#rok:focus{outline:none}#rok .big{font:500 22px/1.6 "Noto Serif KR",serif;color:var(--ink,#23271f);margin:0 0 8px;min-height:0}#rok p{min-height:0;margin:0}#rok small{display:block;margin-top:18px;font-size:13px;line-height:1.7;color:var(--mute)}.pho{margin-top:24px;padding:24px 22px;border-radius:12px;background:#fdeecb;color:#2e2415}.pho h4{font:500 19px/1.6 "Noto Serif KR",serif;margin:0 0 10px}#bday .pho p,.pho p{color:#2e2415;font-size:15.5px;line-height:1.85;margin:0 0 10px;min-height:0}#bday .pho p:last-child,.pho p:last-child{margin-bottom:0}.pho strong{display:block;font:500 20px/1.7 "Noto Serif KR",serif;color:#7a2a1c;margin:14px 0}.st3 .amt{font-weight:600;font-size:1.06em}.st3 .amt b{color:var(--dot);font-size:1.12em}.st3 .bill,.st3 .bill:last-of-type{border:0;margin-top:2px}.bill>summary{display:inline-flex;align-items:center;gap:9px;padding:9px 0;min-height:44px;font-weight:500;font-size:15px;color:var(--mute);list-style:none}.bill>summary::-webkit-details-marker{display:none}.bill>summary::after{content:"";flex:none;width:7px;height:7px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.bill[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}.bill .pay{margin:4px 0 12px;border-top:1px solid var(--line)}.bill .pay div{padding:10px 0;font-size:15px}.bill .pay dd{white-space:nowrap}.st3 .how2 p{margin:0 0 5px;padding-left:13px;position:relative;font-size:15px;line-height:1.75;color:var(--mute)}.bill,.cardq{overflow:hidden}.st3 .cardq,.st3 .cardq:last-of-type{border:0;margin:0;padding:0 0 0 13px;position:relative}.cardq>summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 0;margin:-6px 0 0;font-weight:400;font-size:15px;line-height:1.75;color:var(--mute);text-decoration:underline;text-underline-offset:4px;list-style:none;cursor:pointer}.cardq>summary::-webkit-details-marker{display:none}.cardq>summary::after{content:"";flex:none;width:6px;height:6px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.cardq[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}.st3 .cardq .ans p{padding-left:0;margin:0 0 10px;color:var(--ink)}.st3 .cardq .ans p:before{content:none}.cardq:before{content:"";position:absolute;left:0;top:14px;width:4px;height:4px;border-radius:50%;background:var(--dot)}.how2 p:before{content:"";position:absolute;left:0;top:.8em;width:4px;height:4px;border-radius:50%;background:var(--dot)}@media(max-width:760px){.bill>summary,.bill .pay div,.st3 .how2 p,.cardq>summary{font-size:14px}}</style>
 <script>/* 어느 분의 링크로 오셨는지(ref) */
 var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!/^[a-z0-9][a-z0-9-]{0,31}$/.test(REF))REF=''</script></head><body>
 
@@ -226,6 +232,23 @@ var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!
 <p>우리는 웃고 넘겼습니다. 라이프러리는 그 말씀을 곧이곧대로 믿기로 했습니다. 그 열 권 가운데 첫 이야기를, 이제 자녀분이 먼저 읽으실 수 있습니다.</p>
 </div></section>
 
+<section class="pcs" id="pieces"><canvas id="pcv" aria-hidden="true"></canvas>
+<div class="pn"><h2 class="pl">부모님이 살아오신 날들을 조각으로 헤아린다면, <span style="white-space:nowrap">아마 1억 개쯤은</span> 되지 않을까 싶습니다.</h2>
+<p>책 한 권에 다 담기에는 참 큰 세월입니다.</p>
+<p>그래서 이번에는 먼저 열두 조각을 만나,<br>한 편 한 편 소설로 빚습니다.</p>
+<p>소설은 힘을 뺄수록 좋은 작품이 되곤 합니다.<br>일생을 모두 담아야 한다는 마음은 <span style="white-space:nowrap">잠시 내려놓으시고,</span><br>그날 문득 떠오르는 이야기를 가볍게 들려주세요.</p>
+</div></section>
+<script>
+{const c=document.getElementById('pcv'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=still?12:0,raf;
+function rnd(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function draw(){const w=c.clientWidth,h=c.clientHeight,k=Math.min(devicePixelRatio||1,2),r=rnd(7);if(!w)return;c.width=w*k;c.height=h*k;x.setTransform(k,0,0,k,0,0);
+ const n=Math.min(9000,w*h/34|0);for(let i=0;i<n;i++){const X=r()*w,Y=Math.pow(r(),1.35)*h,f=1-Y/h;x.globalAlpha=(.12+r()*.5)*(.25+.75*f);x.fillStyle='#e9e4d4';x.beginPath();x.arc(X,Y,.45+r()*.85,0,7);x.fill()}
+ for(let i=0;i<12;i++){const a=Math.max(0,Math.min(1,on-i)),X=((i*5%12)+.25+r()*.5)/12*w,Y=(.1+r()*.68)*h,q=w<600?3:4.2;if(!a)continue;
+  const g=x.createRadialGradient(X,Y,0,X,Y,q*5);g.addColorStop(0,'rgba(238,122,92,.55)');g.addColorStop(1,'rgba(238,122,92,0)');x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(X,Y,q*5,0,7);x.fill();x.fillStyle='#ee7a5c';x.beginPath();x.arc(X,Y,q,0,7);x.fill()}x.globalAlpha=1}
+draw();let W=c.clientWidth;addEventListener('resize',()=>{if(c.clientWidth!==W){W=c.clientWidth;draw()}});
+if(!still)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now();(function f(t){on=Math.min(12,Math.max(0,(t-t0)/260));draw();if(on<12)requestAnimationFrame(f)})(t0)},{threshold:.35}).observe(c)}
+</script>
+
 <section><div class="w">
 <h2>지나가듯 하신 한마디가<br>소설 한 편이 됩니다</h2>
 <ul class="seed">
@@ -234,12 +257,12 @@ var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!
 </ul>
 <div class="shelf"><div class="hold">
 <div class="scene" id="scene" tabindex="0" role="group" aria-label="고래는 잘 있나 입체 책. 옆으로 끌거나 좌우 화살표 키로 돌려 봅니다."><div class="bk" id="bk">
-<div class="face cv front"><img data-src="img/book/c_front.jpg" alt="고래는 잘 있나 앞표지. 고양이를 안은 여인 그림 아래 띠지에 웃는 할머니 사진이 있다."><div class="obi"><img data-src="img/book/o_front.jpg" alt=""></div></div>
-<div class="face cv back"><img data-src="img/book/c_back.jpg?v=1230" alt="뒤표지"><div class="obi"><img data-src="img/book/o_back.jpg" alt=""></div></div>
-<div class="face spine"><img data-src="img/book/c_spine.jpg" alt=""><div class="obi"><img data-src="img/book/o_spine.jpg" alt=""></div></div>
+<div class="face cv front"><img data-src="img/book/c_front.jpg?v=32" alt="고래는 잘 있나 앞표지. 고양이를 안은 여인 그림 아래 띠지에 웃는 할머니 사진이 있다."><div class="obi"><img data-src="img/book/o_front.jpg?v=32" alt=""></div></div>
+<div class="face cv back"><img data-src="img/book/c_back.jpg?v=32" alt="뒤표지"><div class="obi"><img data-src="img/book/o_back.jpg?v=32" alt=""></div></div>
+<div class="face spine"><img data-src="img/book/c_spine.jpg?v=32" alt=""><div class="obi"><img data-src="img/book/o_spine.jpg?v=32" alt=""></div></div>
 <div class="fore"></div><div class="top"></div><div class="bot"></div>
-<div class="flap ff"><div class="face pr"><img data-src="img/book/c_frontflap.jpg" alt="앞날개. 김말순 님의 짧은 이력."><div class="obi"><img data-src="img/book/o_frontflap.jpg" alt=""></div></div><div class="face in"></div></div>
-<div class="flap bf"><div class="face pr"><img data-src="img/book/c_backflap.jpg" alt="뒷날개. 이 책에 대하여."><div class="obi"><img data-src="img/book/o_backflap.jpg" alt=""></div></div><div class="face in"></div></div>
+<div class="flap ff"><div class="face pr"><img data-src="img/book/c_frontflap.jpg?v=32" alt="앞날개. 김말순 님의 짧은 이력."><div class="obi"><img data-src="img/book/o_frontflap.jpg?v=32" alt=""></div></div><div class="face in"></div></div>
+<div class="flap bf"><div class="face pr"><img data-src="img/book/c_backflap.jpg?v=32" alt="뒷날개. 「국자 잡는 법」의 한 대목과 라이프러리 소개."><div class="obi"><img data-src="img/book/o_backflap.jpg?v=32" alt=""></div></div><div class="face in"></div></div>
 </div></div>
 <div class="tools"><button type="button" id="bObi" aria-pressed="false">띠지 벗기기</button><button type="button" id="bFlap" aria-pressed="false">날개 펼치기</button><button type="button" id="bBack">뒤표지 보기</button></div>
 <p class="turnme">옆으로 끌면 책이 돌아갑니다.</p>
@@ -300,7 +323,7 @@ var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!
 <p class="mute sm">라이프러리 발행인 조신영 작가가 부모님 자리에 앉아 해 본 시험 통화의 일부분을 그대로 발췌했습니다.</p>
 </div></div>
 <div class="n ask"><h3>부모님께는 이렇게 여쭤 보세요</h3>
-<p class="say">“엄마, 생각해 보니까 나는 엄마가 젊었을 때 어떻게 살았는지 잘 몰라. 그 얘기를 듣고 싶어.<span style="display:block;margin-top:.6em">라이프러리라는 데서 엄마한테 전화해서 옛날이야기를 들어 준대. 수다 떨듯이 편하게 하면 된대.</span><span style="display:block;margin-top:.6em">먼저 두 번만 해 보고, 재미있으면 계속하자. 녹음해서 글로 남겨도 괜찮지?”</span></p>
+<p class="say">“엄마, 생각해 보니까 나는 엄마가 젊었을 때 어떻게 살았는지 잘 몰라. 그 얘기를 듣고 싶어.<span style="display:block;margin-top:.6em">라이프러리라는 데서 엄마한테 전화해서 옛날이야기를 들어 준대. 수다 떨듯이 편하게 하면 된대. 살아온 얘기를 다 해야 하는 게 아니라, 그날 생각나는 얘기면 된대.</span><span style="display:block;margin-top:.6em">먼저 두 번만 해 보고, 재미있으면 계속하자. 녹음해서 글로 남겨도 괜찮지?”</span></p>
 <p style="margin:22px 0 0">“내가 할 얘기가 뭐 있노” 하시면, “어릴 때 제일 크게 혼난 게 뭐였어?” 하고 물어봐 주세요.</p></div></section>
 
 <section class="soft"><div class="n">
@@ -335,11 +358,11 @@ var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!
 <h2>첫 전화부터 책까지<br>약 여섯 주가 걸립니다</h2>
 <div id="now" class="now" aria-live="polite"><p class="say">지금 신청하시면 언제 받으실 수 있는지 070-5278-0024로 전화나 문자 주시면 안내해 드립니다.</p></div>
 <ol class="days">
-<li><span class="wk">전화 전에</span><div><h3>옛 사진 고르기</h3><p>스무 장 안팎을 휴대폰으로 찍어 올리시면 됩니다. 몇 장은 책 끝에 실립니다.</p></div></li>
+<li><span class="wk">전화 전에</span><div><h3>옛 사진 모으기</h3><p>앨범에서 눈길이 머무는 사진을 휴대폰으로 찍어 올려 주세요. 통화하는 동안 한 장씩 더하셔도 됩니다. 몇 장은 책 끝에 실립니다.</p></div></li>
 <li><span class="wk">첫째 주</span><div><h3>전화 두 번, 그리고 첫 이야기</h3><p>첫 통화 날에는 그날 이야기의 실마리 한 줄을, 두 번 통화한 뒤에는 그 말씀으로 지은 첫 이야기를 자녀분께 보내 드립니다. 책이 완성되기 전에 먼저 맛보시는 한 편입니다.</p></div></li>
 <li><span class="wk">둘째 주부터</span><div><h3>하루 한 번, 이어지는 전화 열 번</h3><p>오전 10시, 오후 2시, 저녁 7시 무렵 가운데 편하신 때에 겁니다. 바쁘신 날은 다른 날로 옮겨 드립니다. 열 번의 통화를 마치면 새 단편 두 편을 보내 드립니다.</p></div></li>
 <li><span class="wk">넷째 주</span><div><h3>원고를 검토하시는 때</h3><p>책을 주문하시면 인쇄 전에 원고를 검토하실 시간을 드립니다. 더 담고 싶은 대목, 덜어 내고 싶은 대목, 고칠 이름을 이때 알려 주시면 됩니다.</p></div></li>
-<li><span class="wk">여섯째 주</span><div><h3>책 도착</h3><p>부모님과 자녀께 한 권씩, 서로 다른 주소로도 보내 드립니다.</p></div></li>
+<li><span class="wk">여섯째 주</span><div><h3>책 도착</h3><p>부모님 몫과 자녀 몫으로 같은 책을 한 권씩, 자녀분께 함께 보내 드립니다. 부모님께는 직접 건네 보세요.</p></div></li>
 </ol>
 </div></section>
 
@@ -352,22 +375,31 @@ var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!
 <p>이름 석 자에 한참이 걸린다. 다 쓰고는 손바닥으로 한 번 쓸어 보고, 옆집 할머니께 내민다.</p>
 <strong>“내 얘기다. 읽어 봐라.”</strong>
 </div>
+<figure class="signing"><img src="img/signing.jpg" alt="식탁에서 할머니가 책에 사인하고, 손녀가 턱을 괴고 지켜보는 그림. 뒤에서는 가족들이 국수를 나르고 사진을 찍으며 웃고 있다" width="1400" height="1050" loading="lazy" decoding="async"></figure>
 <div class="after"><p>책이 나오면, 부모님을 가운데 모시고 작은 출판기념회를 열어 보세요.</p></div>
-<p class="src">김말순 님은 견본 책의 주인공으로 지은 인물입니다.</p>
+<p class="src">김말순 님은 견본 책의 주인공으로 지은 인물이고, 그림은 그날을 상상해 그렸습니다.</p>
 </div></section>
 
 <section><div class="n">
 <p class="more" id="more">책을 더 나누고 싶으실 때는, 책 뒤표지의 QR로 더 주문하실 수 있습니다. <a href="order/?b=whale&amp;ref=sample">주문 화면 견본 보기</a></p>
-<div class="bday" id="bday"><label for="bm">다가오는 부모님 생신은 양력으로 몇 월인가요?</label><select id="bm"><option value="">월 고르기</option></select><p id="bout" aria-live="polite">음력으로 쇠시면 이번 생신의 양력 날짜로 골라 주세요.</p></div></div></section>
+<div class="bday" id="bday"><label for="bm">다가오는 부모님 생신은 양력으로 몇 월인가요?</label><select id="bm"><option value="">월 고르기</option></select><p id="bout" aria-live="polite">음력으로 쇠시면 이번 생신의 양력 날짜로 골라 주세요.</p><button class="btn" type="button" id="bgo" hidden></button>
+<form id="rsf" novalidate hidden>
+<label class="f" for="rn">이름<input type="text" id="rn" autocomplete="name" maxlength="40"></label>
+<label class="f" for="rp">휴대폰 번호<input type="tel" id="rp" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></label>
+<div class="hp" aria-hidden="true"><input type="text" id="rw" tabindex="-1" autocomplete="off" aria-label="비워 두세요"></div>
+<label class="ck" for="ra"><input type="checkbox" id="ra"><span><b>개인정보 수집·이용 동의 (필수)</b><br>예약하신 신청이 열리는 날을 알려 드리려고 이름, 휴대폰 번호, 부모님 생신 달, 어느 링크로 오셨는지를 받습니다. 그 신청이 열리는 날 문자를 보내 드린 뒤 30일 안에 지웁니다. 동의하지 않으실 수 있으며, 그때는 전화로 안내해 드립니다. <a href="https://egsalon.com/liferary/privacy/" target="_blank" rel="noopener">자세히</a></span></label>
+<label class="ck" for="rb"><input type="checkbox" id="rb"><span><b>광고성 정보 수신 동의 · 문자 (필수)</b><br>예약하신 신청이 열렸다는 소식을 광고성 문자로 한 번 받습니다. 언제든 070-5278-0024로 전화나 문자 주셔서 거두실 수 있습니다.</span></label>
+<button class="btn" type="submit" id="rg">예약하기</button><p id="rm" role="status"></p></form>
+<div id="rok" tabindex="-1" hidden><p class="big" id="rwho"></p><p id="rsay"></p><div class="pho"><h4>그때까지, 옛 사진을 모아 보세요</h4><p>부모님 댁에 가시면 앨범을 한번 펼쳐 보세요. 눈길이 머무는 사진이 있으면 휴대폰으로 한 장씩 찍어 두시면 됩니다. 어느 사진이어도 좋습니다.</p><p>그러다 사진 속 한 사람을 짚으며 슬쩍 여쭤보세요.</p><strong>“엄마, 이 옆에 있는 사람은 누구야?”</strong><p>그 대답이 부모님 책의 한 조각이 될지도 모릅니다. 모아 두신 사진은 신청하신 뒤에 올리시면 됩니다.</p></div><small id="rdt"></small></div></div></div></section>
 
 <section style="padding-top:0"><div class="n"><div class="qh"><h2>자주 묻는 질문들</h2><a href="#apply">신청 안내로 바로 가기</a></div>
-<div class="qa" id="who"><h3>전화는 누가 거나요?</h3><p>라이프러리 편집부의 AI 진행자 혜진이 겁니다. 그런데 이게 참 묘합니다. 마주 앉으면 쑥스럽던 이야기도 혜진에게는 한결 편하게, 술술 꺼내실 수 있습니다.</p><p>자식 자랑, 실컷 하셔도 됩니다. 지난번에 한 이야기, 또 하셔도 됩니다. 혜진은 그 대목에서 또 “아이고, 세상에!” 하고 맞장구를 칩니다. 체면은 잠시 내려놓고, 첫사랑 이야기까지 슬쩍 꺼내셔도 좋습니다. 통화하는 내내 주인공은 오직 한 분, 우리 부모님입니다.</p><p>첫 통화는 혜진의 반가운 인사로 시작합니다. 부모님이 좋다고 하시면, 그때부터 수다가 이어집니다.</p></div><div class="qa"><h3>부모님께는 어떻게 말씀드리면 되나요?</h3><p>밥상머리에서 슬쩍, 이 한마디로 시작해 보세요. “엄마, 나 엄마 젊었을 때 얘기 듣고 싶어.” 자식이 내 이야기를 궁금해한다는 것, 부모님께는 그 말이 벌써 선물입니다.</p><p>녹음 이야기까지 한 번에 여쭙고 싶으시면 위의 「부모님께는 이렇게 여쭤 보세요」를 그대로 읽으셔도 좋습니다. 첫 전화 전에 귀띔해 주시면 부모님도 혜진의 전화를 알아보고 반갑게 받으실 수 있습니다. 첫 통화는 서로 인사를 나누는 자리이고, 부모님이 좋다고 하시면 다음 통화로 이어집니다.</p></div><div class="qa"><h3>사투리를 쓰시거나 천천히 말씀하셔도 되나요?</h3><p>사투리는 대환영입니다. “밥 묵었나” 한마디에 어머니 얼굴이 떠오르듯, 그 말투가 책에서 가장 맛있는 양념이 됩니다. 표준어로 곱게 다려 놓으면 오히려 서운할 말씀들입니다.</p><p>속도도 부모님 마음대로입니다. 옛 장면을 떠올리느라 잠시 멈추시면 혜진은 “천천히 하셔도 괜찮아요” 하고 기다립니다. 자녀분이 곁에서 말씀을 거들어 주셔도 좋습니다. 같이 웃다 보면, 자녀분도 처음 듣는 이야기가 툭 나올지 모릅니다.</p></div><div class="qa"><h3>아버지도 되나요?</h3><p>네, 아버지라서 더 설렙니다. 식탁에서 “됐다” 한마디로 끝내시던 분에게도 첫 월급날이 있었고, 누군가를 만나러 머리를 빗어 넘기던 저녁이 있었습니다.</p><p>혜진은 고향 동네나 젊을 때 하시던 일처럼, 아버지 어깨가 슬며시 펴지는 이야기부터 청합니다. 군대 이야기도 얼마든지 좋습니다. 그렇게 열두 번을 통화하고 나면, 늘 아버지였던 분이 책 속에서 스무 살 청년으로 걸어 나옵니다.</p></div><div class="qa"><h3>통화에서는 어떤 이야기를 나누나요?</h3><p>오늘 아침에 드신 국 이야기로 시작해서, 어느새 열아홉 살 봄날에 가 있는 통화입니다. 어릴 적 살던 집, 학교 가는 길의 동무, 처음 돈 벌던 때, 결혼하실 무렵, 즐겨 부르시던 노래. 혜진이 문을 하나 열어 드리면, 어디로 걸어갈지는 부모님이 정하십니다.</p><p>마음 깊은 곳의 이야기는 부모님이 꺼내실 때 조용히 듣고, “넘어가자” 하시면 얼른 다른 이야기로 갑니다. 책을 주문하시면 인쇄하기 전에 담을 이야기와 덜어 낼 이야기를 가족께 여쭙니다. 온 가족이 고개를 끄덕인 이야기가 책이 됩니다.</p></div><div class="qa"><h3>책을 미리 읽어 볼 수 있나요?</h3><p>지금 바로 펼쳐 보실 수 있습니다. 견본 책 『고래는 잘 있나』의 첫 편을 이 페이지에 통째로 실어 두었습니다. 이야기를 들려주는 이는 안방 천장입니다. 네, 그 천장이 맞습니다. 커피 한 잔 옆에 두고 읽어 보세요.</p><p>우리 부모님 이야기도 책이 되기 전에 만나실 수 있습니다. 두 번 통화한 뒤에 첫 편을, 열 번의 통화를 더 마치면 새 단편 두 편을 보내 드립니다. 나머지 아홉 편은 책에서 처음 펼쳐 보시는 즐거움으로 아껴 두셔도 좋고, 궁금하시면 인쇄 전에 원고로 먼저 읽으셔도 됩니다.</p><p id="famq">첫 체험단 네 가족의 책은 2027년 1월 말에 나옵니다. 받으신 가족의 말씀은 그 뒤에 이 페이지에 싣겠습니다.</p></div><div class="qa"><h3>어느 연세까지 신청할 수 있나요?</h3><p>이번 회차는 1943년생부터 1960년생까지 모십니다. 흑백 사진 속 골목에서 뛰놀다가 이제는 손주와 영상 통화를 하시는 분들, 한 분 한 분이 한 시대를 통째로 품고 계십니다.</p><p>그보다 연세가 많으시거나, 통화하실 때 건강을 함께 살펴야 하는 분은 070-5278-0024로 먼저 전화나 문자 주세요. 어떻게 하면 편안하실지 상담해 드립니다. 통화를 시작한 뒤에도 부모님 건강에 따라 최대 3개월까지 일정을 미룰 수 있으니, 달력보다 부모님 걸음에 맞추시면 됩니다.</p></div><div class="qa"><h3>녹음과 사진은 어떻게 되나요?</h3><p>부모님의 목소리와 옛 사진은 책을 짓는 귀한 재료입니다. 통화는 글로 옮겨 이야기를 지을 때 참고하고, 보내 주신 사진은 몇 장을 골라 책 끝에 싣습니다.</p><p>열두 번째 통화 끝에는 부모님께 여쭙고, 좋다고 하시면 녹음을 파일로 드립니다. 빼 달라고 하신 이야기는 덜어 내고 드립니다. 책장에는 이야기가, 휴대폰에는 목소리가 남는 셈입니다.</p><p>맡겨 주신 자료는 끝까지 잘 챙깁니다. 책을 받으신 뒤 3개월이 지나면 저희가 보관한 녹음과 글, 사진을 지웁니다. 책 없이 마치시면 마지막 이야기를 보내 드린 날부터 3개월 뒤에, 환불을 받으시면 환불해 드린 날부터 30일 뒤에 지웁니다. 말씀하시면 바로 지웁니다. 전화 회사에 남는 받아쓴 글은 그 회사 기준에 따라 통화한 날부터 12개월 뒤에 지워집니다. 통화 음성과 글은 미국에 서버가 있는 외부 서비스에서 처리되며, 신청하신 뒤 따로 동의를 여쭙니다.</p></div>
+<div class="qa" id="who"><h3>전화는 누가 거나요?</h3><p>라이프러리 편집부의 AI 진행자 혜진이 겁니다. 그런데 이게 참 묘합니다. 마주 앉으면 쑥스럽던 이야기도 혜진에게는 한결 편하게, 술술 꺼내실 수 있습니다.</p><p>자식 자랑, 실컷 하셔도 됩니다. 지난번에 한 이야기, 또 하셔도 됩니다. 혜진은 그 대목에서 또 “아이고, 세상에!” 하고 맞장구를 칩니다. 체면은 잠시 내려놓고, 첫사랑 이야기까지 슬쩍 꺼내셔도 좋습니다. 통화하는 내내 주인공은 오직 한 분, 우리 부모님입니다.</p><p>첫 통화는 혜진의 반가운 인사로 시작합니다. 부모님이 좋다고 하시면, 그때부터 수다가 이어집니다.</p></div><div class="qa"><h3>부모님께는 어떻게 말씀드리면 되나요?</h3><p>밥상머리에서 슬쩍, 이 한마디로 시작해 보세요. “엄마, 나 엄마 젊었을 때 얘기 듣고 싶어.” 자식이 내 이야기를 궁금해한다는 것, 부모님께는 그 말이 벌써 선물입니다.</p><p>녹음 이야기까지 한 번에 여쭙고 싶으시면 위의 「부모님께는 이렇게 여쭤 보세요」를 그대로 읽으셔도 좋습니다. 첫 전화 전에 귀띔해 주시면 부모님도 혜진의 전화를 알아보고 반갑게 받으실 수 있습니다. 첫 통화는 서로 인사를 나누는 자리이고, 부모님이 좋다고 하시면 다음 통화로 이어집니다.</p></div><div class="qa"><h3>사투리를 쓰시거나 천천히 말씀하셔도 되나요?</h3><p>사투리는 대환영입니다. “밥 묵었나” 한마디에 어머니 얼굴이 떠오르듯, 그 말투가 책에서 가장 맛있는 양념이 됩니다. 표준어로 곱게 다려 놓으면 오히려 서운할 말씀들입니다.</p><p>속도도 부모님 마음대로입니다. 옛 장면을 떠올리느라 잠시 멈추시면 혜진은 “천천히 하셔도 괜찮아요” 하고 기다립니다. 자녀분이 곁에서 말씀을 거들어 주셔도 좋습니다. 같이 웃다 보면, 자녀분도 처음 듣는 이야기가 툭 나올지 모릅니다.</p></div><div class="qa"><h3>아버지도 되나요?</h3><p>네, 아버지라서 더 설렙니다. 식탁에서 “됐다” 한마디로 끝내시던 분에게도 첫 월급날이 있었고, 누군가를 만나러 머리를 빗어 넘기던 저녁이 있었습니다.</p><p>혜진은 고향 동네나 젊을 때 하시던 일처럼, 아버지 어깨가 슬며시 펴지는 이야기부터 청합니다. 군대 이야기도 얼마든지 좋습니다. 그렇게 열두 번을 통화하고 나면, 늘 아버지였던 분이 책 속에서 스무 살 청년으로 걸어 나옵니다.</p></div><div class="qa"><h3>통화에서는 어떤 이야기를 나누나요?</h3><p>오늘 아침에 드신 국 이야기로 시작해서, 어느새 열아홉 살 봄날에 가 있는 통화입니다. 어릴 적 살던 집, 학교 가는 길의 동무, 처음 돈 벌던 때, 결혼하실 무렵, 즐겨 부르시던 노래. 혜진이 문을 하나 열어 드리면, 어디로 걸어갈지는 부모님이 정하십니다.</p><p>마음 깊은 곳의 이야기는 부모님이 꺼내실 때 조용히 듣고, “넘어가자” 하시면 얼른 다른 이야기로 갑니다. 책을 주문하시면 인쇄하기 전에 덜어 낼 이야기가 있는지 가족께 여쭙니다. 온 가족이 고개를 끄덕인 이야기가 책이 됩니다.</p></div><div class="qa"><h3>책을 미리 읽어 볼 수 있나요?</h3><p>지금 바로 펼쳐 보실 수 있습니다. 견본 책 『고래는 잘 있나』의 첫 편을 이 페이지에 통째로 실어 두었습니다. 이야기를 들려주는 이는 안방 천장입니다. 네, 그 천장이 맞습니다. 커피 한 잔 옆에 두고 읽어 보세요.</p><p>우리 부모님 이야기도 책이 되기 전에 만나실 수 있습니다. 두 번 통화한 뒤에 첫 편을, 열 번의 통화를 더 마치면 새 단편 두 편을 보내 드립니다. 나머지 아홉 편은 책에서 처음 펼쳐 보시는 즐거움으로 아껴 두셔도 좋고, 궁금하시면 인쇄 전에 원고로 먼저 읽으셔도 됩니다.</p><p id="famq">첫 체험단 네 가족의 책은 2027년 1월 말에 나옵니다. 받으신 가족의 말씀은 그 뒤에 이 페이지에 싣겠습니다.</p></div><div class="qa"><h3>어느 연세까지 신청할 수 있나요?</h3><p>이번 회차는 1943년생부터 1960년생까지 모십니다. 흑백 사진 속 골목에서 뛰놀다가 이제는 손주와 영상 통화를 하시는 분들, 한 분 한 분이 한 시대를 통째로 품고 계십니다.</p><p>그보다 연세가 많으시거나, 통화하실 때 건강을 함께 살펴야 하는 분은 070-5278-0024로 먼저 전화나 문자 주세요. 어떻게 하면 편안하실지 상담해 드립니다. 통화를 시작한 뒤에도 부모님 건강에 따라 최대 3개월까지 일정을 미룰 수 있으니, 달력보다 부모님 걸음에 맞추시면 됩니다.</p></div><div class="qa" id="card"><h3>카드로 결제할 수 있나요?</h3><p>지금은 계좌이체로 받고 있습니다. 카드로 받으면 수수료와 부대 비용이 1만 원 안팎 드는데, 그 비용을 아껴 총 제작비를 낮추었습니다.</p><p>쓰시는 은행 앱은 물론 카카오페이나 토스에서도 보내실 수 있고, 입금을 확인한 날 현금영수증 발급을 신청해 드립니다. 책 만드는 값 82,500원은 책을 받아 보신 뒤에 입금하시면 됩니다.</p></div><div class="qa"><h3>녹음과 사진은 어떻게 되나요?</h3><p>부모님의 목소리와 옛 사진은 책을 짓는 귀한 재료입니다. 통화는 글로 옮겨 이야기를 지을 때 참고하고, 보내 주신 사진은 몇 장을 골라 책 끝에 싣습니다.</p><p>열두 번째 통화 끝에는 부모님께 여쭙고, 좋다고 하시면 녹음을 파일로 드립니다. 빼 달라고 하신 이야기는 덜어 내고 드립니다. 책장에는 이야기가, 휴대폰에는 목소리가 남는 셈입니다.</p><p>맡겨 주신 자료는 끝까지 잘 챙깁니다. 책을 받으신 뒤 3개월이 지나면 저희가 보관한 녹음과 글, 사진을 지웁니다. 책 없이 마치시면 마지막 이야기를 보내 드린 날부터 3개월 뒤에, 환불을 받으시면 환불해 드린 날부터 30일 뒤에 지웁니다. 말씀하시면 바로 지웁니다. 전화 회사에 남는 받아쓴 글은 그 회사 기준에 따라 통화한 날부터 12개월 뒤에 지워집니다. 통화 음성과 글은 미국에 서버가 있는 외부 서비스에서 처리되며, 신청하신 뒤 따로 동의를 여쭙니다.</p></div>
 </div></section>
 
 <section class="soft" id="price"><div class="n">
 <h2>첫 통화부터<br>책이 댁에 닿는 날까지</h2>
-<ol class="flow"><li>열두 번의 통화 진행</li><li>말씀을 글로 옮기고 이야깃감 고르기</li><li>단편소설 열두 편 집필</li><li>원고 편집과 가족 확인</li><li>그림 고르기, 표지와 본문 디자인</li><li>인쇄와 제본</li><li>부모님 댁과 자녀 댁으로 배송</li></ol>
-<p>명화와 부모님 사진을 함께 실은 200쪽 안팎의 책이 부모님과 자녀께 한 권씩 도착합니다.</p>
+<ol class="flow"><li>열두 번의 통화 진행</li><li>말씀을 글로 옮기고 이야기의 씨앗 찾기</li><li>단편소설 열두 편 집필</li><li>원고 편집과 가족 확인</li><li>그림 고르기, 표지와 본문 디자인</li><li>인쇄와 제본</li><li>자녀분 댁으로 배송</li></ol>
+<p>명화와 부모님 사진을 함께 실은 200쪽 안팎의 책이 부모님 몫과 자녀 몫으로 한 권씩, 자녀분 댁에 도착합니다.</p>
 <h3 class="mkth">부모님 이야기를 책으로 남기는<br>가족이 늘고 있습니다</h3>
 <p>그만큼 부모님 책을 만들어 드리는 서비스도 다양해졌습니다. 방식에 따라 제작비는 이렇게 다릅니다.</p>
 <div class="oth">
@@ -377,9 +409,9 @@ var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!
 <p class="big">총 제작비 27만 5천 원</p>
 <p>아래 세 가지를 모두 하셨을 때의 금액입니다. 부가세와 배송비까지 들어 있습니다.</p>
 <div class="hold"><h3>책값은 책을<br>받아 보신 뒤에 내세요</h3><p>두 번의 통화로 첫 단편을 짓고, 열 번의 통화를 더해 책 한 권을 완성합니다. 신청은 한 단계씩 하시면 됩니다.</p></div>
-<ol class="st3"><li><b>먼저, 첫 이야기를 읽어 보세요</b><p>부모님께 두 번 전화를 드려, 한 번에 15분쯤 즐겁게 수다를 나눕니다. 들려주신 말씀을 글로 옮기고, 그 속에서 이야기의 씨앗 하나를 고릅니다. 그 씨앗으로 첫 단편소설 한 편을 짓습니다. 완성되면 휴대폰으로 바로 읽으실 수 있게 보내 드립니다.</p><p class="amt">시작하실 때 <b>27,500원</b></p></li>
-<li><b>이어서, 열 번 더 통화합니다</b><p>이어지는 이야기에서는 전화를 열 번 더 드립니다. 어느 날은 어릴 적 동네로, 어느 날은 첫 월급날로 이야기가 흘러갑니다. 통화를 모두 마치면 그 가운데 두 편을 새 단편소설로 지어 보내 드립니다. 자녀분이 태어나기 전의 부모님을 만나실지도 모릅니다.</p><p class="amt">세 번째 통화 전에 <b>165,000원</b></p></li>
-<li><b>책 만드는 모든 과정을 맡겨 주세요</b><p>나머지 아홉 편을 마저 짓고, 열두 편을 한 줄 한 줄 다듬습니다. 덜어 낼 대목과 고칠 이름은 인쇄 전에 여쭙니다. 이야기에 어울리는 명화를 고르고, 부모님 사진을 담은 띠지와 표지를 디자인합니다. 본문을 짜고, 인쇄하고, 제본해서 부모님과 자녀께 한 권씩 보내 드립니다.</p><p class="amt">책을 받아 보신 뒤, 3일 안에 <b>82,500원</b></p></li></ol>
+<ol class="st3"><li><b>먼저, 첫 이야기를 읽어 보세요</b><p>부모님께 두 번 전화를 드려, 한 번에 15분쯤 즐겁게 수다를 나눕니다. 들려주신 말씀을 글로 옮기고, 그 속에서 이야기의 씨앗 하나를 만납니다. 그 씨앗으로 첫 단편소설 한 편을 짓습니다. 완성되면 휴대폰으로 바로 읽으실 수 있게 보내 드립니다.</p><p class="amt">시작할 때 지불: <b>27,500원</b></p><details class="bill"><summary>금액 내역과 입금 방법</summary><dl class="pay"><div><dt>이야기 통화 2회</dt><dd>12,000원</dd></div><div><dt>녹취와 집필 노트 정리, 첫 단편 집필</dt><dd>15,500원</dd></div></dl><div class="how2"><p>신청서를 보내시면 입금하실 계좌를 화면과 문자로 안내해 드립니다.</p><p>계좌이체로, 24시간 안에 입금해 주세요.</p><p>입금을 확인한 날 현금영수증 발급을 신청해 드립니다.</p><details class="cardq"><summary>카드로 결제할 수 있나요?</summary><div class="ans"><p>지금은 계좌이체로 받고 있습니다. 카드로 받으면 수수료와 부대 비용이 1만 원 안팎 드는데, 그 비용을 아껴 총 제작비를 낮추었습니다.</p><p>쓰시는 은행 앱은 물론 카카오페이나 토스에서도 보내실 수 있고, 입금을 확인한 날 현금영수증 발급을 신청해 드립니다. 책 만드는 값 82,500원은 책을 받아 보신 뒤에 입금하시면 됩니다.</p></div></details></div></details></li>
+<li><b>이어서, 열 번 더 통화합니다</b><p>이어지는 이야기에서는 전화를 열 번 더 드립니다. 어느 날은 어릴 적 동네로, 어느 날은 첫 월급날로 이야기가 흘러갑니다. 통화를 모두 마치면 그 가운데 두 편을 새 단편소설로 지어 보내 드립니다. 자녀분이 태어나기 전의 부모님을 만나실지도 모릅니다.</p><p class="amt">세 번째 통화 전에 지불: <b>165,000원</b></p><details class="bill"><summary>금액 내역과 입금 방법</summary><dl class="pay"><div><dt>이야기 통화 10회</dt><dd>60,000원</dd></div><div><dt>녹취와 집필 노트 정리, 이야기 설계, 새 단편 두 편 집필</dt><dd>105,000원</dd></div></dl><div class="how2"><p>첫 이야기를 읽으시고 「이어지는 이야기」를 신청하시면, 입금하실 계좌를 안내해 드립니다.</p><p>계좌이체로, 24시간 안에 입금해 주세요.</p><p>입금을 확인한 날 현금영수증 발급을 신청해 드립니다.</p><details class="cardq"><summary>카드로 결제할 수 있나요?</summary><div class="ans"><p>지금은 계좌이체로 받고 있습니다. 카드로 받으면 수수료와 부대 비용이 1만 원 안팎 드는데, 그 비용을 아껴 총 제작비를 낮추었습니다.</p><p>쓰시는 은행 앱은 물론 카카오페이나 토스에서도 보내실 수 있고, 입금을 확인한 날 현금영수증 발급을 신청해 드립니다. 책 만드는 값 82,500원은 책을 받아 보신 뒤에 입금하시면 됩니다.</p></div></details></div></details></li>
+<li><b>책 만드는 모든 과정을 맡겨 주세요</b><p>나머지 아홉 편을 마저 짓고, 열두 편을 한 줄 한 줄 다듬습니다. 덜어 낼 대목과 고칠 이름은 인쇄 전에 여쭙니다. 이야기에 어울리는 명화를 고르고, 부모님 사진을 담은 띠지와 표지를 디자인합니다. 본문을 짜고, 인쇄하고, 제본해서 부모님 몫과 자녀 몫을 자녀분께 함께 보내 드립니다.</p><p class="amt">책을 받으신 뒤 지불: <b>82,500원</b></p><details class="bill"><summary>금액 내역과 입금 방법</summary><dl class="pay"><div><dt>나머지 아홉 편 집필, 원고 감수, 디자인</dt><dd>35,000원</dd></div><div><dt>책 2권 인쇄와 제본, 배송</dt><dd>47,500원</dd></div></dl><div class="how2"><p>책이 도착하면 입금하실 계좌를 문자로 안내해 드립니다.</p><p>책을 받으신 날부터 3일 안에 계좌이체로 입금해 주세요.</p><p>입금을 확인한 날 현금영수증 발급을 신청해 드립니다.</p><details class="cardq"><summary>카드로 결제할 수 있나요?</summary><div class="ans"><p>지금은 계좌이체로 받고 있습니다. 카드로 받으면 수수료와 부대 비용이 1만 원 안팎 드는데, 그 비용을 아껴 총 제작비를 낮추었습니다.</p><p>쓰시는 은행 앱은 물론 카카오페이나 토스에서도 보내실 수 있고, 입금을 확인한 날 현금영수증 발급을 신청해 드립니다. 책 만드는 값 82,500원은 책을 받아 보신 뒤에 입금하시면 됩니다.</p></div></details></div></details></li></ol>
 <p class="sum3">세 가지를 모두 하시면 <b>275,000원</b></p>
 <p class="nine">세 편은 먼저 읽어 보시고, 나머지 아홉 편은 책에서 처음 만나시게 됩니다. 부모님의 어느 봄날이 어떤 소설이 되었을까요. 그 설렘은 책장을 넘기시는 날까지 아껴 두겠습니다.</p>
 </div></section>
@@ -394,15 +426,15 @@ var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!
 <tr class="rg"><th colspan="2" scope="rowgroup">책 만드는 모든 과정 82,500원<br>(책을 받으신 뒤 입금)</th></tr><tr><td>인쇄 시작 전까지</td><td>주문 취소 가능<small>내실 금액이 없습니다</small></td></tr>
 <tr><td>인쇄 시작 후</td><td>주문 취소 불가<small>파본은 새 책으로 교환</small></td></tr>
 </tbody></table>
-<ul class="rfn"><li>책값 입금 기한: 책을 받으신 날부터 3일 안에 82,500원을 입금하시면 됩니다. 두 곳으로 받으시면 자녀분이 받으신 날부터 셉니다.</li><li>인쇄는 책 주문을 확인하신 뒤에 시작합니다. 시작하는 날은 미리 알려 드립니다.</li><li>환불 신청: 070-5278-0024 또는 lonelywalden@gmail.com으로 은행, 계좌번호, 예금주를 알려 주세요. 신청일부터 3영업일 안에 입금해 드리고, 현금영수증은 환불 금액에 맞추어 취소합니다.</li>
-<li>당사 사정으로 <span data-arrive>약속한 도착일</span>까지 책이 도착하지 않으면, 기다리시거나 전액 환불을 받으실 수 있습니다. 전액 환불은 그때까지 입금하신 금액 전부이며, 책값은 청구하지 않습니다.</li>
+<ul class="rfn"><li>책값 입금 기한: 책을 받으신 날부터 3일 안에 82,500원을 입금하시면 됩니다.</li><li>인쇄는 책 주문을 확인하신 뒤에 시작합니다. 시작하는 날은 미리 알려 드립니다.</li><li>환불 신청: <span style="white-space:nowrap">070-5278-0024</span>로 문자메시지를 보내시거나 lonelywalden@gmail.com으로 메일을 보내 주세요. 은행, 계좌번호, 예금주를 함께 적어 주시면 됩니다. 신청일부터 3영업일 안에 입금해 드리고, 현금영수증은 환불 금액에 맞추어 취소합니다.</li>
+<li>당사 사정으로 약속한 배송 날짜보다 책이 늦어지면, 늦어진 하루마다 1,000원씩 책값에서 빼 드립니다. 30일 넘게 늦어지면 그때까지 입금하신 금액을 모두 환불받으실 수도 있습니다. 법에서 정한 소비자의 권리는 그대로 적용됩니다.</li>
 <li>부모님 건강 문제로 통화가 어려우면 최대 3개월까지 일정을 미룰 수 있습니다.</li></ul>
 </div></section>
 
 <section class="order" id="order"><div class="w two top"><div id="apply">
 <h2>엄마의 스무 살을<br>들으러 가겠습니다</h2>
 <p class="lead">첫 이야기 한 편부터 읽어 보세요.</p>
-<ol class="next"><li>「첫 이야기」 신청서를 보내시면 27,500원을 입금하실 계좌를 안내해 드립니다. 입금 기한은 24시간입니다.</li><li>입금이 확인되면 부모님 연락처와 사진을 올리실 주소를 보내 드립니다.</li><li>부모님과 두 번 통화하고, 그 말씀으로 지은 첫 이야기를 자녀분께 보내 드립니다.</li><li>「이어지는 이야기」를 신청하시면 열 번을 더 통화하고, 새 단편 두 편을 보내 드립니다.</li><li>책을 주문하시면 부모님과 자녀께 한 권씩 보내 드립니다.</li></ol>
+<ol class="next"><li>「첫 이야기」 신청서를 보내시면 27,500원을 입금하실 계좌를 안내해 드립니다. 입금 기한은 24시간입니다.</li><li>입금이 확인되면 부모님 연락처와 사진을 올리실 주소를 보내 드립니다.</li><li>부모님과 두 번 통화하고, 그 말씀으로 지은 첫 이야기를 자녀분께 보내 드립니다.</li><li>「이어지는 이야기」를 신청하시면 열 번을 더 통화하고, 새 단편 두 편을 보내 드립니다.</li><li>책을 주문하시면 부모님 몫과 자녀 몫으로 한 권씩, 자녀분께 보내 드립니다.</li></ol>
 <div id="when" class="when"><p>신청 일정은 070-5278-0024로 전화나 문자 주시면 안내해 드립니다.</p></div>
 <p class="sm" style="color:#dfe5df;margin-top:24px">먼저 이야기해 보고 싶으시면 <a href="tel:07052780024">070-5278-0024</a>로 전화나 문자 주세요. 전화는 AI 상담원 혜진이 받고, 문자는 담당자가 읽고 답해 드립니다. 필요하면 담당자가 다시 연락드립니다.</p>
 </div>
@@ -414,7 +446,7 @@ var REF=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!
 <label class="ck" for="wa"><input type="checkbox" id="wa"><span><b>개인정보 수집·이용 동의 (필수)</b><br>신청이 열리는 날을 알려 드리려고 이름, 휴대폰 번호, 어느 링크로 오셨는지를 받습니다. 문자를 보내 드린 뒤 30일, 늦어도 남기신 날부터 6개월 안에 지웁니다. 동의하지 않으실 수 있으며, 그때는 전화로 안내해 드립니다. <a href="privacy/" target="_blank" rel="noopener">자세히</a></span></label>
 <label class="ck" for="wb"><input type="checkbox" id="wb"><span><b>광고성 정보 수신 동의 · 문자 (필수)</b><br>신청이 열렸다는 소식을 광고성 문자로 한 번 받습니다. 언제든 070-5278-0024로 전화나 문자 주셔서 거두실 수 있습니다.</span></label>
 <button class="btn" type="submit" id="wg">알림 받기</button><p id="wm" role="status"></p></form>
-<div id="wok" tabindex="-1" hidden><p class="big"><span id="wwho"></span> 님, 잘 받았습니다</p><p>신청을 여는 날, 문자로 먼저 인사드리겠습니다.</p><small id="wdt"></small></div></div>
+<div id="wok" tabindex="-1" hidden><p class="big"><span id="wwho"></span> 님, 잘 받았습니다</p><p>신청을 여는 날, 문자로 먼저 인사드리겠습니다.</p><div class="pho"><h4>그때까지, 옛 사진을 모아 보세요</h4><p>부모님 댁에 가시면 앨범을 한번 펼쳐 보세요. 눈길이 머무는 사진이 있으면 휴대폰으로 한 장씩 찍어 두시면 됩니다. 어느 사진이어도 좋습니다.</p><p>그러다 사진 속 한 사람을 짚으며 슬쩍 여쭤보세요.</p><strong>“엄마, 이 옆에 있는 사람은 누구야?”</strong><p>그 대답이 부모님 책의 한 조각이 될지도 모릅니다. 모아 두신 사진은 신청하신 뒤에 올리시면 됩니다.</p></div><small id="wdt"></small></div></div>
 <form id="f" novalidate hidden>
 <label class="f" for="nm">신청하시는 분 성함<input type="text" id="nm" autocomplete="name" maxlength="40"></label>
 <label class="f" for="ph">휴대폰 번호<small>진행 소식을 받으실 번호입니다. 부모님 번호는 입금하신 뒤에 여쭙니다.</small><input type="tel" id="ph" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"></label>
@@ -496,8 +528,13 @@ const ROUNDS=[
  {open:'2027-03-01',apply:'2027-03-07',first:'2027-03-09',arrive:'2027-04-23',event:'어버이날',seats:'',full:false,sure:true},
  {open:'2027-04-05',apply:'2027-04-11',first:'2027-04-13',arrive:'2027-06-01',seats:'',full:false,sure:false},
  {open:'2027-05-03',apply:'2027-05-09',first:'2027-05-11',arrive:'2027-06-29',seats:'',full:false,sure:false},
- {open:'2027-05-31',apply:'2027-06-06',first:'2027-06-08',arrive:'2027-07-27',seats:'',full:false,sure:false},
- {open:'2027-07-05',apply:'2027-07-11',first:'2027-07-13',arrive:'2027-08-31',event:'추석',seats:'',full:false,sure:false}
+ {open:'2027-06-07',apply:'2027-06-13',first:'2027-06-15',arrive:'2027-08-03',seats:'',full:false,sure:false},
+ {open:'2027-07-05',apply:'2027-07-11',first:'2027-07-13',arrive:'2027-08-31',event:'추석',seats:'',full:false,sure:false},
+ {open:'2027-08-02',apply:'2027-08-08',first:'2027-08-10',arrive:'2027-10-05',seats:'',full:false,sure:false},
+ {open:'2027-09-06',apply:'2027-09-12',first:'2027-09-17',arrive:'2027-11-09',seats:'',full:false,sure:false},
+ {open:'2027-10-04',apply:'2027-10-10',first:'2027-10-12',arrive:'2027-11-30',seats:'',full:false,sure:false},
+ {open:'2027-11-01',apply:'2027-11-07',first:'2027-11-09',arrive:'2027-12-28',event:'설',seats:'',full:false,sure:false},
+ {open:'2027-12-06',apply:'2027-12-12',first:'2027-12-14',arrive:'2028-02-08',seats:'',full:false,sure:false}
 ];
 /* ===== 먼저 책을 받은 가족 : 책 사진과 말씀을 허락받은 가족만 넣습니다. 비어 있으면 이 칸은 나오지 않습니다 =====
    {img:'img/family/1.jpg',title:'책 제목',say:'자녀분이 쓰신 말 그대로',who:'허락하신 표기'} */
@@ -515,14 +552,32 @@ const btn=document.querySelector('#f button'),btnText=btn.textContent;
 const sel=$('bm');for(let m=1;m<=12;m++)sel.add(new Option(m+'월',m));
 const hint=$('bout').textContent;
 const span=r=>`${ED.md(r.open)}부터 ${ED.md(r.apply)}까지`;
+/* 생신 예약. 생신 달 첫날보다 이레 넘게 먼저 닿는 회차 가운데 가장 늦은 것을 고름.
+   아직 정하지 않은 회차(sure:false)는 날짜 대신 「5월 초」처럼만 말함 */
+const RESERVE=true; /* 예약 장부(생신예약_장부.sql)를 올리기 전이면 false: 예약 단추가 알림 칸으로 이어짐 */
+const day=864e5,utc=d=>Date.parse(d+'T00:00:00Z');
+const soft=(d,sure)=>{const y=d.slice(0,4)>ED.today().slice(0,4)?'내년 ':'';return y+(sure?ED.md(d):`${+d.slice(5,7)}월 ${+d.slice(8)<=10?'초':+d.slice(8)<=20?'중순':'말'}`)};
+ED.pick=m=>{
+ const t=ED.today(),y=+t.slice(0,4)+(m<+t.slice(5,7)?1:0),one=`${y}-${String(m).padStart(2,'0')}-01`,mon=one.slice(0,7),L=ROUNDS.filter(r=>!r.full&&t<=r.apply);
+ if(!L.length)return null;
+ const early=L.filter(r=>utc(r.arrive)<=utc(one)-7*day).pop(),near=L.find(r=>r.arrive.slice(0,7)===mon||(r.arrive<one&&utc(r.arrive)>utc(one)-7*day));
+ return{m,y,r:early||near||L[0],kind:early?'early':near?'near':'late',next:y>+t.slice(0,4)};
+};
 function birthday(){
- const m=+sel.value,L=ROUNDS.filter(r=>!r.full&&(r.sure||DRAFT)&&ED.today()<=r.apply);if(!L.length||!m){$('bout').textContent=hint;return}
- const t=ED.today(),y=+t.slice(0,4)+(m<+t.slice(5,7)?1:0),one=`${y}-${String(m).padStart(2,'0')}-01`,mon=one.slice(0,7);
- const before=L.filter(r=>r.arrive<one).pop(),same=L.find(r=>r.arrive.slice(0,7)===mon),r=before||same;
- $('bout').textContent=before&&(new Date(one)-new Date(r.arrive))/864e5>100?`${m}월 생신까지는 넉넉합니다. ${span(r)} 신청하시면 책을 ${ED.md(r.arrive)}까지 미리 받아 두실 수 있습니다.`:before?`${m}월 생신이면 ${span(r)} 신청하시면 됩니다. 책은 ${ED.md(r.arrive)}까지 도착합니다.`
-  :same?`${span(r)} 신청하시면 책은 ${ED.md(r.arrive)}까지 도착합니다. 그 뒤에 오는 ${m}월 생신에 드리실 수 있습니다.`
-  :`가장 가까운 신청은 ${span(L[0])}이고, 책은 ${ED.md(L[0].arrive)}까지 도착합니다. 이번 ${m}월 생신이 지난 뒤에 받으시게 됩니다.`;
+ const p=+sel.value?ED.pick(+sel.value):null,go=$('bgo');$('rsf').hidden=true;$('rok').hidden=true;ED.res=p;
+ if(!p){$('bout').textContent=hint;go.hidden=true;return}
+ const {m,r,kind}=p,who=(p.next?'내년 ':'')+m+'월 생신',now=ED.today()>=r.open,ev=r.event?r.event+'에':soft(r.arrive,r.sure)+'에';
+ const call=now?`지금 신청을 받고 있습니다. ${ED.md(r.apply)}까지 신청해 주세요.`:`신청은 ${soft(r.open,r.sure)}에 엽니다. 여는 날 가장 먼저 연락드리겠습니다.`;
+ const say=kind==='early'?`${who}이시군요. 지금 ${now?'신청하시면':'예약해 두시면'}, 생신 전에 책이 닿도록 저희가 날짜를 챙기겠습니다.`
+  :kind==='near'?(+r.arrive.slice(5,7)===m?`${who}이시군요. 책은 ${soft(r.arrive,r.sure)}까지 도착합니다. 생신이 그 뒤라면 생신날에, 조금 먼저라면 ${r.event?r.event+'에':'늦은 생신 선물로'} 안겨 드리세요.`:`${who}이시군요. 책은 ${soft(r.arrive,r.sure)}까지 도착합니다.`)
+  :`이번 ${m}월 생신에는 옛 사진과 이야기를 먼저 모아 두시고, 책은 ${ev} 안겨 드리면 어떨까요?`;
+ $('bout').replaceChildren(Object.assign(document.createElement('b'),{textContent:say}),Object.assign(document.createElement('span'),{textContent:call}));
+ p.label=kind==='late'?(r.event?r.event+' 책':soft(r.arrive,r.sure)+' 책'):who;
+ go.hidden=false;go.textContent=now?'신청하러 가기':RESERVE?p.label+'으로 예약하기':'신청 여는 날 알림 받기';
 }
+$('bgo').onclick=()=>{const p=ED.res;if(!p)return;
+ if(ED.today()>=p.r.open||!RESERVE){$('apply').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ $('bgo').hidden=true;$('rsf').hidden=false;$('rn').focus()};
 function render(){
  const r=ED.round(),on=r&&ED.today()>=r.open,ready=on&&(DRAFT||LIVE.open||!LIVE.known),ex=r&&!r.sure?'<small>이 회차의 날짜는 아직 정하지 않은 안입니다.</small>':'';
  const forwho=r&&(r.event?r.event+'에 드리는 책':'다음 책');
@@ -535,7 +590,7 @@ function render(){
  btn.disabled=!(on&&(DRAFT||LIVE.open));btn.textContent=btn.disabled?'신청서를 준비하고 있습니다':btnText;
  $('wsay').textContent=r&&!on?`${r.event?r.event+'에 드리는 책의 ':''}신청은 ${ED.md(r.open)}에 엽니다. 남겨 주신 번호로 문자를 한 통 보내 드리겠습니다.`:'다음 신청을 여는 날, 남겨 주신 번호로 문자를 한 통 보내 드리겠습니다.';
  if(!WAITBOX){$('wf').hidden=true;$('wsay').textContent=(r&&!on?`${r.event?r.event+'에 드리는 책의 ':''}신청은 ${ED.md(r.open)}에 엽니다. `:'')+'궁금하신 점은 070-5278-0024로 전화나 문자 주세요.';$('wait').querySelector('h3').textContent='곧 신청을 받습니다'}
- $('bday').hidden=!r;birthday();
+ $('bday').hidden=!ROUNDS.some(x=>!x.full&&ED.today()<=x.apply);if($('rok').hidden&&$('rsf').hidden)birthday();
  document.querySelectorAll('#tryday button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===tryDay));
 }
 sel.onchange=birthday;/* 화면을 켜 둔 채 날이 바뀌어도 맞게 */
@@ -625,6 +680,25 @@ for(const f of FAMILY.length||!DRAFT?FAMILY:[1,2,3,4]){const li=document.createE
 document.getElementById('family').hidden=!u.children.length;
 if(FAMILY.length)document.getElementById('famq').textContent='먼저 책을 받은 가족의 말씀도 이 페이지 「먼저 책을 받은 가족의 이야기」에 실어 두었습니다.';
 }
+{ /* 생신 예약 보내기 */
+const $=i=>document.getElementById(i),
+ E={closed:'지금은 전화와 문자로 안내해 드리고 있습니다. 070-5278-0024로 전화나 문자 주세요.',bad_name:'이름을 적어 주세요.',bad_phone:'휴대폰 번호를 다시 확인해 주세요.',agree_required:'두 가지 동의에 표시해 주세요.',too_many:'잠시 뒤 다시 눌러 주세요.'};
+$('rsf').addEventListener('submit',async e=>{
+ e.preventDefault();const p=ED.res,bad=(id,k)=>{$('rm').textContent=E[k];$(id).focus()},name=$('rn').value.trim(),phone=$('rp').value.replace(/\D/g,'');
+ if(!p)return;if(!name)return bad('rn','bad_name');if(!/^01\d{8,9}$/.test(phone))return bad('rp','bad_phone');
+ if(!$('ra').checked)return bad('ra','agree_required');if(!$('rb').checked)return bad('rb','agree_required');
+ $('rm').textContent='';$('rg').disabled=true;
+ try{
+  if(!DRAFT){const KEY='sb_publishable_jYYfQV_wQgMRFjSUuDq7xA_gWc9vsnR';
+   const r=await fetch('https://cyhlotwdisjvoxvfkpnd.supabase.co/rest/v1/rpc/liferary_wait_reserve',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p:{name,phone,ref:REF,website:$('rw').value,birth_month:p.m,round_open:p.r.open,agree_privacy:true,agree_ad:true,consent_version:'2027-01-01'}})});
+   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||'')}}
+  $('rwho').textContent=`${name} 님, ${p.label}으로 예약해 두었습니다`;
+  $('rsay').textContent=$('bout').lastChild.textContent;
+  $('rdt').textContent=DRAFT?'미리보기라 저장하지 않았습니다.':`이지EG유니버스(라이프러리)가 보내는 광고성 문자 수신 동의를 ${new Date().toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'})}에 받아 처리했습니다. 거두시려면 070-5278-0024로 전화나 문자 주세요.`;
+  $('rsf').hidden=true;$('bday').classList.add('done');$('rok').hidden=false;$('rok').focus({preventScroll:true});$('rok').scrollIntoView({block:'nearest'});
+ }catch(x){$('rm').textContent=E[x.message]||'보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}finally{$('rg').disabled=false}
+});
+}
 { /* 신청 여는 날 알림 */
 const $=i=>document.getElementById(i),
  E={closed:'지금은 전화와 문자로 안내해 드리고 있습니다. 070-5278-0024로 전화나 문자 주세요.',bad_name:'이름을 적어 주세요.',bad_phone:'휴대폰 번호를 다시 확인해 주세요.',agree_required:'두 가지 동의에 표시해 주세요.',too_many:'잠시 뒤 다시 눌러 주세요.'};
@@ -644,4 +718,7 @@ $('wf').addEventListener('submit',async e=>{
 });
 }
 </script>
-</body></html>
+<script>
+// 펼치고 접을 때 그 자리에서 부드럽게. 움직임 줄이기를 켜신 분께는 바로 열림
+document.querySelectorAll('.bill,.cardq').forEach(d=>{let an=null,op=false;d.querySelector('summary').addEventListener('click',e=>{if(!d.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();const from=d.offsetHeight;op=an?!op:!d.open;if(an)an.cancel();d.open=op;const to=d.offsetHeight;d.open=true;an=d.animate({height:[from+'px',to+'px']},{duration:360,easing:'cubic-bezier(.3,.1,.2,1)'});an.onfinish=()=>{d.open=op;an=null}})});
+</script></body></html>
